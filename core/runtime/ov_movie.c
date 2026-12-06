@@ -106,6 +106,8 @@ typedef struct {
     int nready;
     unsigned owed;                           // events to signal on the next guest thread (bit per MOVIE_EV_*)
     uint64_t t0;                             // host time of the first frame handed over (pacing)
+    int flush_req, flush_asked;              // the idle flush: asked of the worker / already asked since the last new frame
+    uint64_t flush_frames, flush_at;         // frames decoded when the idle time began, and when (host ns)
     int64_t pts0;                            // its presentation time (us)
     MovieStats st;
     PlatMutex mu;
@@ -141,6 +143,19 @@ static int pace_on(void) {
         g_pace = e && *e ? strcmp(e, "0") != 0 : !rt_game_movie_self_paced();
     }
     return g_pace;
+}
+
+// Country-Box: Returns HD's player never sends end of stream; it ends a movie when the movie's last picture reaches it.
+// openh264 holds one picture back (B-frame reordering), so the last one never came out and the movie never ended.
+// When the game has sent everything and waits, the picture the decoder still holds is handed over (MP4_MOVIE_FLUSH_IDLE:
+// 1 on, 0 off; by default on for the games the host paces, off for those whose player times itself).
+static int flush_idle_on(void) {
+    static int on = -1;
+    if (on < 0) {
+        const char *e = cfg_get("MP4_MOVIE_FLUSH_IDLE");
+        on = e && *e ? strcmp(e, "0") != 0 : !rt_game_movie_self_paced();
+    }
+    return on;
 }
 #ifdef _WIN32
 #define OPENH264_LIB "openh264.dll"
@@ -430,9 +445,48 @@ static void worker(void *arg) {
     Movie *m = arg;
     plat_mutex_lock(&m->mu);
     for (;;) {
-        while (!m->quit && !(m->started && (m->vpx_live || m->h264_live || m->unsupported || m->silent) && m->npending && can_take(m, &m->pending[0])))
+        while (!m->quit && !m->flush_req && !(m->started && (m->vpx_live || m->h264_live || m->unsupported || m->silent) && m->npending && can_take(m, &m->pending[0])))
             plat_cond_wait(&m->work, &m->mu);
         if (m->quit) break;
+        if (m->flush_req) {   // the game sent everything and waits: hand over the picture the decoder still holds
+            m->flush_req = 0;
+            int fslot = m->h264_live && !m->npending && free_outs(m) >= 1 ? free_out(m) : -1;
+            if (fslot < 0) continue;
+            uint64_t fgen = m->gen;
+            int fw = m->w, fh = m->h, fgot = 0;
+            uint8_t *fdst = m->out[fslot];
+            m->out_held[fslot] = 1;   // reserved: in no queue, so the game cannot release it
+            m->busy = 1;
+            plat_mutex_unlock(&m->mu);
+            unsigned char *fplanes[3] = {0};
+            SBufferInfo finfo;
+            memset(&finfo, 0, sizeof finfo);
+            // FlushFrame is the sixth slot of openh264's decoder interface (after DecodeFrame2; the compat header omits it)
+            typedef DECODING_STATE (*FlushFrameFn)(ISVCDecoder *, unsigned char **, SBufferInfo *);
+            ((FlushFrameFn const *)*m->dec)[5](m->dec, fplanes, &finfo);
+            if (finfo.iBufferStatus == 1 && fplanes[0] && finfo.UsrData.sSystemBuffer.iWidth == fw &&
+                finfo.UsrData.sSystemBuffer.iHeight == fh) {
+                if (m->texture) to_rgba(fplanes[0], fplanes[1], fplanes[2], finfo.UsrData.sSystemBuffer.iStride[0],
+                                        finfo.UsrData.sSystemBuffer.iStride[1], fdst, fw, fh);
+                else to_nv12(fplanes[0], fplanes[1], fplanes[2], finfo.UsrData.sSystemBuffer.iStride[0],
+                             finfo.UsrData.sSystemBuffer.iStride[1], finfo.UsrData.sSystemBuffer.iStride[1], fdst, fw, fh);
+                fgot = 1;
+            }
+            plat_mutex_lock(&m->mu);
+            m->busy = 0;
+            plat_cond_broadcast(&m->idle);
+            if (m->gen != fgen) continue;   // flushed, stopped or reset meanwhile: the queues were reset after this
+            if (fgot) {
+                push_decoded(m, fslot, 0, (int64_t)finfo.uiOutYuvTimeStamp, frame_bytes(m));
+                m->st.frames++;
+                m->flush_frames = m->st.frames;   // this frame is not "new" for the idle timer: no second flush
+                rt_log("movie: the game sent all it had: the decoder's held frame at %lld us handed over (frame %llu)",
+                       (long long)finfo.uiOutYuvTimeStamp, (unsigned long long)m->st.frames);
+            } else {
+                m->out_held[fslot] = 0;
+            }
+            continue;
+        }
         Pending p = m->pending[0];
         memmove(m->pending, m->pending + 1, (size_t)--m->npending * sizeof *m->pending);
         // Country-Box: CB_SKIP_MOVIES=1 (sweeps): the first input ends the stream, no frame is decoded, so the player
@@ -648,6 +702,19 @@ void movie_tick(Cpu *c) {
         if (!m) continue;
         plat_mutex_lock(&m->mu);
         if (m->started) release_due(m, g_clock());
+        if (m->started && m->h264_live && !m->eos_in && flush_idle_on()) {   // idle: no frame decoded for 1 s, nothing queued
+            uint64_t now = g_clock();
+            if (m->st.frames != m->flush_frames || !m->flush_at) {
+                m->flush_frames = m->st.frames;
+                m->flush_at = now;
+                m->flush_asked = 0;
+            } else if (m->st.frames && !m->flush_asked && !m->flush_req && !m->busy && !m->npending && !m->ndecoded &&
+                       !m->nready && now - m->flush_at > 1000000000ull) {
+                m->flush_asked = 1;
+                m->flush_req = 1;
+                plat_cond_signal(&m->work);
+            }
+        }
         collect(m, &s);
         plat_mutex_unlock(&m->mu);
     }
