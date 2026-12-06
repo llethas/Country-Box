@@ -1,0 +1,1845 @@
+# Country-Box: manifest of Donkey Kong Country Returns HD 1.1.0 (the base game with update v65536 applied), for the launcher's copy check.
+# Hashes and sizes only, measured from a retail dump on 2026-12-03 by launcher/make_manifest.py.
+format = 1
+game = "dkcrhd"
+name = "Donkey Kong Country Returns HD"
+title_id = "01009D901BC56000"
+version = "1.1.0"
+version_key = "v65536"
+files = 367
+bytes = 13481532660
+
+[[file]]
+path = "exefs/main"
+size = 48466533
+sha256 = "6c066439b4c8ff9c3e3bff9bd57c305c3e6a5734df91d88f15ce1ad34dd38340"
+
+[[file]]
+path = "exefs/main.npdm"
+size = 1604
+sha256 = "372039c678da383500f01f77e02a92a0df5eb94f6b214530401d8a92591c3151"
+
+[[file]]
+path = "exefs/rtld"
+size = 8185
+sha256 = "9d45e6e5c04de7d6ef11d0961896f264caaf19866a082b90cf5e1d68da9d62e1"
+
+[[file]]
+path = "exefs/sdk"
+size = 5976950
+sha256 = "4fb6197f3eb0ed083ee3a6d4f579c82a4ea16f91e6e89aa9686526c0d2d48d5b"
+
+[[file]]
+path = "exefs/subsdk0"
+size = 3415764
+sha256 = "3f2fb09e2641317e37a907fd877d2fb47e242bd898774ce3d110313e1fab7fe9"
+
+[[file]]
+path = "romfs/Data/Managed/Metadata/global-metadata.dat"
+size = 10834000
+sha256 = "a5ec12db63f20f1c155e5bb1268bb7e6fa692ce4c7b183b75af6b6b70e1b2173"
+
+[[file]]
+path = "romfs/Data/Managed/Resources/mscorlib.dll-resources.dat"
+size = 337563
+sha256 = "c5baa176a5b72cd545266340e42102d393a5e43d38c95796bc828918bb95277f"
+
+[[file]]
+path = "romfs/Data/Resources/unity default resources"
+size = 1164644
+sha256 = "b39c58d3c419c8cce1e4e1946ae704f43683c0c59783642b310fe3efa406d5e9"
+
+[[file]]
+path = "romfs/Data/Resources/unity_builtin_extra"
+size = 392692
+sha256 = "cbf60b2728644763ee76bf1ab3c20507e6deb479ca203d45aa2f3dbb7f38471c"
+
+[[file]]
+path = "romfs/Data/RuntimeInitializeOnLoads.json"
+size = 2663
+sha256 = "545a1a5503784df6b777fc25568ecbc669607b2e4117d34728dde4d498b09d1f"
+
+[[file]]
+path = "romfs/Data/ScriptingAssemblies.json"
+size = 3947
+sha256 = "a3ed310f09ecdf19ca0b82a501f03c4a82507415c0fcbd99c3e8933fcabc0307"
+
+[[file]]
+path = "romfs/Data/StreamingAssets/Version.txt"
+size = 38
+sha256 = "7a3bed9b6d7dc4afd98a34d00d421477e5d2130c94b036e25926afa235604f6c"
+
+[[file]]
+path = "romfs/Data/StreamingAssets/movies/EB_A.mp4"
+size = 67414678
+sha256 = "e692dbe11640ba0ea915f9fee65c5409a6d3f12dfd5df840e0a92e814286ad5e"
+
+[[file]]
+path = "romfs/Data/StreamingAssets/movies/EB_B.mp4"
+size = 66932898
+sha256 = "59b76f47837c9a2175f5755e2b895c94f91b74ca91654cc9ac150f95fea077a6"
+
+[[file]]
+path = "romfs/Data/StreamingAssets/movies/EB_C.mp4"
+size = 66073212
+sha256 = "8daa5fa5961a26c84bacc71c0e8e25d1241d64ec2cea6ac00909197ebf5bc283"
+
+[[file]]
+path = "romfs/Data/StreamingAssets/movies/FBI_A.mp4"
+size = 161647788
+sha256 = "fbc1370c8a93bfd2e219ff5b0865e8cb137019f01c4a8e7659bb78e3d64609be"
+
+[[file]]
+path = "romfs/Data/StreamingAssets/movies/FBI_B.mp4"
+size = 161648380
+sha256 = "4065ec2f6c90242d8f2d227ee1901b731236b1daef0a4912a734edc76c772826"
+
+[[file]]
+path = "romfs/Data/StreamingAssets/movies/FBI_C.mp4"
+size = 161840972
+sha256 = "3a27fd367a6b5ad66092408e605cf62522e350b644fe4c414d6c02fe17bb8fc9"
+
+[[file]]
+path = "romfs/Data/StreamingAssets/movies/FBO_A.mp4"
+size = 132113696
+sha256 = "f917f39c1d4f0a41933d56176ccfee2579fca351b4e5dae16565fc21060d1230"
+
+[[file]]
+path = "romfs/Data/StreamingAssets/movies/FBO_B.mp4"
+size = 136641798
+sha256 = "0e22a0401241f6c8ab9165e708fb6b62fe35733c7a87b85e41fe4433b1c052e8"
+
+[[file]]
+path = "romfs/Data/StreamingAssets/movies/FBO_C.mp4"
+size = 136899317
+sha256 = "056a5777cc7517bc79770d6c2b3dd1b10158173a34add69554f98c6462fb6cf2"
+
+[[file]]
+path = "romfs/Data/StreamingAssets/movies/GI.mp4"
+size = 237734375
+sha256 = "7df3ccfb161c2170c77bd48074d0c9f4a9d72d0c32232fb2d7dcefc09ac7b6f9"
+
+[[file]]
+path = "romfs/Data/StreamingAssets/movies/SW.mp4"
+size = 56112231
+sha256 = "5d2848a6e73aa2bde6b648a24e9d42be29cc2808698a08c308c9636238655acb"
+
+[[file]]
+path = "romfs/Data/StreamingAssets/movies/attract01.mp4"
+size = 55008143
+sha256 = "b297a43ff8b5087fda51d801e7175c3cf267befab3d75e09fe7aeb77c3e43562"
+
+[[file]]
+path = "romfs/Data/StreamingAssets/movies/attract02.mp4"
+size = 62066145
+sha256 = "53a88963b9d6cab2612bf8cf0c66ff9cd902b8c96b3cb1d1fd96c7e21a5560cd"
+
+[[file]]
+path = "romfs/Data/StreamingAssets/movies/attract03.mp4"
+size = 47353103
+sha256 = "9429d04d317f2f7931ad30dfb5b4e132910963f3149a599e4c3009d48b68aa2a"
+
+[[file]]
+path = "romfs/Data/StreamingAssets/system.sav"
+size = 88
+sha256 = "a55e225f543faa3d08591d515944ee294d9d2dd0409ab28912155c66b6e3ab61"
+
+[[file]]
+path = "romfs/Data/StreamingAssets/vibrations/Preloaded.vib"
+size = 64754
+sha256 = "e465b78ef5f87c851633d22d57f9e81c5349c24d0f7acd1c6260aea552c9929f"
+
+[[file]]
+path = "romfs/Data/boot.config"
+size = 333
+sha256 = "f28ffd8e2ff86e9c4284f7503a577e8e5227eaa96a728b281518dc82a289774b"
+
+[[file]]
+path = "romfs/Data/globalgamemanagers"
+size = 1731428
+sha256 = "b7d16e11081014e3edf23b4a192fea829e4da1ad4b84c4146cdf9936a70ce5c2"
+
+[[file]]
+path = "romfs/Data/globalgamemanagers.assets"
+size = 913636
+sha256 = "32beac8e2e01f60c57843c603f0e4150f853269258839c870a031582972b0fef"
+
+[[file]]
+path = "romfs/Data/globalgamemanagers.assets.resS"
+size = 372736
+sha256 = "ab4eb7b9e3ef11c5e9ed401221afbe89e61c69372b2a69215f54b94096633fe0"
+
+[[file]]
+path = "romfs/Data/level0"
+size = 2212
+sha256 = "d5b7909813558e0c0f0899fd344ba409061a8348e966149b41463fa72897d514"
+
+[[file]]
+path = "romfs/Data/level1"
+size = 716
+sha256 = "c968980aa9c3ea2d0bb6a843ea5dd6843eadf1d1d77d2142bd02e4a49607542e"
+
+[[file]]
+path = "romfs/Data/level10"
+size = 20879096
+sha256 = "b8e46b1738abb8b82907a9307421dc50071b7a0a730a27eb92403d48b8eebd75"
+
+[[file]]
+path = "romfs/Data/level11"
+size = 13552872
+sha256 = "2a8527b90f0237a4bad0b3d81b19017afd0f700fda22656fb5341c015f1a3e50"
+
+[[file]]
+path = "romfs/Data/level12"
+size = 17098344
+sha256 = "14e43aa3385a604a2794966193b8388694eebf8734091ab649bfc28930e677db"
+
+[[file]]
+path = "romfs/Data/level13"
+size = 16635608
+sha256 = "354f083627b731171c2685c2a25266c7ca6aeabcb4d7905b2ed39896a45c0266"
+
+[[file]]
+path = "romfs/Data/level14"
+size = 14433196
+sha256 = "d694cd5a648899f4fd32327456df724eb1c52d3633b5acf700797230b39d9841"
+
+[[file]]
+path = "romfs/Data/level15"
+size = 7779688
+sha256 = "90e62b894c3b6b56ee858f68181456505dbfbca281aa502662944a35002b708c"
+
+[[file]]
+path = "romfs/Data/level16"
+size = 28550248
+sha256 = "06d29f6c7bd26f4887230f1b565481dfde18582185369793f47b10ce628fdc0c"
+
+[[file]]
+path = "romfs/Data/level17"
+size = 21015240
+sha256 = "c7446e2de15009a49db7076ca8b2704be34f592207a48992bcad8f25cd5dc3ad"
+
+[[file]]
+path = "romfs/Data/level18"
+size = 30502072
+sha256 = "59c0ddb4c7abf96e7b92dfdc7934f51d9b56cb16e9dc14cc4bd7a2376795d245"
+
+[[file]]
+path = "romfs/Data/level19"
+size = 14081592
+sha256 = "6b2050a0c17fec1674c38d0518851acfc88cef627a1475e21599abf2380572d0"
+
+[[file]]
+path = "romfs/Data/level2"
+size = 5934904
+sha256 = "2b2473f33ed23bf4fd2fb49d045275dc1bcf2f106b7b1380eb36fc9f1e51a1ee"
+
+[[file]]
+path = "romfs/Data/level20"
+size = 29318296
+sha256 = "647c83cccf1097cfcdf8de931a13fe5b3310a285608706d83a699de30ca67e5d"
+
+[[file]]
+path = "romfs/Data/level21"
+size = 34306520
+sha256 = "fbe51abc521dcd381799635ce0907939ffb8136a17c817b53afd32466e317326"
+
+[[file]]
+path = "romfs/Data/level22"
+size = 9679016
+sha256 = "69eed7ad82442388875ffadc2d6bb362c948e4c1fb1689b55a1c739b469b17f6"
+
+[[file]]
+path = "romfs/Data/level23"
+size = 27172056
+sha256 = "d197798ab9d0b7b6c303dbad93641ce54f81fe82af2a0c13d59f39cc562e1238"
+
+[[file]]
+path = "romfs/Data/level24"
+size = 28719464
+sha256 = "486926192b0db5c44d3fd6e4fd9efc8c2bf60cfaa3ac6ea01dce4f8d9d18ed53"
+
+[[file]]
+path = "romfs/Data/level25"
+size = 21827240
+sha256 = "07ee2cfe729e264df34f5a1d9f5be8a65bac0afa1455f06f3000f7c18fba7a87"
+
+[[file]]
+path = "romfs/Data/level26"
+size = 26442360
+sha256 = "d2c18724207d6902d2ba63ab4d8716051491fcb17ef5efd7038081b75ed0ac83"
+
+[[file]]
+path = "romfs/Data/level27"
+size = 13481800
+sha256 = "76df011276775701e0b1fbb9f73bc3605aaf2b801945d98bae8be7c5bb316f4e"
+
+[[file]]
+path = "romfs/Data/level28"
+size = 22433272
+sha256 = "3e7fef3686d3fec70ac847cb1e75309ba10bd62651c1f5011f8c5c678797b405"
+
+[[file]]
+path = "romfs/Data/level29"
+size = 17556344
+sha256 = "63b5df34e5a87b44d0d58f57a6ace92cb3a260654022ccdd6f3ff59423a21c61"
+
+[[file]]
+path = "romfs/Data/level3"
+size = 13306432
+sha256 = "11e49f6745dc0bbaa2ffdfed742e95b03186246237ecc7861633946016c89a56"
+
+[[file]]
+path = "romfs/Data/level30"
+size = 8338328
+sha256 = "8348af8626c61db9c46b771032c5a34a8afa4cdcb1552679cd7cdf7d41be2842"
+
+[[file]]
+path = "romfs/Data/level31"
+size = 29794232
+sha256 = "48a644e2f06cbdc07f0d7ba32f321f724c1be60be87fce4a0d615933618ff354"
+
+[[file]]
+path = "romfs/Data/level32"
+size = 30113784
+sha256 = "b5be1854d0a85b4464c8829d305b9eaf9ff12ac118caf12af52000b5d8e32b97"
+
+[[file]]
+path = "romfs/Data/level33"
+size = 31946904
+sha256 = "6d685c87e85071a21c541fdfc909c55248fce7f65fea18e88d3235231bf43d6f"
+
+[[file]]
+path = "romfs/Data/level34"
+size = 31655416
+sha256 = "341e5bb1d10d24e2c7db12537c9c83d45bc1b7f2307f5aa25fe060dfa9c60e01"
+
+[[file]]
+path = "romfs/Data/level35"
+size = 33425096
+sha256 = "544b8f948179136ad80c28ef48661812c375f7d4221dc63aa88a1185a5fa921c"
+
+[[file]]
+path = "romfs/Data/level36"
+size = 22293064
+sha256 = "e887a03247618718ac70eb4f8279740ce1ac1f2a4d560ad30209311f8d8f71dd"
+
+[[file]]
+path = "romfs/Data/level37"
+size = 15211664
+sha256 = "bbd0823163adb9c6b1583e3d8d26d7c1b34d71010e77a249433611081b694719"
+
+[[file]]
+path = "romfs/Data/level38"
+size = 28550136
+sha256 = "9146345cd3505c968cd92264334aee86dfd1ca0465e129b0adc798d814882e3d"
+
+[[file]]
+path = "romfs/Data/level39"
+size = 29279720
+sha256 = "9b9999f8551e4aafe78488a41d3f03a83e888070f3a6f0a15254770c8e64d915"
+
+[[file]]
+path = "romfs/Data/level4"
+size = 8525356
+sha256 = "660e803f894b54dfe7e90c3b09cf7fa74c4c7545e1613365911c7fe92171317b"
+
+[[file]]
+path = "romfs/Data/level40"
+size = 30558952
+sha256 = "ccf65fec9bf3eef0b6f4126df17cdf49a19b89c92d935a5b1937eae88b45dab5"
+
+[[file]]
+path = "romfs/Data/level41"
+size = 22360280
+sha256 = "c7a5b3f123f3e54449c4bb4e435237c3473e56282b7917042e72b8ce15ece781"
+
+[[file]]
+path = "romfs/Data/level42"
+size = 23828520
+sha256 = "9290341909e5d6d926d7457866c106a7a9bc82f6581a745ed7761f256f7d6727"
+
+[[file]]
+path = "romfs/Data/level43"
+size = 20533656
+sha256 = "3435580351e90e0b838b30d51ff0a603d79c37560f2e4ad320736d423a0c80fa"
+
+[[file]]
+path = "romfs/Data/level44"
+size = 34394024
+sha256 = "0fca04d8b9eec2adc16f78bbadca1b8f8c6cffb250d012a0c0f22d41f0d9fbcc"
+
+[[file]]
+path = "romfs/Data/level45"
+size = 34043392
+sha256 = "6426060b0616e238f7a28b0bce91cc50cf7d189012259fb348368e56c4c74aca"
+
+[[file]]
+path = "romfs/Data/level46"
+size = 25676632
+sha256 = "e25b55969657999d7a7a4d5613b012c7d6a7d2138273fd110cea4dc5b2e84258"
+
+[[file]]
+path = "romfs/Data/level47"
+size = 32708096
+sha256 = "a55a1c4df68d643dfbea68808753c0ddd788e258faff622a793abe6449ecdac7"
+
+[[file]]
+path = "romfs/Data/level48"
+size = 32835704
+sha256 = "d73d02cbf43e0bbd7da1d67a0ef410a4a67f31d19a0657af9788fb663ba60c61"
+
+[[file]]
+path = "romfs/Data/level49"
+size = 30104760
+sha256 = "3c0af479a866792c1df9e5b6bd71393055f6d983c9c2797d17330bb7081a74ea"
+
+[[file]]
+path = "romfs/Data/level5"
+size = 146312
+sha256 = "880cda5d20f048daa3214c6a7501873a908bb644a57c3ae302823f227bbe3458"
+
+[[file]]
+path = "romfs/Data/level50"
+size = 28813304
+sha256 = "31831448b5d88de4743ff8fb168bad8cd96b4101bc4e04f1a8cf5595ff067a20"
+
+[[file]]
+path = "romfs/Data/level51"
+size = 24207896
+sha256 = "d2d79272d9e7655294702044e1513dfc3c0875366333d74158ce05c35fecfbc4"
+
+[[file]]
+path = "romfs/Data/level52"
+size = 14265864
+sha256 = "69127398bdb8788a72708d068c6e2352734c31afba1ae611d1adaf55e1b0ed35"
+
+[[file]]
+path = "romfs/Data/level53"
+size = 25727096
+sha256 = "34fc385a82582c7aa8daa08b1d6716e242ed387f6ba6ecd8cd39fa145c89b724"
+
+[[file]]
+path = "romfs/Data/level54"
+size = 23658088
+sha256 = "5408a042aec1c22a2467bec06ab4441275df865f517a1a818a144fd275dcf638"
+
+[[file]]
+path = "romfs/Data/level55"
+size = 26701560
+sha256 = "bbff9c43fcb6630657d3b33a4123bd21affcc02c95f6463728022341b99f7489"
+
+[[file]]
+path = "romfs/Data/level56"
+size = 26358344
+sha256 = "c2d41dfc1ca44327954848c52cdbef34d0d149914fceaee9f1aba4a58543b697"
+
+[[file]]
+path = "romfs/Data/level57"
+size = 19924632
+sha256 = "ba5ba97e1a775cb9096d7765b3e53ae5b503b894d6ee2ce7fa9973ee6c1eab76"
+
+[[file]]
+path = "romfs/Data/level58"
+size = 26400040
+sha256 = "3fa9c6d7d75b1e04c3951c33dfb181fe9a301e49559378b75807be71ef3e7c56"
+
+[[file]]
+path = "romfs/Data/level59"
+size = 28849928
+sha256 = "896cd6698dca94ef59d54c5b089029fe2cc97911ea115fe7a10faeba01302f8b"
+
+[[file]]
+path = "romfs/Data/level6"
+size = 25767440
+sha256 = "000e0f8c3add62c7544303e7e0af481cb627378c4501d37d72e29b7d33a240ca"
+
+[[file]]
+path = "romfs/Data/level60"
+size = 24234888
+sha256 = "d9960df48382994e2c8dc5a95407fab477d6fbdaf5e06b8c08aa64a7c24ef07a"
+
+[[file]]
+path = "romfs/Data/level61"
+size = 15262472
+sha256 = "721fa5307adfcf45bd7056854577d6a41d5ec4f2c9186fa7f0c66126d2cc8f05"
+
+[[file]]
+path = "romfs/Data/level62"
+size = 18658408
+sha256 = "8ac47581cb54e30a1c0cd831ef85fc293ce14ccbbd8785385cd070c2e45c5c9c"
+
+[[file]]
+path = "romfs/Data/level63"
+size = 29653576
+sha256 = "7763c5bbaee1d681e98ee10d3d714265dbda40d8709a5fc6624cce7558a6b229"
+
+[[file]]
+path = "romfs/Data/level64"
+size = 26264952
+sha256 = "467b56126643acc39dbd9731517e9f133b6de7793cf677de2002622050962985"
+
+[[file]]
+path = "romfs/Data/level65"
+size = 24128872
+sha256 = "f51c0a1fd6530fce22150973e5e17608fd598a87bbfb2a24333094159f1fc284"
+
+[[file]]
+path = "romfs/Data/level66"
+size = 25996056
+sha256 = "442dde465f551b7d6751d86de009db1e80d30757d6600fe19eaa39785b3aff21"
+
+[[file]]
+path = "romfs/Data/level67"
+size = 29953720
+sha256 = "fe02dd33b3b5c74d4673f1985ea4d5940b737f8f37fee10c17364961e88d0f70"
+
+[[file]]
+path = "romfs/Data/level68"
+size = 32260888
+sha256 = "8a2d1b718b64aff990453999f2c52ab03255fae70a6037191b978851ef1cc64c"
+
+[[file]]
+path = "romfs/Data/level69"
+size = 13811412
+sha256 = "d29db6cf355274c31832dd17f49929a7ea8b4f3bafd2cc43132418eac97398d8"
+
+[[file]]
+path = "romfs/Data/level7"
+size = 14467288
+sha256 = "e6e2ee9b4e7cdd0499ac69104cca2a653d0fd4a3f4aaa5c4b36bb25682803279"
+
+[[file]]
+path = "romfs/Data/level70"
+size = 14638052
+sha256 = "e3bd22d50984c5b59e7f9af9819fa3e970d3d9f4ca0f96885d38c05d8c53a1ae"
+
+[[file]]
+path = "romfs/Data/level71"
+size = 19255320
+sha256 = "7efbf3464dc3dd49413a848faaf2e03e24591bf5b6872095925236f84eaac26a"
+
+[[file]]
+path = "romfs/Data/level72"
+size = 15919832
+sha256 = "69c478d4b538b845e102bf1eb155573a8d750d5a2cafc0c433bb7754cb289b60"
+
+[[file]]
+path = "romfs/Data/level73"
+size = 21143368
+sha256 = "4006fcaccafa49b50e5e62ac27d68df23ce6cc7e86a2c305adc3e03ff2cecdaa"
+
+[[file]]
+path = "romfs/Data/level74"
+size = 14850840
+sha256 = "a461d4a00473b3be6ec567ebaae90aa848f3c5d2f7e3e0ca1c4d2f31bf06b919"
+
+[[file]]
+path = "romfs/Data/level75"
+size = 15399672
+sha256 = "e380444751d08416f49a1e7d1f29f26150268987358c2f34d6afff9c99992efc"
+
+[[file]]
+path = "romfs/Data/level75.resS"
+size = 38304
+sha256 = "0f4a461953c06b566b82d62dcd4880a43e4519eef7eca0286999a6c719c3726c"
+
+[[file]]
+path = "romfs/Data/level76"
+size = 15332968
+sha256 = "7e0f1d03a212ecc9b33a7950a6e0e26540c7ad5419906a46d841ce7542114c17"
+
+[[file]]
+path = "romfs/Data/level77"
+size = 15659144
+sha256 = "041b5cf4a266aacc808736ae934b56c57bf2d79b2cfb86bc478cdf7fb6d09c6b"
+
+[[file]]
+path = "romfs/Data/level78"
+size = 18334312
+sha256 = "6848b30215fcd7456fb04f3731e4f077478fea1d4d9aeeb0e50afefacba141e3"
+
+[[file]]
+path = "romfs/Data/level79"
+size = 28268408
+sha256 = "d027db771faf248477f20a9f24eb28702435dc6fd3b09dfc4f2644c740035e18"
+
+[[file]]
+path = "romfs/Data/level8"
+size = 17904408
+sha256 = "af86b768aa27462a3a58a3a39ab4044b992dce6679547eac2cbb493088ef5973"
+
+[[file]]
+path = "romfs/Data/level80"
+size = 35398836
+sha256 = "3ade73e2c75b3b7af7363ce1365c60bde6c62b5b533032056806f38cba6a99d3"
+
+[[file]]
+path = "romfs/Data/level81"
+size = 32105256
+sha256 = "03e41e388236187453d8ec2f37813ce68fee29e9e43b87ec32b4ce19a4013850"
+
+[[file]]
+path = "romfs/Data/level82"
+size = 35284488
+sha256 = "5e0f232ce2c6f6ef4db9f21acace2e7215854d796320fb3b7fda8293e822100f"
+
+[[file]]
+path = "romfs/Data/level83"
+size = 26271304
+sha256 = "071fd3a8dd3d82294e09c345412f9262cce9f0a697d2bd3f1c2a5b9b2c97c925"
+
+[[file]]
+path = "romfs/Data/level84"
+size = 31604584
+sha256 = "c1f41a1c43d1b0fd4eba7801510b1045b9ad0a9f78f5f926c600b3d840b1604f"
+
+[[file]]
+path = "romfs/Data/level85"
+size = 37497464
+sha256 = "e32f19d4cc31d26cbc7fdbeb9fdf03f8042956b44b6cf3c0af944fc39107ce15"
+
+[[file]]
+path = "romfs/Data/level86"
+size = 15514200
+sha256 = "4c3b3e4f22f6b3bdafc1e9d7cd9416be218b06a9c5c930c48ddf9deb5ed7df5e"
+
+[[file]]
+path = "romfs/Data/level9"
+size = 20202296
+sha256 = "419c4149fdbe9503ced39a768dcf0fbe36d733ee9803b8dd704519c4d6989ea8"
+
+[[file]]
+path = "romfs/Data/resources.assets"
+size = 28407408
+sha256 = "8262e4878f82b1c7f33424508bcbffc99441f94b86924f9e9109c27142cf6437"
+
+[[file]]
+path = "romfs/Data/resources.assets.resS"
+size = 188370528
+sha256 = "01d4bc3e45d0722322a61d2c387fa2e41fb9f65bd55da0efdca8b16ee94f145e"
+
+[[file]]
+path = "romfs/Data/resources.resource"
+size = 1252000
+sha256 = "c07863ea212e6805ebdaedb100b427c762fbe75b8c39399fbecad8406db0ba88"
+
+[[file]]
+path = "romfs/Data/sharedassets0.assets"
+size = 361
+sha256 = "e17bd03d79d6eaa8b7bda80cc1fe4467ad39fa309a51763c01ccc73c03c75812"
+
+[[file]]
+path = "romfs/Data/sharedassets1.assets"
+size = 217
+sha256 = "2f30b3602d3b685d048bef4610244dd977f1f904f717e2b3160c81541e919c2d"
+
+[[file]]
+path = "romfs/Data/sharedassets10.assets"
+size = 10721636
+sha256 = "8d4701c720c6cf567cf48a497b8a27dfdc351e178cea46bbda179ab4b824ca18"
+
+[[file]]
+path = "romfs/Data/sharedassets10.assets.resS"
+size = 58430272
+sha256 = "58aba9278b721b0ee820860258b6bfcb15b0fb98c7d2f56dd968c21a549e3b2d"
+
+[[file]]
+path = "romfs/Data/sharedassets10.resource"
+size = 333152
+sha256 = "3505544bd3d616f3ff4eae0519ac2a68cc9f76b482e83750c77992394b4c5f74"
+
+[[file]]
+path = "romfs/Data/sharedassets11.assets"
+size = 10204772
+sha256 = "3445bd601ec471ed7171b0e9974c57f351d13979e765dec9d6c16f9cbdcf91b9"
+
+[[file]]
+path = "romfs/Data/sharedassets11.assets.resS"
+size = 26450000
+sha256 = "820206304fd027c679ac0f29efccd5feceaa3caecafcf31ea5db491170e4c5aa"
+
+[[file]]
+path = "romfs/Data/sharedassets11.resource"
+size = 1682784
+sha256 = "902ca8b6fe74ef9bf83224f3e2379fb9437d52de9917caf571c7795ac935b605"
+
+[[file]]
+path = "romfs/Data/sharedassets12.assets"
+size = 13583668
+sha256 = "b44e1afed821cc3e3e7434c30af6324d54b08ee3b481c1adab2a943135f7fe0a"
+
+[[file]]
+path = "romfs/Data/sharedassets12.assets.resS"
+size = 28064128
+sha256 = "2e09e41fa0a052e74fe185f236559092d6ae579336425ea2a97415fd3e49ee0b"
+
+[[file]]
+path = "romfs/Data/sharedassets12.resource"
+size = 990496
+sha256 = "c7110d0d79202e3af70a30429cae5b1efc09fc670b10d47cd81f73f3abf4fae3"
+
+[[file]]
+path = "romfs/Data/sharedassets13.assets"
+size = 11329508
+sha256 = "5f47b32165c0ecc4621fcb4d1767f35e7d8fe7cf5ca6d0f7d78d89cd8a53b002"
+
+[[file]]
+path = "romfs/Data/sharedassets13.assets.resS"
+size = 50687072
+sha256 = "97bd57403db3bdc2455a591a9af9e099aedde7a7c4774127dc5094219fe02b5f"
+
+[[file]]
+path = "romfs/Data/sharedassets13.resource"
+size = 1662272
+sha256 = "a41d8938c7c8918f4811d5d66601989134985d3044e98274a0f9ed397808e61f"
+
+[[file]]
+path = "romfs/Data/sharedassets14.assets"
+size = 78405332
+sha256 = "1fa794d1ad93a1b6d1ee3d70dcfed159a0051e30e01970385f249dccb8cf277d"
+
+[[file]]
+path = "romfs/Data/sharedassets14.assets.resS"
+size = 64514624
+sha256 = "6e741a14acad99479a13756268a8d52c0aa8e39a487a2f54bdc63acaafd4f3b0"
+
+[[file]]
+path = "romfs/Data/sharedassets14.resource"
+size = 18594016
+sha256 = "6657effc80a61b14617a16580a8133ed2c42fa2e5f49a1bcecccc45b48e71d33"
+
+[[file]]
+path = "romfs/Data/sharedassets15.assets"
+size = 6502496
+sha256 = "7961e1b5d636fb3ea97440473428a14a7d10df51439df805a4c2b7fde05a68b1"
+
+[[file]]
+path = "romfs/Data/sharedassets16.assets"
+size = 44735556
+sha256 = "9dafd53b38f9ac12b5bb84128dc6c24d9262f71244aa25bdf531561075619420"
+
+[[file]]
+path = "romfs/Data/sharedassets16.assets.resS"
+size = 140870560
+sha256 = "b595019258be0b04c0c8209ebfd37c0acb542da3c9a536ae42713a20decc511e"
+
+[[file]]
+path = "romfs/Data/sharedassets16.resource"
+size = 16885664
+sha256 = "5e1d9f82d684fd2797b9f6b296de66a292d3c570bfc2b84cdf65a6beba8a5498"
+
+[[file]]
+path = "romfs/Data/sharedassets17.assets"
+size = 6438020
+sha256 = "9eaa8f97631d17b14bc7bdc64fa80f9d7c502197db4054c9a296973bc7e0e0ff"
+
+[[file]]
+path = "romfs/Data/sharedassets17.assets.resS"
+size = 101409328
+sha256 = "58009ec213460ed5e441129787ec1d0b6052f329ae82974b2b5765c6dc0dd2a9"
+
+[[file]]
+path = "romfs/Data/sharedassets17.resource"
+size = 4679264
+sha256 = "25ba89fc21995b7c2305ecc8694c93bb940ca2ce2763b79a173099b02027adb4"
+
+[[file]]
+path = "romfs/Data/sharedassets18.assets"
+size = 81994340
+sha256 = "0ea5ba847852fbfaf43684e38f7171b824f4fb207b0210a9f2dc8753c0720f7e"
+
+[[file]]
+path = "romfs/Data/sharedassets18.assets.resS"
+size = 62470624
+sha256 = "923703171543f455bf95dfc0c8f8801498eb7fdcc620859523b6748532229cca"
+
+[[file]]
+path = "romfs/Data/sharedassets18.resource"
+size = 749568
+sha256 = "3deb8184409e4b845b4eb17e3ffd017d6225dd2f35eb1e8bc32bb5d4323c2004"
+
+[[file]]
+path = "romfs/Data/sharedassets19.assets"
+size = 26232884
+sha256 = "337236300f7d5f301b2f59643c1e7f68ff238e87e4f61c296c6e7058c7a38018"
+
+[[file]]
+path = "romfs/Data/sharedassets19.assets.resS"
+size = 11667296
+sha256 = "d0a0cb9a44f31f382f4c3fe477ceeda7322d3044023315b6312515aa08064701"
+
+[[file]]
+path = "romfs/Data/sharedassets19.resource"
+size = 1745792
+sha256 = "81c85fc3e054c52e0cf82c48fe182ec80ee75d61adc08829e43c8c7cd7ea9838"
+
+[[file]]
+path = "romfs/Data/sharedassets2.assets"
+size = 173256740
+sha256 = "0d8be3f6ccfb984fdbc35b270787b944dc4c799c69e35c37c4b43ad860babbf7"
+
+[[file]]
+path = "romfs/Data/sharedassets2.assets.resS"
+size = 206697456
+sha256 = "afdd2258ab3bab01f05e48a76546718dd56d5c3685a18c011ca838defa44bdcd"
+
+[[file]]
+path = "romfs/Data/sharedassets2.resource"
+size = 256382464
+sha256 = "cb4257117859326c2fda22e92347f36923aa7520261f7d76155005fe9846dde5"
+
+[[file]]
+path = "romfs/Data/sharedassets20.assets"
+size = 10812180
+sha256 = "365bdf7fcca475ec6cb92459087f1d4d479b6763ac848a7a4e0a4bf2d19c9db7"
+
+[[file]]
+path = "romfs/Data/sharedassets20.assets.resS"
+size = 67709408
+sha256 = "b44f07c38e46b53b6d585bce89949e6a35ae9b9380e51e6b6c0cc6cd262152ed"
+
+[[file]]
+path = "romfs/Data/sharedassets20.resource"
+size = 863936
+sha256 = "4651b901967d7ed1086cffd70bbaf2266e9d949edf55a9007216ddef22f5b877"
+
+[[file]]
+path = "romfs/Data/sharedassets21.assets"
+size = 58206228
+sha256 = "790df2eb555993ebabcbea68de6c4dd488ea868a6c9cd4302fbbc9f2d8c69a37"
+
+[[file]]
+path = "romfs/Data/sharedassets21.assets.resS"
+size = 106984544
+sha256 = "5a29c89149442ae26600c30eac7a654598aa49e1be7f1e8d78d82313fd986b24"
+
+[[file]]
+path = "romfs/Data/sharedassets21.resource"
+size = 19612448
+sha256 = "cf03614b85fbdfa4739b49f620f734d9b1a76df7d0c9ac43ba9b78eb05eb5e22"
+
+[[file]]
+path = "romfs/Data/sharedassets22.assets"
+size = 76291012
+sha256 = "e7a1b91a736dd4fc5d9d69bef770e7c10728cbe03cda922e3d103a98e63dabfa"
+
+[[file]]
+path = "romfs/Data/sharedassets22.assets.resS"
+size = 40076384
+sha256 = "89a2d07a3fb2aedd1e8351ce9916716bf91354f00a734a9b04599b8ebb05a375"
+
+[[file]]
+path = "romfs/Data/sharedassets22.resource"
+size = 23411264
+sha256 = "2beb19eb17c44954e3719aa63e4a5073ed21fbed2bc4be48ce9b03eb1c1c56c5"
+
+[[file]]
+path = "romfs/Data/sharedassets23.assets"
+size = 20411588
+sha256 = "4ece71107af13db3e165bc6e89877a730a73e86e15912019d5d65208b31ee017"
+
+[[file]]
+path = "romfs/Data/sharedassets23.assets.resS"
+size = 94869872
+sha256 = "20d89beb23639b57c191850241585ee9db2926715893f8a24ff745179effc5d6"
+
+[[file]]
+path = "romfs/Data/sharedassets23.resource"
+size = 6000224
+sha256 = "087af3a4dc90af377f7958689a9b1a8d94a2b2d31a57bca28f3a3ae61c37dbb4"
+
+[[file]]
+path = "romfs/Data/sharedassets24.assets"
+size = 12540980
+sha256 = "6b961e978ae7f76f8db95ca269ddeac0368fdb3751a7899d160e2aee1938d34b"
+
+[[file]]
+path = "romfs/Data/sharedassets24.assets.resS"
+size = 70840512
+sha256 = "97e7bc9764f6c78220ac33260972d325b37118ee7da6cd0e89352716a41f8460"
+
+[[file]]
+path = "romfs/Data/sharedassets24.resource"
+size = 997856
+sha256 = "641502ee15da1fd49b61b7f76574477a56db25bcc9891e8524f441f8da06bdbf"
+
+[[file]]
+path = "romfs/Data/sharedassets25.assets"
+size = 42163860
+sha256 = "aae54132aea78c6241b356dca8a19c46b2b3b3d92d6e6b17726403c0793a51cd"
+
+[[file]]
+path = "romfs/Data/sharedassets25.assets.resS"
+size = 49981584
+sha256 = "33d77135fd2396f4b1fd0eb54a5d9ef24e699435dee984eb046ac25e715b8974"
+
+[[file]]
+path = "romfs/Data/sharedassets25.resource"
+size = 16397504
+sha256 = "bc7be2f61270f5af703ec05e7f264ecbfc8f1c2f8d4c7accc1ddf184d2b9c4e2"
+
+[[file]]
+path = "romfs/Data/sharedassets26.assets"
+size = 10036708
+sha256 = "851b2b39470e408a36ca964aded9f7f3e5c469f633263b19609c79e371642c67"
+
+[[file]]
+path = "romfs/Data/sharedassets26.assets.resS"
+size = 35753600
+sha256 = "ffc127ba57ad69a049e181be81435731c773f31c07c414d7bc08e8da9db40853"
+
+[[file]]
+path = "romfs/Data/sharedassets26.resource"
+size = 4719072
+sha256 = "c1fbd1ba0f8c512f4a4d97364e92076e2a49f52f7887d8475e905c7eac066760"
+
+[[file]]
+path = "romfs/Data/sharedassets27.assets"
+size = 19208164
+sha256 = "db20991671584e8b36e503c1734f656881242f04dfa057cb54352043b6ad3190"
+
+[[file]]
+path = "romfs/Data/sharedassets27.assets.resS"
+size = 82846560
+sha256 = "c41dcdfe408c42bfd918d1c15b7c37c4887fc6f42ede1ea8239caebd49160180"
+
+[[file]]
+path = "romfs/Data/sharedassets27.resource"
+size = 15978848
+sha256 = "20abecd377f964d070b492b6468d7fa0e74a30d1fdb405f3f2a2dca46eb1e2f2"
+
+[[file]]
+path = "romfs/Data/sharedassets28.assets"
+size = 12722868
+sha256 = "ec212e04f75138ee3f830cdb1f8f847e2b6156c440370d29784317653e562a54"
+
+[[file]]
+path = "romfs/Data/sharedassets28.assets.resS"
+size = 43611104
+sha256 = "4e45a377ac8671366c6e3b3b458ceaefa4e0c47193b8a033b7a02325fbc95016"
+
+[[file]]
+path = "romfs/Data/sharedassets28.resource"
+size = 6805696
+sha256 = "5f54a3ca5a7185d7825684b70897c1a256ecfec57fd0ebf9d613c1d5c8b8f8fd"
+
+[[file]]
+path = "romfs/Data/sharedassets29.assets"
+size = 9894388
+sha256 = "147dfcf223f9dcbca70fbf4ff8978c1a56a33d3d286a0c6e3926ca234b94aaa9"
+
+[[file]]
+path = "romfs/Data/sharedassets29.assets.resS"
+size = 36574816
+sha256 = "850d746146fdc7415a4eee4d5609240eded724e940d151520b8c577549ec7d02"
+
+[[file]]
+path = "romfs/Data/sharedassets29.resource"
+size = 3495776
+sha256 = "612e9548968df64c579d8eb0faa94d1e84a78115c9af3f9f4eb55ba516d2028d"
+
+[[file]]
+path = "romfs/Data/sharedassets3.assets"
+size = 19110004
+sha256 = "410e736fcfd9f7a8cd58568d8587653e7033b36be85e34c55833b280e4fb5282"
+
+[[file]]
+path = "romfs/Data/sharedassets3.assets.resS"
+size = 66445264
+sha256 = "7a1f25144487f8fe09212623601ab2a4ba6457a39456389bdf5be62c0da63b90"
+
+[[file]]
+path = "romfs/Data/sharedassets3.resource"
+size = 73215968
+sha256 = "401c7af48174bcabcd2022666f097b56007bf2cd53516fe916642a477c7becd8"
+
+[[file]]
+path = "romfs/Data/sharedassets30.assets"
+size = 108267076
+sha256 = "2cc3dc7eefaea063434d271b63268449c7ca5a9b2564e958862ec65c5257cb7b"
+
+[[file]]
+path = "romfs/Data/sharedassets30.assets.resS"
+size = 78550928
+sha256 = "b90775ff0358c35c652f382712992aeab93b513a65478cc9d649535acaf69069"
+
+[[file]]
+path = "romfs/Data/sharedassets30.resource"
+size = 15142592
+sha256 = "7a1a92cac5063d2229dde07979c214fa9a507929268501280d8bf033c12efe58"
+
+[[file]]
+path = "romfs/Data/sharedassets31.assets"
+size = 14257588
+sha256 = "82952377265515520684dc5607a262721c15dc5188bc0d3a3c7f25f7a78a6282"
+
+[[file]]
+path = "romfs/Data/sharedassets31.assets.resS"
+size = 86283808
+sha256 = "726a758bda6424203681dddffd5de2eabf42b6ef72c9da5e8b744f844eaa1a1e"
+
+[[file]]
+path = "romfs/Data/sharedassets31.resource"
+size = 4900224
+sha256 = "84353f8016acdecf4e394ded8566b0dfb8df1d979dd35fb60ccb6680eb63f607"
+
+[[file]]
+path = "romfs/Data/sharedassets32.assets"
+size = 12450372
+sha256 = "34823a2065c98dd23a4fabd134470cdf9cd874b56a8f2f80304721d4c000c1ec"
+
+[[file]]
+path = "romfs/Data/sharedassets32.assets.resS"
+size = 112559008
+sha256 = "d9c113735911c2443ae8dee731e0bf7a2e53d55fc459002b095c2ff3b025ee09"
+
+[[file]]
+path = "romfs/Data/sharedassets32.resource"
+size = 8460128
+sha256 = "90c051ee400680a1404df07be914933d65360c4cb96701dde97a888c0bb3a2ec"
+
+[[file]]
+path = "romfs/Data/sharedassets33.assets"
+size = 10877796
+sha256 = "c708d71ccd6e7aa00171726bfb43ee8196b77a10986e24e920e64a85cc2744f6"
+
+[[file]]
+path = "romfs/Data/sharedassets33.assets.resS"
+size = 128319952
+sha256 = "3178197e76307bb9748c53ccbcf3baf60d91b12c029bbda68d9fb7b12ecc364b"
+
+[[file]]
+path = "romfs/Data/sharedassets33.resource"
+size = 5854880
+sha256 = "a18b0faa191eeeeab65750274b22e7a9d5d83e4aeed855042147f12925eb1c2b"
+
+[[file]]
+path = "romfs/Data/sharedassets34.assets"
+size = 9728708
+sha256 = "2c5bdf3b3a68889d6b412ba521e09c342cb0d573868f3957ac44f1f908bbc87c"
+
+[[file]]
+path = "romfs/Data/sharedassets34.assets.resS"
+size = 37905728
+sha256 = "907fc61a52a927a85129a708130dcfa6912898de39c684b87f53134765638992"
+
+[[file]]
+path = "romfs/Data/sharedassets34.resource"
+size = 7768640
+sha256 = "f8d7e4252a0f373471713b50468e3135fc94ace3c49d8b6a88dc536740d66d8d"
+
+[[file]]
+path = "romfs/Data/sharedassets35.assets"
+size = 13625604
+sha256 = "2dd870dec7077ce6d6dfe6e6c86f577e31829f5357fbc3958c11951eb7ed0673"
+
+[[file]]
+path = "romfs/Data/sharedassets35.assets.resS"
+size = 88916688
+sha256 = "70a26324312b9a09ff8bc4a93309a5eed352affda1261e4141e10fccc9bc5cb7"
+
+[[file]]
+path = "romfs/Data/sharedassets35.resource"
+size = 2815712
+sha256 = "a7c42e2f8243d984e67ba36a8ebc43f14a0a877e2dadca1dfa66ec26162e1afe"
+
+[[file]]
+path = "romfs/Data/sharedassets36.assets"
+size = 25382612
+sha256 = "19d382f81035a7e5bb210db3127e8c6df24434fafe9d33f0395b6622bf70748a"
+
+[[file]]
+path = "romfs/Data/sharedassets36.assets.resS"
+size = 60565728
+sha256 = "d6230b88c8610c1b6097766b84b1dd7a24602d943edda356a0b3c94f2086fee1"
+
+[[file]]
+path = "romfs/Data/sharedassets36.resource"
+size = 1165728
+sha256 = "e4f2a0071ce6c8ff7907b5a7dfec743577d9b211848d3e0a56c577e2f3c9e199"
+
+[[file]]
+path = "romfs/Data/sharedassets37.assets"
+size = 27902516
+sha256 = "c39ae3a9c4546d7439a8ff06ceb196691dd89a99c83aae966a2259d7a3338a1d"
+
+[[file]]
+path = "romfs/Data/sharedassets37.assets.resS"
+size = 78106592
+sha256 = "c3aa9a7b19c66ffc5bb331ab0a737463f295825ac4e64f6c0294313d1cb9a44d"
+
+[[file]]
+path = "romfs/Data/sharedassets37.resource"
+size = 6908640
+sha256 = "49b179a340121a76d8ad36113f4dcb52878e1f65d4574bb514b9f785264612a9"
+
+[[file]]
+path = "romfs/Data/sharedassets38.assets"
+size = 25759972
+sha256 = "b44d91fa6d5617b10459e5b5b47ed06c12cbda73147af47a50eb84aafd652ca5"
+
+[[file]]
+path = "romfs/Data/sharedassets38.assets.resS"
+size = 189255504
+sha256 = "31c819046ce3918d4f59458d8041eca609ebfeaa321719e99b4d56c6fafd1ede"
+
+[[file]]
+path = "romfs/Data/sharedassets38.resource"
+size = 13266496
+sha256 = "3bde84db3067aecc18827c9582db56f6662bbf75ab161f5b8dc96c0ce7dd2da9"
+
+[[file]]
+path = "romfs/Data/sharedassets39.assets"
+size = 21901892
+sha256 = "9a71f81af43da47cb7ad9e478044d1cb04424a3f1f00b648a8395f8c4eb7fc28"
+
+[[file]]
+path = "romfs/Data/sharedassets39.assets.resS"
+size = 64936096
+sha256 = "9830f3847b6e00b819946a876b298de68ad01a78d4dff3fe18db0e8d69031d25"
+
+[[file]]
+path = "romfs/Data/sharedassets39.resource"
+size = 6932288
+sha256 = "f0bc0019ab6175bac5978d68264f66262bdd5d9596026edc8f06727560063146"
+
+[[file]]
+path = "romfs/Data/sharedassets4.assets"
+size = 328724
+sha256 = "60bc1646416694536dce99a155794b9c9dea1fce2307cb1fd4019aae6e8c58b5"
+
+[[file]]
+path = "romfs/Data/sharedassets4.assets.resS"
+size = 18917056
+sha256 = "d4ebd538c78eca612081967804f7c647d1e375430d0034b066c126c8501aa48b"
+
+[[file]]
+path = "romfs/Data/sharedassets40.assets"
+size = 23936724
+sha256 = "eb99a05721190b4acac631cf53cec588c4a3bf16e42edc568b86cc5950ec908e"
+
+[[file]]
+path = "romfs/Data/sharedassets40.assets.resS"
+size = 38560384
+sha256 = "e253af44cca7d27ea27a9b7604c14aafce7bfd0fade158af12ee50046da2015e"
+
+[[file]]
+path = "romfs/Data/sharedassets40.resource"
+size = 1292320
+sha256 = "054c8925e45797eeb6aeac664801b82ab4fb9f51a18a9a72a319d87b17be609b"
+
+[[file]]
+path = "romfs/Data/sharedassets41.assets"
+size = 38106180
+sha256 = "e7a1b98dcc7e9435dc82aa202839666ddb43cadf09ef3474afc00beeb8459082"
+
+[[file]]
+path = "romfs/Data/sharedassets41.assets.resS"
+size = 31879664
+sha256 = "c3137d04881682d71ba7224bba1c57d551a05a5a48e05f4dac11e811cc1c0268"
+
+[[file]]
+path = "romfs/Data/sharedassets41.resource"
+size = 11224512
+sha256 = "1dab0525dd17ece21092ad8b4c30cb126e35971c0cbd13dac208f46e082ae5eb"
+
+[[file]]
+path = "romfs/Data/sharedassets42.assets"
+size = 26760564
+sha256 = "4bc15c642d03f1c51852aef194b6461fe1ee0c76f9fe1e89ad59f9fd892c8a9d"
+
+[[file]]
+path = "romfs/Data/sharedassets42.assets.resS"
+size = 59002944
+sha256 = "7c45a99b417f70e03e0001cd93ca1bde70bc8a72cdaf4773709677e849e724df"
+
+[[file]]
+path = "romfs/Data/sharedassets42.resource"
+size = 2262784
+sha256 = "72d6f8807446d2909ca02ec409379ce4d8df7838ddc8c831bf5898d40597da86"
+
+[[file]]
+path = "romfs/Data/sharedassets43.assets"
+size = 146191924
+sha256 = "99cb24dd64883ca215ee68a085822e7889d70bfe6c77b677a3d9deca2bd58f79"
+
+[[file]]
+path = "romfs/Data/sharedassets43.assets.resS"
+size = 66028608
+sha256 = "79101dfe417cb709059def71c124267136b6744370698b55624dbe6bf14746cc"
+
+[[file]]
+path = "romfs/Data/sharedassets43.resource"
+size = 15198528
+sha256 = "21acddd84f98797613bde87f6b4a5d255cc7670b6b5e4344b4aaffea50e6af78"
+
+[[file]]
+path = "romfs/Data/sharedassets44.assets"
+size = 9451044
+sha256 = "7f0a416ed4a97f73c6bb02e7f2687a52c921a5d68fdad4ca4f54e7b1f3129329"
+
+[[file]]
+path = "romfs/Data/sharedassets44.assets.resS"
+size = 71398512
+sha256 = "ca22b503cd2ca1fb441f3960a981a2c3b58f88d0276cac8035dac1633c346e68"
+
+[[file]]
+path = "romfs/Data/sharedassets44.resource"
+size = 6387552
+sha256 = "9b01a0613a97613e2861ce978f333c249a3d69161a227acb16d7562c38917779"
+
+[[file]]
+path = "romfs/Data/sharedassets45.assets"
+size = 10526180
+sha256 = "371db248b43cff04b24643a61f6758b974dac67f0274630683f178736f7ef69e"
+
+[[file]]
+path = "romfs/Data/sharedassets45.assets.resS"
+size = 62390800
+sha256 = "642aa7ed6d47323106a466ca8fd279321a81093ef82fac71abf3f584ab82136f"
+
+[[file]]
+path = "romfs/Data/sharedassets45.resource"
+size = 2447840
+sha256 = "896b141a32585c93331bbfb6fcfa9a8eacd83d840447a00da34e859a85e571ca"
+
+[[file]]
+path = "romfs/Data/sharedassets46.assets"
+size = 12847188
+sha256 = "b17ae632b7ed6907a758bb32be384e7749973a4e39515c0c26aa532eb68b7ae6"
+
+[[file]]
+path = "romfs/Data/sharedassets46.assets.resS"
+size = 85760704
+sha256 = "cf8597b1b1a9aee616e51f3ddbb248b2480658581997d04961d58fa2676021bf"
+
+[[file]]
+path = "romfs/Data/sharedassets46.resource"
+size = 1468416
+sha256 = "4ee58dd77069d32501e334ff9c47f8e9fa6e76f6719ef687be2b2384bd381e9f"
+
+[[file]]
+path = "romfs/Data/sharedassets47.assets"
+size = 10290548
+sha256 = "abddddb34f607e126b715f21113352aecdba2acc30aa710da8e0b8d86b7d3827"
+
+[[file]]
+path = "romfs/Data/sharedassets47.assets.resS"
+size = 102225600
+sha256 = "75556df8ec805b99234de219a76fcb5691e6fe89ba01744de63e9a8aa7af01d3"
+
+[[file]]
+path = "romfs/Data/sharedassets47.resource"
+size = 1208928
+sha256 = "379eaccb47959b6769c46225a2aaa5aa00f81019b98ccb36bc37ba86d439166b"
+
+[[file]]
+path = "romfs/Data/sharedassets48.assets"
+size = 10117956
+sha256 = "85522ddcb0853aee2db74eee3dd909e21240c1c38142c589d8802affb16b93e1"
+
+[[file]]
+path = "romfs/Data/sharedassets48.assets.resS"
+size = 107835792
+sha256 = "1f70170ec371272bdc0eef70fba602801937b1512014fa37c1b4da59572a94f4"
+
+[[file]]
+path = "romfs/Data/sharedassets48.resource"
+size = 314208
+sha256 = "af6373ef81159bb01481313533a702cd2107c12fd406ff9804c2f45fa1831dc5"
+
+[[file]]
+path = "romfs/Data/sharedassets49.assets"
+size = 8480468
+sha256 = "e4aba65eabe415f04b8131fd2336f2c0ea90b3e521c4a4489bb56835cf0535e9"
+
+[[file]]
+path = "romfs/Data/sharedassets49.assets.resS"
+size = 61627600
+sha256 = "7d88ae821306bc38153f26b0d0ab95f91f24ac8575719fdf0733e2fc3c2e1af1"
+
+[[file]]
+path = "romfs/Data/sharedassets49.resource"
+size = 171392
+sha256 = "b2b3e42702027eb426a30bb1d63a2311c47a5ed0d7ef54ec4611c15f0a491717"
+
+[[file]]
+path = "romfs/Data/sharedassets5.assets"
+size = 282093316
+sha256 = "f38ada92e8005fc9ff3f43ea93afed2dbc4b20f4d5388399d05f3fe260ccdca7"
+
+[[file]]
+path = "romfs/Data/sharedassets5.assets.resS"
+size = 3162224
+sha256 = "5c64952d5dab32ccef5e4ec70248621fca67c93270444c0752699f38c10f875c"
+
+[[file]]
+path = "romfs/Data/sharedassets50.assets"
+size = 7659556
+sha256 = "adda1e06a66ac328425db2da9ae0a3ed4863609e85e5a0da6e81c5485eeaff4d"
+
+[[file]]
+path = "romfs/Data/sharedassets50.assets.resS"
+size = 68310496
+sha256 = "c36c0ca219329afd255c215801c90fdcc160c3a1d68cdc1c3b47f5344ca1f433"
+
+[[file]]
+path = "romfs/Data/sharedassets51.assets"
+size = 8499732
+sha256 = "0c7ee6ad49a5a24a0e1ba96ec58a1c87ebd537f7bf313720f0bc4288b1f272b3"
+
+[[file]]
+path = "romfs/Data/sharedassets51.assets.resS"
+size = 107136288
+sha256 = "c578d4c114400c14a20ff0db123543d15d3602f0b24690840d988687bc873fe9"
+
+[[file]]
+path = "romfs/Data/sharedassets51.resource"
+size = 3884096
+sha256 = "10b13ce9ab7b08de41d4e98ac4343fde7a867ea8a40470eccb68a31f11160e39"
+
+[[file]]
+path = "romfs/Data/sharedassets52.assets"
+size = 237415204
+sha256 = "b9efed81b9be870fb576f4fcc4d167850feb4c2bab6a6538495ccea4915392b9"
+
+[[file]]
+path = "romfs/Data/sharedassets52.assets.resS"
+size = 122464624
+sha256 = "01840deff00a08a1ffcd667db3569935c2d29f68f7080b1933e6fdcaf8a7afed"
+
+[[file]]
+path = "romfs/Data/sharedassets52.resource"
+size = 32962784
+sha256 = "197b61f5805d2847dc8e00f250f64364503c5c3a4749d90c46af8dcfaf5021fd"
+
+[[file]]
+path = "romfs/Data/sharedassets53.assets"
+size = 11914308
+sha256 = "15234ae2723566c819f4dd8fa7b38b9f0acbfb3e1a285f8c68e2c4de922cec1e"
+
+[[file]]
+path = "romfs/Data/sharedassets53.assets.resS"
+size = 104204736
+sha256 = "a8177e793c746234819605ab65e22480d7795af84d6c01e574e0c988292e9649"
+
+[[file]]
+path = "romfs/Data/sharedassets53.resource"
+size = 2365696
+sha256 = "464d4f65f6dc190419a06a503c01f4cd3b026a09853f846e7b468dca8c4d9a80"
+
+[[file]]
+path = "romfs/Data/sharedassets54.assets"
+size = 26677892
+sha256 = "6af88a3b80fd71c558eccc52d49f452a01e9ffef989f6adc67c6f6f304a2d765"
+
+[[file]]
+path = "romfs/Data/sharedassets54.assets.resS"
+size = 76466144
+sha256 = "7d8ada559b6f25772851cb2f9b6391ff1298edbbc177d76f64d2be2e830bdc19"
+
+[[file]]
+path = "romfs/Data/sharedassets54.resource"
+size = 15876608
+sha256 = "cf04d2adfe300f0a44433a92249734ab05ac935e8a43391949d34f08f1506646"
+
+[[file]]
+path = "romfs/Data/sharedassets55.assets"
+size = 8410804
+sha256 = "b0469d5bad81d7065644c5fb5be0391220249af0c65272740d9bcc85ac4a36fd"
+
+[[file]]
+path = "romfs/Data/sharedassets55.assets.resS"
+size = 30782752
+sha256 = "c2ec29c725ce5588a9df074abef1ee0219554669614e4633dd07de2368574304"
+
+[[file]]
+path = "romfs/Data/sharedassets55.resource"
+size = 938688
+sha256 = "2a7227784cfccaf4b3c4f0417774f311b842346354bd110b5ba1667cda5f1011"
+
+[[file]]
+path = "romfs/Data/sharedassets56.assets"
+size = 8428660
+sha256 = "49d20ebf0cb7ab62461c1121acb755fdf7dfec4702e32c0e27adfc429b6aba9d"
+
+[[file]]
+path = "romfs/Data/sharedassets56.assets.resS"
+size = 63742976
+sha256 = "5f0ed1a159f73b193cb3273e5f4cdc52f589d5f6b6262cff2383b13c6d08bc71"
+
+[[file]]
+path = "romfs/Data/sharedassets56.resource"
+size = 7480064
+sha256 = "947e282364bf28b06a33c2b27e164f9bd22c8bb414a788b68ca9ffc3e8d9b005"
+
+[[file]]
+path = "romfs/Data/sharedassets57.assets"
+size = 24919908
+sha256 = "9688e77dcb2e705a004fb581f4b6c2177244fcbc217febe5bc3542fde93dccbb"
+
+[[file]]
+path = "romfs/Data/sharedassets57.assets.resS"
+size = 51503040
+sha256 = "0536a841d47a05b444c2f72bcd779642477e6896e4cec779efd9ee4b5f6fcb5b"
+
+[[file]]
+path = "romfs/Data/sharedassets57.resource"
+size = 221504
+sha256 = "985dce97d0eec7ed55ece79873ca874e17e6a7a626d8a50cd4205dadfbf4ad11"
+
+[[file]]
+path = "romfs/Data/sharedassets58.assets"
+size = 9967492
+sha256 = "13cce73883291f6907f6aa386744afc8fc6563c48c3d420b035735bd92534902"
+
+[[file]]
+path = "romfs/Data/sharedassets58.assets.resS"
+size = 71050096
+sha256 = "35d4bb46010479df67bd833c790f92cfd4da591cea920cca2a2cbba56947d5b7"
+
+[[file]]
+path = "romfs/Data/sharedassets58.resource"
+size = 4398176
+sha256 = "855056b19c97769b43fd3abb2803afb5e35d1800b0011638894594b0f62643c6"
+
+[[file]]
+path = "romfs/Data/sharedassets59.assets"
+size = 11850580
+sha256 = "af6960eb9bf1c893bf97185d7ba158419c4e880279667fcd4ddde15fc177bb6e"
+
+[[file]]
+path = "romfs/Data/sharedassets59.assets.resS"
+size = 76488160
+sha256 = "ff744ac2d113c3524b5b7aa7b1db3ad4ca1a53c325e4c974667937dee6b6b0b4"
+
+[[file]]
+path = "romfs/Data/sharedassets59.resource"
+size = 286848
+sha256 = "a2f27f511d177b6642fe2715150dd569b639df4491fc0fb51a3e60f1c47d0f4f"
+
+[[file]]
+path = "romfs/Data/sharedassets6.assets"
+size = 33560916
+sha256 = "bf9d3a24ec3500e90ee5f1707e736521534507950720f6383a69b215acd16c1a"
+
+[[file]]
+path = "romfs/Data/sharedassets6.assets.resS"
+size = 72525296
+sha256 = "719223dd9b80a269a795278d945dc655e4a2ce9b66ad861122681968ae674b35"
+
+[[file]]
+path = "romfs/Data/sharedassets6.resource"
+size = 14733600
+sha256 = "570baf15329edbc5d2ad8ca073df12812dae7434f05610a6e02198ccea86a629"
+
+[[file]]
+path = "romfs/Data/sharedassets60.assets"
+size = 8179172
+sha256 = "ec501f9249d7cbcbaae11aad442b7c795bc9ca0836f2b41ace17986b2d72a60b"
+
+[[file]]
+path = "romfs/Data/sharedassets60.assets.resS"
+size = 75609056
+sha256 = "9543692581d78a5277003738c29b1d1067bf1ebda84f06b76f96b05631c0b4f0"
+
+[[file]]
+path = "romfs/Data/sharedassets60.resource"
+size = 1694624
+sha256 = "9d1c02e1f310893a617550fd0bcbe174bfd30da768b3444a0cf5ba50dabaa4bd"
+
+[[file]]
+path = "romfs/Data/sharedassets61.assets"
+size = 135268308
+sha256 = "78260ae53e555552bd72fc5cfbc44ecb6415b42693615db35ec2762385698d0e"
+
+[[file]]
+path = "romfs/Data/sharedassets61.assets.resS"
+size = 44463568
+sha256 = "ef8426dde1791a68625cfb827b410050ff36f6b0b1cc20fb455bbe9739d1475d"
+
+[[file]]
+path = "romfs/Data/sharedassets61.resource"
+size = 20792736
+sha256 = "5ebebe9bd57c9a7694b7d2ae9cb5fbc75f1d75f085c810d1d6c94167d7615930"
+
+[[file]]
+path = "romfs/Data/sharedassets62.assets"
+size = 23723044
+sha256 = "e893061040b72ca5a41043c071df5617fb068b51303fc0d14c67dbf4bfaf95b1"
+
+[[file]]
+path = "romfs/Data/sharedassets62.assets.resS"
+size = 57927440
+sha256 = "193b5b01e85b7526789f7fb9d45f32b0808b2cc818fd3e87d026676ebfdfc7d2"
+
+[[file]]
+path = "romfs/Data/sharedassets62.resource"
+size = 3709536
+sha256 = "ea3f7ede387a375886b308391a308e72ada6bf3273270d4951496685b16f53d1"
+
+[[file]]
+path = "romfs/Data/sharedassets63.assets"
+size = 10063348
+sha256 = "b3e79848dcb1952e2dc789a6f0c647c8fbe0d88582dd1c66dcecaa3a8eab0165"
+
+[[file]]
+path = "romfs/Data/sharedassets63.assets.resS"
+size = 82834928
+sha256 = "d59a7edbe1831509fd162043b509d8f6bef757e2973501e3069c1786cbed9b83"
+
+[[file]]
+path = "romfs/Data/sharedassets63.resource"
+size = 2592224
+sha256 = "f9c2fff4150015030101f90aa39d9120cfd6cb545b0117173a23a98e7b5b2b93"
+
+[[file]]
+path = "romfs/Data/sharedassets64.assets"
+size = 10450692
+sha256 = "1996aa60632bf8d6dc82b6fd6f08b58fb78d01761c617f5bc1c87886f42cf351"
+
+[[file]]
+path = "romfs/Data/sharedassets64.assets.resS"
+size = 62352592
+sha256 = "8f39c088686e55e9f6b72eb16b1f71e39f3e152f200eaea0fdacadfd354bacbd"
+
+[[file]]
+path = "romfs/Data/sharedassets64.resource"
+size = 1057344
+sha256 = "8b936394a7d40a0a92386a0a0c1cba37ee1a3329b73397bb70b9dc7f23d7d414"
+
+[[file]]
+path = "romfs/Data/sharedassets65.assets"
+size = 23971300
+sha256 = "3f0b48dd3f46c44a94e2778c181ffbad5d19e7bcf31d117e6f34d1ffb8dc5c57"
+
+[[file]]
+path = "romfs/Data/sharedassets65.assets.resS"
+size = 41618064
+sha256 = "027436b141ed3006d6706f9033f0d75ddf4e92172aeae979fe786dc0d59455e4"
+
+[[file]]
+path = "romfs/Data/sharedassets65.resource"
+size = 12697184
+sha256 = "7d1fe882ac11e6a0f8f75c3959d0b97050915d4d3cf03db46be62fbef1aec56a"
+
+[[file]]
+path = "romfs/Data/sharedassets66.assets"
+size = 10642304
+sha256 = "eaf9ed6f237bdb54373ee54007e6df3e8f5d184bcd38ec5327a9175a0c9952c1"
+
+[[file]]
+path = "romfs/Data/sharedassets66.assets.resS"
+size = 60614880
+sha256 = "b5042b9df63613d5a5c9fb468436cb348c9dbd2b1516cd135dc3841300c4c6bc"
+
+[[file]]
+path = "romfs/Data/sharedassets66.resource"
+size = 4771488
+sha256 = "0b4cdedb5bc57597e95a89ebd48c1968fa2137cc008e326171099d56bb37a4bd"
+
+[[file]]
+path = "romfs/Data/sharedassets67.assets"
+size = 7236852
+sha256 = "f29fe76592bd6213f332df86e20a408e7d92eed348cf48faf1b11bc277ad5f5e"
+
+[[file]]
+path = "romfs/Data/sharedassets67.assets.resS"
+size = 60573696
+sha256 = "86c56a63970ea820a2329e8e2c80a9773c939d2b851a758f814e368442c5ea7d"
+
+[[file]]
+path = "romfs/Data/sharedassets67.resource"
+size = 25766848
+sha256 = "48f3d8e6e31f9516db980ff91bb784fa6d2045f71939cd7bccf893657aa358dd"
+
+[[file]]
+path = "romfs/Data/sharedassets68.assets"
+size = 8264964
+sha256 = "622e20f93b5d4d882af64daa465a0292bb7b08118e5d23d81b4d48932b740b14"
+
+[[file]]
+path = "romfs/Data/sharedassets68.assets.resS"
+size = 64553984
+sha256 = "7d817e360c874926e4abc255e3f1a242885e5715597a6a854115f680d44e6e76"
+
+[[file]]
+path = "romfs/Data/sharedassets68.resource"
+size = 1108416
+sha256 = "b2e043cb5a7251fcb912264812e851734ea1fc5a23206d4698e8ad4b5a39cfc6"
+
+[[file]]
+path = "romfs/Data/sharedassets69.assets"
+size = 19375044
+sha256 = "2c2743dd74b3602661155d81ddb9638a669acf749f667fdc51e07d4d8db61edd"
+
+[[file]]
+path = "romfs/Data/sharedassets69.assets.resS"
+size = 35134848
+sha256 = "5f5cd4e61c1f8851ac28ac4c6f0d5120657a43fccdbf79012ba1bacff5354943"
+
+[[file]]
+path = "romfs/Data/sharedassets69.resource"
+size = 705056
+sha256 = "497abc148bfd1243a69135c3bbd6255b4d5b526b5e95b4806b0c63d9c002a3a0"
+
+[[file]]
+path = "romfs/Data/sharedassets7.assets"
+size = 12816548
+sha256 = "facb1e33814b4d1b332395edc902320e3babe86d2d46975760990fe17bc21362"
+
+[[file]]
+path = "romfs/Data/sharedassets7.assets.resS"
+size = 45982160
+sha256 = "2d617903bef18c89405eff07674549c54dea87076784099cbebeb62a74e388e2"
+
+[[file]]
+path = "romfs/Data/sharedassets7.resource"
+size = 3127680
+sha256 = "c2cb942dc869c43b3885f5a982ab9dc83538ae3a971307d57dd36b0c7680c090"
+
+[[file]]
+path = "romfs/Data/sharedassets70.assets"
+size = 237773204
+sha256 = "7a7f193ac16702314640f9ea9c6393f183cb9ba555d846e929343ec8742ee4d1"
+
+[[file]]
+path = "romfs/Data/sharedassets70.assets.resS"
+size = 24350368
+sha256 = "4961a4424ab45658220387be9a00803b9230b14c0d7cb0541f4e67731ee722c4"
+
+[[file]]
+path = "romfs/Data/sharedassets70.resource"
+size = 16869696
+sha256 = "e5fc73af1a97dcad80844c9a673059f2579492150dcb3ed5ce16cf8594e1cd66"
+
+[[file]]
+path = "romfs/Data/sharedassets71.assets"
+size = 11852028
+sha256 = "3af2ef097efb7f508c39470ee06cdf8599dc1ed3657b3ea927077e0d278b7f98"
+
+[[file]]
+path = "romfs/Data/sharedassets71.assets.resS"
+size = 227545856
+sha256 = "1293603305949c54d12fe11d2e32e2fcb50c33048f2ef09d9263d85e56f2a718"
+
+[[file]]
+path = "romfs/Data/sharedassets71.resource"
+size = 2581600
+sha256 = "b5575c3615d70d74bd15cc83165dff7a32f9d81daeb89b8510e78dcb5c93a8a3"
+
+[[file]]
+path = "romfs/Data/sharedassets72.assets"
+size = 21490276
+sha256 = "9fd08022fceba896fb51d01b6a9cf126f72a1c1a6e6b61ab050b8e8788e58d08"
+
+[[file]]
+path = "romfs/Data/sharedassets72.assets.resS"
+size = 139990864
+sha256 = "73a731f8d65771103ece96c024a4469c4c11dac69326d0d5b227e1f4ce958119"
+
+[[file]]
+path = "romfs/Data/sharedassets72.resource"
+size = 13551200
+sha256 = "d7841b850033d78bc4365793e9c314a6403d019f489106d5160eb582bdd1f92e"
+
+[[file]]
+path = "romfs/Data/sharedassets73.assets"
+size = 24435028
+sha256 = "39d8a9eb427c9c0792e013a8ae7c8bf9c42acdb70f15593169fe650fb97926b6"
+
+[[file]]
+path = "romfs/Data/sharedassets73.assets.resS"
+size = 184782832
+sha256 = "16974b8d94d623cc3230e1c4a1e5ef971f2d91a897e055a2de3262cda03e5958"
+
+[[file]]
+path = "romfs/Data/sharedassets73.resource"
+size = 6733760
+sha256 = "9ad1b40cb623ea71f824fc7e9bb0fbce3574bea5d88bc7dda4fe91de476beab9"
+
+[[file]]
+path = "romfs/Data/sharedassets74.assets"
+size = 27205428
+sha256 = "09586ec494b25c171eea764bcec9dec21e44d40b389b3a52d08ffe7e86866d67"
+
+[[file]]
+path = "romfs/Data/sharedassets74.assets.resS"
+size = 22132064
+sha256 = "592ec84c71c8bbe9149ac3e549a1afe6c61e31809e15e5a1026aefe52ac8ff9d"
+
+[[file]]
+path = "romfs/Data/sharedassets74.resource"
+size = 8476256
+sha256 = "e11b4a90f4fc9554c22e7047bb0ee09d8fccd474b2e7302cdb4f6d981f951a7c"
+
+[[file]]
+path = "romfs/Data/sharedassets75.assets"
+size = 12709556
+sha256 = "70427309b7ab6001d655e419ae0f3e07a6cd897c96168404e9830bde05b4b574"
+
+[[file]]
+path = "romfs/Data/sharedassets75.assets.resS"
+size = 118860288
+sha256 = "838de7232e0eac0685b2e3437c0eee816218840e708182ab1dfdd4802b2e2daa"
+
+[[file]]
+path = "romfs/Data/sharedassets75.resource"
+size = 898944
+sha256 = "e3fdee3206706bc5d510a862856643fe4b8fb0a51ab158a15cce0133cee0833e"
+
+[[file]]
+path = "romfs/Data/sharedassets76.assets"
+size = 8760660
+sha256 = "8a1cb423addfee01a32eee2d1a93d1f556f4f76d8364d63a98a068d22d83bb1e"
+
+[[file]]
+path = "romfs/Data/sharedassets76.assets.resS"
+size = 49482256
+sha256 = "50754cf39e6460e7ad96a356bf6451b6ee89fbeaadc98a0bd332e3bf51c88064"
+
+[[file]]
+path = "romfs/Data/sharedassets76.resource"
+size = 665344
+sha256 = "51a20b6450d1b8214c181b6f2ee4f60f5fa6404dc08c1e18bb1446280a0b8f60"
+
+[[file]]
+path = "romfs/Data/sharedassets77.assets"
+size = 8547588
+sha256 = "eb82cee102902ad129555adfd577b3d1b6c02ef8c64b2b4bffcbed09ee29aa6f"
+
+[[file]]
+path = "romfs/Data/sharedassets77.assets.resS"
+size = 33834240
+sha256 = "09732805306d48313ca2ec143f657fa7fa20a4a12641a081c971106c443cbd1e"
+
+[[file]]
+path = "romfs/Data/sharedassets77.resource"
+size = 1126624
+sha256 = "9ad76278eb196f6d6454636634e02e8944207340f0dfad2b795596a949554c30"
+
+[[file]]
+path = "romfs/Data/sharedassets78.assets"
+size = 76512868
+sha256 = "786a9600683c66b151de19d42d272734b7be895c7c58bd889428bad9c86cbe36"
+
+[[file]]
+path = "romfs/Data/sharedassets78.assets.resS"
+size = 82863808
+sha256 = "44511433b9fb74955485727d480a510a2a408661735e63b2548c009cb2eb81ee"
+
+[[file]]
+path = "romfs/Data/sharedassets78.resource"
+size = 17058752
+sha256 = "e28e987cdb9524f583f1c0674df05d2da6e3353f2b40d85ff8f9c6e9eeb117ce"
+
+[[file]]
+path = "romfs/Data/sharedassets79.assets"
+size = 7515732
+sha256 = "263a1ca1fcae7cecfd12f8a4a73cbc73354d13ee0030e2eabd967f9396fb99f3"
+
+[[file]]
+path = "romfs/Data/sharedassets79.assets.resS"
+size = 66439232
+sha256 = "838238a8760cd9516c61c96acdac859e1ebdae147cd57593b4ea4afc1f656a60"
+
+[[file]]
+path = "romfs/Data/sharedassets8.assets"
+size = 12316020
+sha256 = "d75eff1d6bbaf3f1d54a8c521d7e631d2d12fe55e1d5c298d6da254e204059e8"
+
+[[file]]
+path = "romfs/Data/sharedassets8.assets.resS"
+size = 58079872
+sha256 = "49432d5c81be75cbaaf1c5c71ee4a5ef4be9d3ab7ddcfc661c1f393826babfaf"
+
+[[file]]
+path = "romfs/Data/sharedassets8.resource"
+size = 2548256
+sha256 = "39ba36fdfb34886b6378a6d6a208c4e7336b2eae876f51730a0ba5b5800b41e4"
+
+[[file]]
+path = "romfs/Data/sharedassets80.assets"
+size = 6598980
+sha256 = "d01da543a9cd83d34fb115e21464fdfdc86ce25bb5601933a5f21d96e7aec4a5"
+
+[[file]]
+path = "romfs/Data/sharedassets80.assets.resS"
+size = 70652384
+sha256 = "6074d8836f39b657c2de3d0ba8e6c3a56bdff600999898571699e9f5a3dd2db6"
+
+[[file]]
+path = "romfs/Data/sharedassets81.assets"
+size = 9798444
+sha256 = "7be995969d6f0006e278e9aeb66b00bde4caeeae02ad8e964d72ff4ef4c75a60"
+
+[[file]]
+path = "romfs/Data/sharedassets81.assets.resS"
+size = 53813984
+sha256 = "c352e0e9266564391042255604a7d8f213fbe6c59e7e1073ccd4649edc9e75c2"
+
+[[file]]
+path = "romfs/Data/sharedassets82.assets"
+size = 19222100
+sha256 = "a83808e6870ea49a31c5f126b2193775417dfda01b5cc4c98e32bac67b0c6dff"
+
+[[file]]
+path = "romfs/Data/sharedassets82.assets.resS"
+size = 57369344
+sha256 = "e7b6a98a39d052aa2577278728ca125d67736624f2f3491ecb99005e110bb2fb"
+
+[[file]]
+path = "romfs/Data/sharedassets83.assets"
+size = 6248420
+sha256 = "66bbbaa56700f50954574aa4125591cedf9e9f2eb6ade6da48863e1506ab24d5"
+
+[[file]]
+path = "romfs/Data/sharedassets83.assets.resS"
+size = 43070016
+sha256 = "79343ca5f75dd305293c3c3c7f761039c09e8149d982a20f71b2c9347bbc339f"
+
+[[file]]
+path = "romfs/Data/sharedassets84.assets"
+size = 6747348
+sha256 = "92dce0872ace5acf7265789c95474198a359fe9495a2769f57b4eab4e06d6a93"
+
+[[file]]
+path = "romfs/Data/sharedassets84.assets.resS"
+size = 80861696
+sha256 = "8d05cb1a41e61bf2688be5f71b7f95c1b66461415292ad6ae4cfe66579aa3330"
+
+[[file]]
+path = "romfs/Data/sharedassets85.assets"
+size = 10682036
+sha256 = "f7d1df8881339b10bdb113c5e196f4321a4d483ebac4d3991561c0037dceb63a"
+
+[[file]]
+path = "romfs/Data/sharedassets85.assets.resS"
+size = 72480704
+sha256 = "c848b572bf52e4b34b401a08c649a4a132ea63e82e070015dd698c5db5d74645"
+
+[[file]]
+path = "romfs/Data/sharedassets86.assets"
+size = 11248184
+sha256 = "bac64e742ceb2de2296fe420809f79f2eca7b08c8019bbcc1d4bff75c109f5c6"
+
+[[file]]
+path = "romfs/Data/sharedassets86.assets.resS"
+size = 79127456
+sha256 = "d04c0cdf78ed7227c29a305ce0d1d6f4e015c381dbd0c8a1aafdea693e75c06f"
+
+[[file]]
+path = "romfs/Data/sharedassets9.assets"
+size = 10688628
+sha256 = "c84e6bbb43ac470e6b41e1cb2e441c3ab8debf5ea15b6bbdd2900c24320be312"
+
+[[file]]
+path = "romfs/Data/sharedassets9.assets.resS"
+size = 53055328
+sha256 = "227c37ba5a185b7bbc14a0ca2951f8c514f317ce7ec1699025f68ec9438d479b"
+
+[[file]]
+path = "romfs/Data/sharedassets9.resource"
+size = 1213568
+sha256 = "a0f6b064c86402906f571de030cfc5c1c96b40100ae20497f0425097ffdc007a"

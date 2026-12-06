@@ -28,6 +28,7 @@ void kern_fiber_switch(Cpu *c);
 void kern_fiber_current(Cpu *c);
 
 uint64_t kern_threads_created(void);
+uint32_t kern_free_thread_count(void);   // GetInfo 24 (FreeThreadCount): threads the process may still create
 
 // The guest frame-pointer chain from c->x[29] to stderr.
 void kern_backtrace(const Cpu *c);

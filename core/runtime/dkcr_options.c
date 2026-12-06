@@ -17,6 +17,7 @@
 #include <string.h>
 
 #include "cfg.h"
+#include "dkcr_offsets.h"
 #include "host.h"
 #include "settings.h"
 #include "ui_text.h"
@@ -25,10 +26,10 @@
 #define VIBRATION_LABEL "VIBRATION"     // the game's "HD RUMBLE" plank, renamed
 
 // OptionsUIController
-#define OFF_OPT_INITIALIZE 0x294ff90ull
-#define OFF_OPT_ACT_OPTIONS 0x2950190ull          // OptionsUIController.ActivateOptionsPanel()
-#define OFF_OPT_ACT_OPTIONS_FORCED 0x29501b0ull   // OptionsUIController.ActivateOptionsPanelForced()
-#define OFF_ADAPTER_ACT_OPTIONS 0x298c490ull      // IslandHUDOptionsScreenUnityAdapter.ActivateOptionsPanel() (map)
+#define OFF_OPT_INITIALIZE (dkcr_off()->off_opt_initialize)
+#define OFF_OPT_ACT_OPTIONS (dkcr_off()->off_opt_act_options)          // OptionsUIController.ActivateOptionsPanel()
+#define OFF_OPT_ACT_OPTIONS_FORCED (dkcr_off()->off_opt_act_options_forced)   // OptionsUIController.ActivateOptionsPanelForced()
+#define OFF_ADAPTER_ACT_OPTIONS (dkcr_off()->off_adapter_act_options)      // IslandHUDOptionsScreenUnityAdapter.ActivateOptionsPanel() (map)
 #define ADAPTER_WORLD_MAP 0x68                    // its WorldMapUIController
 #define WORLD_MAP_OPTIONS 0x90                    // WorldMapUIController.m_optionsController
 #define OPT_PANELS 0x20          // UIPanelsController m_panelsController
@@ -58,40 +59,40 @@
 #define STRING_CHARS 0x14
 
 // Engine and game methods called from the host (rt_call; the last argument of each is its MethodInfo*, 0)
-#define FN_INSTANTIATE_PARENT 0x40e1690ull   // Object.Instantiate(Object, Transform parent, bool worldSpace)
-#define FN_SET_NAME 0x40e0980ull             // Object.set_name(string)
-#define FN_GET_NAME 0x40e0840ull             // Object.get_name()
-#define FN_GET_TRANSFORM 0x40d23d0ull        // Component.get_transform()
-#define FN_GET_PARENT 0x40ea780ull           // Transform.get_parent()
-#define FN_CHILD_COUNT 0x40ed590ull          // Transform.get_childCount()
-#define FN_GET_CHILD 0x40edb20ull            // Transform.GetChild(int)
-#define FN_GET_GAMEOBJECT 0x40d2440ull       // Component.get_gameObject()
-#define FN_ACTIVE_SELF 0x40d8640ull          // GameObject.get_activeSelf()
-#define FN_LOCAL_POS 0x40eabe0ull            // Transform.get_localPosition_Injected(out Vector3)
-#define FN_LOCAL_SCALE 0x40ebad0ull          // Transform.get_localScale_Injected(out Vector3)
-#define FN_ANCHORED_POS 0x40e9740ull         // RectTransform.get_anchoredPosition_Injected(out Vector2)
-#define FN_SET_ANCHORED_POS 0x40e9830ull     // RectTransform.set_anchoredPosition_Injected(ref Vector2)
-#define FN_IN_CHILDREN 0x40d2a80ull          // Component.GetComponentInChildren(Type, bool includeInactive)
-#define FN_TYPE_FROM_HANDLE 0x3d1bf80ull     // Type.GetTypeFromHandle(RuntimeTypeHandle)
-#define FN_ALLOC_STRING 0x3b79090ull         // String.FastAllocateString(int)
-#define FN_TMP_GET_TEXT 0x40109b0ull         // TMP_Text.get_text()
-#define FN_LT_SET_TEXT 0x27b7750ull          // LocalizationTarget.SetNonTranslationText(string)
-#define FN_NAV_ADD_BUTTON 0x1ded410ull       // UINavPanel.AddButton(UIButton)
-#define OFF_NAV_ACTIVATE_SRC 0x1defb80ull    // UINavPanel.Activate(UIInputSource)
-#define OFF_NAV_ACTIVATE 0x1defcb0ull        // UINavPanel.Activate()
-#define FN_BUTTON_SHOW 0x1dec4d0ull          // UIButton.AnimatedButtonShow()
-#define FN_GET_ON_CLICK 0x41db8b0ull         // Button.get_onClick()
-#define FN_SET_ON_CLICK 0x41db8c0ull         // Button.set_onClick(ButtonClickedEvent)
+#define FN_INSTANTIATE_PARENT (dkcr_off()->fn_instantiate_parent)   // Object.Instantiate(Object, Transform parent, bool worldSpace)
+#define FN_SET_NAME (dkcr_off()->fn_set_name)             // Object.set_name(string)
+#define FN_GET_NAME (dkcr_off()->fn_get_name)             // Object.get_name()
+#define FN_GET_TRANSFORM (dkcr_off()->fn_get_transform)        // Component.get_transform()
+#define FN_GET_PARENT (dkcr_off()->fn_get_parent)           // Transform.get_parent()
+#define FN_CHILD_COUNT (dkcr_off()->fn_child_count)          // Transform.get_childCount()
+#define FN_GET_CHILD (dkcr_off()->fn_get_child)            // Transform.GetChild(int)
+#define FN_GET_GAMEOBJECT (dkcr_off()->fn_get_gameobject)       // Component.get_gameObject()
+#define FN_ACTIVE_SELF (dkcr_off()->fn_active_self)          // GameObject.get_activeSelf()
+#define FN_LOCAL_POS (dkcr_off()->fn_local_pos)            // Transform.get_localPosition_Injected(out Vector3)
+#define FN_LOCAL_SCALE (dkcr_off()->fn_local_scale)          // Transform.get_localScale_Injected(out Vector3)
+#define FN_ANCHORED_POS (dkcr_off()->fn_anchored_pos)         // RectTransform.get_anchoredPosition_Injected(out Vector2)
+#define FN_SET_ANCHORED_POS (dkcr_off()->fn_set_anchored_pos)     // RectTransform.set_anchoredPosition_Injected(ref Vector2)
+#define FN_IN_CHILDREN (dkcr_off()->fn_in_children)          // Component.GetComponentInChildren(Type, bool includeInactive)
+#define FN_TYPE_FROM_HANDLE (dkcr_off()->fn_type_from_handle)     // Type.GetTypeFromHandle(RuntimeTypeHandle)
+#define FN_ALLOC_STRING (dkcr_off()->fn_alloc_string)         // String.FastAllocateString(int)
+#define FN_TMP_GET_TEXT (dkcr_off()->fn_tmp_get_text)         // TMP_Text.get_text()
+#define FN_LT_SET_TEXT (dkcr_off()->fn_lt_set_text)          // LocalizationTarget.SetNonTranslationText(string)
+#define FN_NAV_ADD_BUTTON (dkcr_off()->fn_nav_add_button)       // UINavPanel.AddButton(UIButton)
+#define OFF_NAV_ACTIVATE_SRC (dkcr_off()->off_nav_activate_src)    // UINavPanel.Activate(UIInputSource)
+#define OFF_NAV_ACTIVATE (dkcr_off()->off_nav_activate)        // UINavPanel.Activate()
+#define FN_BUTTON_SHOW (dkcr_off()->fn_button_show)          // UIButton.AnimatedButtonShow()
+#define FN_GET_ON_CLICK (dkcr_off()->fn_get_on_click)         // Button.get_onClick()
+#define FN_SET_ON_CLICK (dkcr_off()->fn_set_on_click)         // Button.set_onClick(ButtonClickedEvent)
 #define BUTTON_ON_SELECT 0x108               // UIButton.OnSelectAction (UnityEvent)
 #define BUTTON_ON_CLICK_EARLY 0x110          // UIButton.OnClickBeforeAnimationAction
-#define FN_BUTTON_RESET 0x1debb50ull         // UIButton.ResetState(Action)
-#define FN_GET_COMPONENT 0x40d24b0ull        // Component.GetComponent(Type)
-#define OFF_OPT_AUDIO_LEVEL 0x2950bd0ull     // OptionsUIController.ChangeAudioLevel(float)
-#define OFF_OPT_AUDIO_HOLD 0x2950a80ull      // OptionsUIController.ChangeAudioLevelHold(float)
-#define OFF_OPT_AUDIO_MUSIC 0x2951240ull     // OptionsUIController.SetAudioTypeMusic()
-#define OFF_OPT_AUDIO_SFX 0x2951250ull       // OptionsUIController.SetAudioTypeSFX()
-#define OFF_OPT_ACT_RUMBLE 0x2950500ull      // OptionsUIController.ActivateRumblePanel()
-#define OFF_OPT_ACT_AUDIO 0x29501d0ull       // OptionsUIController.ActivateAudioPanel()
+#define FN_BUTTON_RESET (dkcr_off()->fn_button_reset)         // UIButton.ResetState(Action)
+#define FN_GET_COMPONENT (dkcr_off()->fn_get_component)        // Component.GetComponent(Type)
+#define OFF_OPT_AUDIO_LEVEL (dkcr_off()->off_opt_audio_level)     // OptionsUIController.ChangeAudioLevel(float)
+#define OFF_OPT_AUDIO_HOLD (dkcr_off()->off_opt_audio_hold)      // OptionsUIController.ChangeAudioLevelHold(float)
+#define OFF_OPT_AUDIO_MUSIC (dkcr_off()->off_opt_audio_music)     // OptionsUIController.SetAudioTypeMusic()
+#define OFF_OPT_AUDIO_SFX (dkcr_off()->off_opt_audio_sfx)       // OptionsUIController.SetAudioTypeSFX()
+#define OFF_OPT_ACT_RUMBLE (dkcr_off()->off_opt_act_rumble)      // OptionsUIController.ActivateRumblePanel()
+#define OFF_OPT_ACT_AUDIO (dkcr_off()->off_opt_act_audio)       // OptionsUIController.ActivateAudioPanel()
 
 static uint64_t g_main;
 static void store_ptr(uint64_t addr, uint64_t value);
@@ -182,11 +183,16 @@ static void set_label(Cpu *c, uint64_t lt, const char *text) {
 }
 
 // A Vector2/3 an engine method writes through its out argument: on the guest stack below sp.
+// 1.1.0: the *_Injected icalls are static (IntPtr _unity_self, ...) and the managed wrapper passes the object's native pointer
+// (UnityEngine.Object.m_CachedPtr, +0x10, a null one throws there); 1.0.0 passed the managed object itself.
+static uint64_t native_self(uint64_t obj) { return dkcr_off()->injected_native_self ? LD64(obj + 0x10) : obj; }
+
 static void vec_out(Cpu *c, uint64_t fn, uint64_t obj, float out[3]) {
     c->sp -= 64;
     uint64_t at = c->sp + 16;
     ST64(at, 0), ST32(at + 8, 0);
-    call(c, fn, 1, obj, at, 0);
+    uint64_t self = native_self(obj);
+    if (self) call(c, fn, 1, self, at, 0);
     for (int i = 0; i < 3; i++) {
         uint32_t u = LD32(at + 4 * i);
         memcpy(&out[i], &u, 4);
@@ -200,7 +206,8 @@ static void set_anchored(Cpu *c, uint64_t rect, float x, float y) {
     uint32_t ux, uy;
     memcpy(&ux, &x, 4), memcpy(&uy, &y, 4);
     ST32(at, ux), ST32(at + 4, uy);
-    call(c, FN_SET_ANCHORED_POS, 1, rect, at, 0);
+    uint64_t self = native_self(rect);
+    if (self) call(c, FN_SET_ANCHORED_POS, 1, self, at, 0);
     c->sp += 64;
 }
 
@@ -267,13 +274,13 @@ static void describe(Cpu *c, uint64_t ctrl) {
 }
 
 // ---- our pages
-#define FN_FIND 0x40ed750ull                 // Transform.Find(string path)
-#define FN_SET_ACTIVE 0x40d85c0ull           // GameObject.SetActive(bool)
-#define FN_TMP_SET_TEXT 0x4010b40ull         // TMP_Text.set_text(string)
-#define FN_NAV_INITIALIZE 0x1ded720ull       // UINavPanel.Initialize()
-#define FN_NAV_CURRENT 0x1ded6f0ull          // UINavPanel.get_CurrentSelected()
-#define OFF_OPT_ACT_CONTROLS 0x29504e0ull    // OptionsUIController.ActivateControlsPanel()
-#define OFF_OPT_ACT_PAIRING 0x2950720ull     // OptionsUIController.ActivatePairingPanel() (the Controls plank)
+#define FN_FIND (dkcr_off()->fn_find)                 // Transform.Find(string path)
+#define FN_SET_ACTIVE (dkcr_off()->fn_set_active)           // GameObject.SetActive(bool)
+#define FN_TMP_SET_TEXT (dkcr_off()->fn_tmp_set_text)         // TMP_Text.set_text(string)
+#define FN_NAV_INITIALIZE (dkcr_off()->fn_nav_initialize)       // UINavPanel.Initialize()
+#define FN_NAV_CURRENT (dkcr_off()->fn_nav_current)          // UINavPanel.get_CurrentSelected()
+#define OFF_OPT_ACT_CONTROLS (dkcr_off()->off_opt_act_controls)    // OptionsUIController.ActivateControlsPanel()
+#define OFF_OPT_ACT_PAIRING (dkcr_off()->off_opt_act_pairing)     // OptionsUIController.ActivatePairingPanel() (the Controls plank)
 
 #define ROWS 4
 #define CATS 4
@@ -380,8 +387,8 @@ static void fill_page(Cpu *c, Ctx *x) {
 // The panel's independent button (UIPanelBase._independentButtons, +0x68) for an input action, 0 if none.
 #define PANEL_INDEPENDENT 0x68
 #define IND_ACTION 0x20              // IndependentButtonController.actionId (UIInputAction)
-#define IND_ON_PRESSED 0x68          // UnityEvent OnPressed
-#define IND_ON_PRESS_ANIM 0x70       // UnityEvent OnStartPressAnimation
+#define IND_ON_PRESSED (dkcr_off()->ind_on_pressed)          // UnityEvent OnPressed
+#define IND_ON_PRESS_ANIM (dkcr_off()->ind_on_press_anim)       // UnityEvent OnStartPressAnimation
 #define UI_ACTION_CANCEL 5
 static uint64_t independent(uint64_t panel, uint32_t action) {
     uint64_t arr = ok_ptr(panel) ? LD64(panel + PANEL_INDEPENDENT) : 0;
@@ -461,13 +468,13 @@ static int selected(Cpu *c, uint64_t panel) {
 // goes in its spare capacity (the list's own Add is generic code the host cannot call without its method data).
 #define PANELS_LIST 0x28
 #define LIST_VERSION 0x1C
-#define FN_ARRAY_NEW 0x3d33560ull           // Array.CreateInstance(Type, int)
-#define FN_ARRAY_COPY 0x3d335f0ull          // Array.Copy(Array, Array, int)
+#define FN_ARRAY_NEW (dkcr_off()->fn_array_new)           // Array.CreateInstance(Type, int)
+#define FN_ARRAY_COPY (dkcr_off()->fn_array_copy)          // Array.Copy(Array, Array, int)
 // The incremental GC's write barrier, as the game's code inlines it (UIPanelsController.GetAndInitializeChildPanels,
 // main+0x1df70a0): while main+0x570e4f0 is set, a pointer stored at addr marks its 4 KiB card, bit (addr >> 12) & 63
 // of the word ((addr >> 18) & 0x7fff) of the table at main+0x55424e0.
-#define GC_BARRIER_ON 0x570e4f0ull
-#define GC_CARDS 0x55424e0ull
+#define GC_BARRIER_ON (dkcr_off()->gc_barrier_on)
+#define GC_CARDS (dkcr_off()->gc_cards)
 static void store_ptr(uint64_t addr, uint64_t value) {
     ST64(addr, value);
     if (LD32(g_main + GC_BARRIER_ON))
@@ -619,9 +626,9 @@ static int hook_nav_activate(Cpu *c, void *arg) {
 
 // The categories' B runs the Audio page's back event, whose target is the game's Audio page (outside the clone): a
 // call on the game's Audio page while our categories are up is meant for them.
-#define OFF_NAV_DEACTIVATE_PANEL 0x1df2900ull   // UINavPanel.DeactivatePanel()
-#define OFF_NAV_DEACTIVATE 0x1df1400ull         // UINavPanel.Deactivate()
-#define OFF_PANELS_DEACTIVATE 0x1df7720ull      // UIPanelsController.DeactivatePanel(bool, int)
+#define OFF_NAV_DEACTIVATE_PANEL (dkcr_off()->off_nav_deactivate_panel)   // UINavPanel.DeactivatePanel()
+#define OFF_NAV_DEACTIVATE (dkcr_off()->off_nav_deactivate)         // UINavPanel.Deactivate()
+#define OFF_PANELS_DEACTIVATE (dkcr_off()->off_panels_deactivate)      // UIPanelsController.DeactivatePanel(bool, int)
 static int hook_back(Cpu *c, void *arg) {
     (void)arg;
     for (int k = 0; k < g_nctx; k++) {
@@ -715,10 +722,14 @@ void dkcr_options_init(uint64_t main_base) {
     const char *e = getenv("CB_NATIVE_OPTIONS");
     g_mode = !e ? 0 : !strcmp(e, "1") ? 1 : !strcmp(e, "log") ? 2 : 0;
     if (!g_mode || settings_game() != SETTINGS_GAME_DKCR) return;
+    if (!dkcr_off_or_null()) {
+        rt_log("options: Returns HD version %d has no offset table; the native options screen is off", rt_game_version);
+        return;
+    }
     g_main = main_base;
     rt_entry_hook_set(g_main + OFF_OPT_INITIALIZE, hook_initialize, NULL);
     if (g_mode == 2) {
-        static const uint64_t logged[] = {OFF_OPT_AUDIO_LEVEL, OFF_OPT_AUDIO_HOLD, OFF_OPT_AUDIO_MUSIC, OFF_OPT_AUDIO_SFX,
+        const uint64_t logged[] = {OFF_OPT_AUDIO_LEVEL, OFF_OPT_AUDIO_HOLD, OFF_OPT_AUDIO_MUSIC, OFF_OPT_AUDIO_SFX,
                                           OFF_OPT_ACT_RUMBLE, OFF_OPT_ACT_AUDIO};
         for (size_t i = 0; i < sizeof logged / sizeof *logged; i++)
             rt_entry_hook_set(g_main + logged[i], hook_log_call, (void *)(uintptr_t)logged[i]);
@@ -729,13 +740,13 @@ void dkcr_options_init(uint64_t main_base) {
         rt_entry_hook_set(g_main + OFF_ADAPTER_ACT_OPTIONS, hook_activate_options, (void *)1);
         rt_entry_hook_set(g_main + OFF_NAV_ACTIVATE_SRC, hook_nav_activate, (void *)(uintptr_t)OFF_NAV_ACTIVATE_SRC);
         rt_entry_hook_set(g_main + OFF_NAV_ACTIVATE, hook_nav_activate, (void *)(uintptr_t)OFF_NAV_ACTIVATE);
-        static const uint64_t planks[] = {OFF_OPT_ACT_AUDIO, OFF_OPT_ACT_CONTROLS, OFF_OPT_ACT_PAIRING, OFF_OPT_ACT_RUMBLE};
+        const uint64_t planks[] = {OFF_OPT_ACT_AUDIO, OFF_OPT_ACT_CONTROLS, OFF_OPT_ACT_PAIRING, OFF_OPT_ACT_RUMBLE};
         for (size_t i = 0; i < sizeof planks / sizeof *planks; i++)
             rt_entry_hook_set(g_main + planks[i], hook_plank, (void *)(uintptr_t)planks[i]);
-        static const uint64_t back[] = {OFF_NAV_DEACTIVATE_PANEL, OFF_NAV_DEACTIVATE, OFF_PANELS_DEACTIVATE};
+        const uint64_t back[] = {OFF_NAV_DEACTIVATE_PANEL, OFF_NAV_DEACTIVATE, OFF_PANELS_DEACTIVATE};
         for (size_t i = 0; i < sizeof back / sizeof *back; i++)
             rt_entry_hook_set(g_main + back[i], hook_back, (void *)(uintptr_t)back[i]);
-        static const uint64_t audio[] = {OFF_OPT_AUDIO_LEVEL, OFF_OPT_AUDIO_HOLD, OFF_OPT_AUDIO_MUSIC, OFF_OPT_AUDIO_SFX};
+        const uint64_t audio[] = {OFF_OPT_AUDIO_LEVEL, OFF_OPT_AUDIO_HOLD, OFF_OPT_AUDIO_MUSIC, OFF_OPT_AUDIO_SFX};
         for (size_t i = 0; i < sizeof audio / sizeof *audio; i++)
             rt_entry_hook_set(g_main + audio[i], hook_audio, (void *)(uintptr_t)audio[i]);
     }
