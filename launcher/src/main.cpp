@@ -369,7 +369,7 @@ static int run_setup(Library &lib, const std::vector<std::string> &args) {
             if (st >= PrepareJob::Preflight && st <= PrepareJob::Shaders) {
                 double done = 0;
                 for (int k = 0; k < st - PrepareJob::Preflight; k++) done += w[k];
-                done += w[st - PrepareJob::Preflight] * (t > 0 && d >= 0 ? std::min(1.0, (double)d / t) : 0);
+                done += w[st - PrepareJob::Preflight] * job.stage_fraction();
                 std::string text = name + ": " + what[st - PrepareJob::Preflight];
                 if (t > 0 && d >= 0) text += " " + std::to_string(d) + "/" + std::to_string(t);
                 if (text != last) say((i + done / total) / n, text), last = text;
