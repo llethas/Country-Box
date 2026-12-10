@@ -8,5 +8,7 @@
 // the press.
 void binds_rows(float scale);
 void binds_after_page(void);
+// Every binding back to its default (the page's reset row and the menu's reset of every setting).
+void binds_reset(void);
 // A cell waits for a press (or its press is still reaching the menu): B, Esc, L / R and the tab keys stay on the page.
 bool binds_modal(void);
