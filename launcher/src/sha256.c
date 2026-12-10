@@ -17,6 +17,7 @@
 #include <io.h>
 #include <fcntl.h>
 #define pthread_once_t INIT_ONCE
+#undef PTHREAD_ONCE_INIT   // winpthreads' <pthread.h> (MSYS2) defines it already
 #define PTHREAD_ONCE_INIT INIT_ONCE_STATIC_INIT
 static inline int win32_pthread_once(pthread_once_t *once_control, void (*init_routine)(void)) {
     BOOL pending = FALSE;

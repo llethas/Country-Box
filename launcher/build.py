@@ -78,7 +78,7 @@ def main():
         libs = ['-static-libgcc', '-static-libstdc++']
         if deps and (deps / 'lib').is_dir():
             libs += ['-L' + str(deps / 'lib')]
-        libs += ['-lSDL3', '-lkernel32', '-luser32', '-lshell32', '-lgdi32', '-lole32', '-luuid', '-lversion']
+        libs += ['-lSDL3', '-lkernel32', '-luser32', '-lshell32', '-lgdi32', '-lole32', '-luuid', '-lversion', '-lwinhttp']
     else:
         inc = ['-I', str(HERE / 'src'), '-I', str(IMGUI), '-I', str(BACKENDS)] + pkg('--cflags')
         defs = [f'-DCB_VERSION=\\"{version}\\"']

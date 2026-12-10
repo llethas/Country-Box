@@ -1369,6 +1369,12 @@ void Ui::show_update_ask() {
 
 void Ui::start_update() {
     if (!update_info_.available || update_ || under_recomplauncher()) return;
+#ifdef _WIN32
+    SDL_OpenURL("https://github.com/zWalt01/Country-Box/releases/latest");
+    toast("Extract the new ZIP over your Country-Box folder.", art::kGood);
+    if (flow_ == Flow::UpdateAsk) finish_flow();
+    return;
+#endif
     std::vector<std::pair<std::string, std::string>> builds;
     for (auto &g : lib_.games())
         if (!g.build_dir.empty()) builds.push_back({g.id, g.build_dir});
@@ -1404,6 +1410,14 @@ void Ui::restart_launcher() {
     else toast("The new launcher could not be started (" + exe + ").", art::kBad);
 }
 
+#ifdef _WIN32
+static const char *kUpdateLabel = "Download page", *kUpdateNote = "Download the Windows ZIP and extract it over your Country-Box folder.";
+static const char *kPlatform = "natively on Windows, ";
+#else
+static const char *kUpdateLabel = "Update now", *kUpdateNote = "Saves and settings are never touched. Each game gets a quick Prepare after updating.";
+static const char *kPlatform = "natively on Linux and the Steam Deck, ";
+#endif
+
 void Ui::draw_update_ask(ImVec2 mn, ImVec2 mx) {
     panel(mn, mx, s_);
     ImDrawList *dl = ImGui::GetWindowDrawList();
@@ -1427,9 +1441,9 @@ void Ui::draw_update_ask(ImVec2 mn, ImVec2 mx) {
         y += std::min(ns.y, std::max(90.f * s_, (mx.y - mn.y) - (y - mn.y) - 250 * s_)) + 12 * s_;
     }
     text_center(fonts.small, cx, std::min(y, mx.y - 190 * s_), art::kMuted,
-                "Saves and settings are never touched. Each game gets a quick Prepare after updating.");
+                kUpdateNote);
     float bh = 66 * s_, by = mx.y - 36 * s_ - bh;
-    if (button("##updnow", "Update now", V(mx.x - pad - 340 * s_, by), V(340 * s_, bh), art::kBanana, true, fonts.big))
+    if (button("##updnow", kUpdateLabel, V(mx.x - pad - 340 * s_, by), V(340 * s_, bh), art::kBanana, true, fonts.big))
         start_update();
     if (button("##updnot", "Not now", V(mn.x + pad, by), V(280 * s_, bh), IM_COL32(70, 54, 30, 255), true, fonts.big, false))
         decline_update();
@@ -1820,50 +1834,50 @@ void Ui::draw_about(ImVec2 mn, ImVec2 mx) {
     ImVec2 pmn((mn.x + mx.x - pw) * 0.5f, mn.y), pmx(pmn.x + pw, mx.y - 14 * s_);
     panel(pmn, pmx, s_);
     ImDrawList *dl = ImGui::GetWindowDrawList();
-    float bh = std::min(220 * s_, (pmx.y - pmn.y) * 0.5f);
+    float bh = std::min(170 * s_, (pmx.y - pmn.y) * 0.35f);
     art::barrel(dl, V(pmn.x + 60 * s_ + bh * 0.4f, pmn.y + 40 * s_ + bh * 0.55f), bh, fonts.logo);
     art::banana(dl, V(pmn.x + 50 * s_ + bh * 0.05f, pmn.y + 40 * s_ + bh * 1.02f), bh * 0.4f, 0.35f);
-    float x = pmn.x + 100 * s_ + bh * 0.8f, y = pmn.y + 30 * s_, wrap = pmx.x - 30 * s_ - x;
+    float x = pmn.x + 100 * s_ + bh * 0.8f, y = pmn.y + 20 * s_, wrap = pmx.x - 30 * s_ - x;
     shadow_text(fonts.title, V(x, y), art::kBanana, "Country-Box " + launcher_version(), 2 * s_);
     y += fonts.title->FontSize + 10 * s_;
     auto para = [&](ImFont *f, ImU32 c, const std::string &t) {
         text_at(f, V(x, y), c, t, wrap);
-        y += text_size(f, t, wrap).y + 8 * s_;
+        y += text_size(f, t, wrap).y + 6 * s_;
     };
     para(fonts.body, art::kCream,
-         "Plays Donkey Kong Country Returns HD and Donkey Kong Country: Tropical Freeze natively on Linux and the Steam Deck, "
+         "Plays Donkey Kong Country Returns HD and Donkey Kong Country: Tropical Freeze " + std::string(kPlatform) +
          "built on your computer from your own copy of the game.");
     para(fonts.small, alpha(art::kCream, 0.85f),
          "Country-Box contains no game files and never downloads, unpacks or decrypts any. Your saves and settings stay with your game "
          "and are never touched by an update.");
     text_at(fonts.big, V(x, y), art::kBanana, "Updates");
     y += fonts.big->FontSize + 6 * s_;
-    para(fonts.body, art::kCream,
+    para(fonts.small, art::kCream,
          "Updates come from this project's GitHub Releases and are checked when the launcher opens. The download is "
          "verified against its published SHA-256.");
     if (under_recomplauncher()) {   // no check, and the button greyed out: RecompLauncher brings every release
-        para(fonts.body, art::kMuted, "Started from RecompLauncher, which installs Country-Box's updates.");
-        button("##upd", "Check for updates", V(x, y), V(320 * s_, 54 * s_), kButton, false, fonts.body);
+        para(fonts.small, art::kMuted, "Started from RecompLauncher, which installs Country-Box's updates.");
+        button("##upd", "Check for updates", V(x, y), V(320 * s_, 42 * s_), kButton, false, fonts.body);
     } else if (checker_) {
-        para(fonts.body, art::kMuted, "Checking for updates…");
-        button("##upd", "Check for updates", V(x, y), V(320 * s_, 54 * s_), kButton, false, fonts.body);
+        para(fonts.small, art::kMuted, "Checking for updates…");
+        button("##upd", "Check for updates", V(x, y), V(320 * s_, 42 * s_), kButton, false, fonts.body);
     } else if (checked_) {
         if (update_info_.available) {
-            para(fonts.body, art::kCream, "Country-Box " + update_info_.version + " is available.");
-            if (button("##updgo", "Update now", V(x, y), V(320 * s_, 54 * s_), art::kBanana, true, fonts.body)) start_update();
+            para(fonts.small, art::kCream, "Country-Box " + update_info_.version + " is available.");
+            if (button("##updgo", kUpdateLabel, V(x, y), V(320 * s_, 42 * s_), art::kBanana, true, fonts.body)) start_update();
         } else {
-            para(fonts.body, art::kCream,
+            para(fonts.small, art::kCream,
                  update_info_.err.empty() ? "Country-Box is up to date." : "The check failed: " + update_info_.err);
-            if (button("##upd", "Check again", V(x, y), V(320 * s_, 54 * s_), kButton, true, fonts.body)) start_update_check();
+            if (button("##upd", "Check again", V(x, y), V(320 * s_, 42 * s_), kButton, true, fonts.body)) start_update_check();
         }
     } else {
-        if (button("##upd", "Check for updates", V(x, y), V(320 * s_, 54 * s_), kButton, true, fonts.body)) start_update_check();
+        if (button("##upd", "Check for updates", V(x, y), V(320 * s_, 42 * s_), kButton, true, fonts.body)) start_update_check();
     }
     {   // next to the update button: moving the library
         bool can = !launcher_home_fixed() && recomplauncher_data_dir().empty() && !lib_.any_running() && !prep_ && !update_;
-        if (button("##movelib", "Move library…", V(x + 340 * s_, y), V(260 * s_, 54 * s_), kButton, can, fonts.body)) start_library_browse();
+        if (button("##movelib", "Move library…", V(x + 340 * s_, y), V(260 * s_, 42 * s_), kButton, can, fonts.body)) start_library_browse();
     }
-    y += 54 * s_ + 12 * s_;
+    y += 42 * s_ + 10 * s_;
     // below the barrel the notes take the panel's full width: at 1280x800 (Steam Deck) the narrow column ran the
     // credits past the panel's bottom edge
     if (y > pmn.y + 40 * s_ + bh * 1.15f) x = pmn.x + 40 * s_, wrap = pmx.x - 30 * s_ - x;
@@ -1875,6 +1889,30 @@ void Ui::draw_about(ImVec2 mn, ImVec2 mx) {
         para(fonts.small, art::kMuted, "Library (builds, saves, logs): " + lib_.home() + why);
         if (!notice_.empty()) para(fonts.small, art::kBad, notice_);
     }
+#ifdef _WIN32
+    {   // Cisco's licence: the player's on/off switch, with this line beside it, and the licence itself
+        bool on = h264_enabled(lib_.home()), can = !lib_.any_running() && !prep_;
+        float cx = (pmn.x + pmx.x) * 0.5f, bx = cx - 270 * s_;   // two 260 buttons and a 20 gap
+        text_center(fonts.small, cx, y, art::kCream, "OpenH264 Video Codec provided by Cisco Systems, Inc. "
+                    + std::string(on ? "Prepare downloads it from Cisco." : "Off: the games will not start without a video codec."));
+        y += fonts.small->FontSize + 8 * s_;
+        if (button("##h264", on ? "OpenH264: On" : "OpenH264: Off", V(bx, y), V(260 * s_, 38 * s_), kButton, can, fonts.small)) {
+            h264_set_enabled(lib_.home(), !on);
+            std::error_code ec;
+            if (!on && !std::filesystem::exists(lib_.home() + "/openh264/openh264.dll", ec))
+                toast("Press Prepare on a game to download the codec.", art::kGood);
+        }
+        if (button("##h264lic", "OpenH264 licence", V(bx + 280 * s_, y), V(260 * s_, 38 * s_), kButton, true, fonts.small)) {
+            std::error_code ec;
+            std::string lic = lib_.home() + "/openh264/BINARY_LICENSE.txt";
+            std::string url = std::filesystem::exists(lic, ec)
+                                  ? "file:///" + std::filesystem::absolute(lic, ec).generic_string()
+                                  : "https://www.openh264.org/BINARY_LICENSE.txt";
+            SDL_OpenURL(url.c_str());
+        }
+        y += 38 * s_ + 8 * s_;
+    }
+#endif
     para(fonts.small, art::kMuted,
          "Built on Metroid Prime 4 Recomp (Jeff Aigner), fe3h-pc-recomp, totk-pc-recomp and LAS Recomp (MIT); SDL 3 (zlib); "
          "Dear ImGui (MIT); Roboto (Apache-2.0). Game names belong to their owners; Country-Box is not affiliated with them.");

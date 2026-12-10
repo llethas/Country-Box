@@ -83,7 +83,7 @@ EOF
 
 # Python del lifter
 tar -xzf "/cache/$PY_TAR" -C "$K"
-"$K/python/bin/python3" -m pip install -q --no-cache-dir --disable-pip-version-check \
+"$K/python/bin/python3" -m pip install -q --no-cache-dir --disable-pip-version-check --root-user-action=ignore \
     -r /src/launcher/appimage/toolkit/requirements.txt
 find "$K/python" -name __pycache__ -prune -exec rm -rf {} +
 rm -rf "$K/python/lib/python3"*/test "$K/python/lib/python3"*/idlelib "$K/python/lib/python3"*/tkinter \

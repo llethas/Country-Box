@@ -108,7 +108,10 @@ def ninja_text(gen, out, mods, gen_opt='-O1'):
     # Country-Box: flags reach the shell through Ninja's variables, unquoted; a folder with a space (a portable
     # AppImage's .home next to "My Games", a user name) split every -I in two. Each one is shell-quoted, then
     # Ninja-escaped.
-    a = lambda s: shlex.quote(str(s).replace('\\', '/')).replace('$', '$$')
+    # On Windows Ninja starts clang without a shell, where single quotes are ordinary characters: double quotes there.
+    def a(s):
+        s = str(s).replace('\\', '/')
+        return (f'"{s}"' if is_win and ' ' in s else s if is_win else shlex.quote(s)).replace('$', '$$')
     inc = ['-I', a(RUNTIME), '-I', a(gen)]
 
     if is_win:
@@ -260,13 +263,6 @@ def main():
             dst = out / dll.name
             if not dst.exists() or dst.stat().st_size != dll.stat().st_size:
                 shutil.copy2(dll, dst)
-    if is_win:
-        for h264_path in (deps_bin / 'openh264.dll', ROOT.parent / 'build' / 'launcher' / 'openh264.dll'):
-            if h264_path.is_file():
-                dst = out / 'openh264.dll'
-                if not dst.exists() or dst.stat().st_size != h264_path.stat().st_size:
-                    shutil.copy2(h264_path, dst)
-                break
     # The shader translator next to the binary (runtime/gfx_shader.c looks there first): tools/build_xlate.py's output.
     xlate = ROOT / 'build' / 'xlate' / ('mp4_xlate.exe' if is_win else 'mp4_xlate')
     if xlate.is_file():
