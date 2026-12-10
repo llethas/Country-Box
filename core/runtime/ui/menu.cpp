@@ -327,7 +327,7 @@ extern "C" void menu_vk_release(void) {
 // MP4_MENU_TEST_SET=<frame>:<key>=<value>[,<key>=<value>...][;<frame>:...]: cfg_set of each key (MP4_ prefix
 // optional) at that presented frame; changes live settings with no input, menu open or not. mp4.ini is written only by
 // the pseudo-key SAVE=1 (cfg_save, as a row change does; a failed write shows the menu's save note).
-enum { TAB_SCREEN, TAB_SOUND, TAB_CONTROLS, TAB_MENU, TAB_ADVANCED, TAB_COUNT };   // Country-Box: no Game tab
+enum { TAB_SCREEN, TAB_SOUND, TAB_CONTROLS, TAB_MENU, TAB_ADVANCED, TAB_QUIT, TAB_COUNT };   // Country-Box: no Game tab
 enum { TEST_PAGE_FRAMES = 30, TEST_SETS = 16 };
 struct TestSet { uint64_t frame; char key[64], value[64]; };
 static struct {
@@ -556,7 +556,7 @@ static void tab_menu(float scale) {
 }
 
 // ---- Advanced: the testing and troubleshooting keys, the bug report helpers and the reset of every setting
-static bool g_modal;   // the reset confirmation is open: B and Esc close it, not the menu; L / R stay on the page
+static bool g_modal;   // a confirmation (reset, quit) is open: B and Esc close it, not the menu; L / R stay on the page
 
 // A thread count with no fixed default: Automatic (unset), then the common counts.
 static void row_threads(const char *key, UiTextId label, UiTextId desc) {
@@ -714,13 +714,53 @@ static void tab_advanced(float scale) {
     }
 }
 
+// ---- Quit: Continue, and Quit behind a confirmation
+static void tab_quit(float scale) {
+    opt_begin("##quit_page", scale);
+    if (opt_button("##continue", UI_MENU_CONTINUE, UI_MENU_CONTINUE_DESC)) set_open(0);
+    bool ask = opt_button("##quit", UI_MENU_QUIT, UI_MENU_QUIT_DESC);
+    opt_end();
+    if (ask) ImGui::OpenPopup("##quit_confirm");
+
+    // "Go Back" has the cursor first; the button that ends the game is red
+    g_modal = false;
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
+    if (ImGui::BeginPopupModal("##quit_confirm", nullptr,
+                               ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_AlwaysAutoResize)) {
+        g_modal = true;
+        ImGui::TextUnformatted(menu_text(UI_MENU_QUIT_CONFIRM));
+        ImGui::Spacing();
+        const char *back = menu_text(UI_MENU_GO_BACK), *yes = menu_text(UI_MENU_QUIT);
+        float bw = fmaxf(ImGui::CalcTextSize(back).x, ImGui::CalcTextSize(yes).x) + ImGui::GetStyle().FramePadding.x * 4;
+        bool close = ImGui::Button(back, ImVec2(bw, 0));
+        if (ImGui::IsWindowAppearing()) ImGui::SetItemDefaultFocus();
+        ImGui::SameLine();
+        ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.62f, 0.16f, 0.14f, 1));
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.78f, 0.22f, 0.18f, 1));
+        ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.90f, 0.28f, 0.22f, 1));
+        if (ImGui::Button(yes, ImVec2(bw, 0))) {
+            opt_save_tick(1);   // a setting changed a moment ago reaches mp4.ini before the process ends
+            gfx_window_request_close();
+            close = true;
+        }
+        ImGui::PopStyleColor(3);
+        if (ImGui::IsKeyPressed(ImGuiKey_Escape, false) || ImGui::IsKeyPressed(ImGuiKey_GamepadFaceRight, false))
+            close = true;
+        if (close) {
+            ImGui::CloseCurrentPopup();
+            opt_focus_key("##quit");   // back on the row it came from
+        }
+        ImGui::EndPopup();
+    }
+}
+
 static const UiTextId kTabNames[TAB_COUNT] = {UI_SET_GROUP_VIDEO, UI_SET_GROUP_SOUND, UI_SET_GROUP_CONTROLS,
-                                              UI_SET_GROUP_INTERFACE, UI_MENU_TAB_ADVANCED};
+                                              UI_SET_GROUP_INTERFACE, UI_MENU_TAB_ADVANCED, UI_MENU_QUIT};
 static int g_tab;               // the tab shown
 static int g_tab_request = -1;  // select this tab at the next layout; -1 none
 static int g_focus_page = -1;   // this tab's first row takes the cursor once it is shown; -1 none
 
-// ---- the window: title, tabs (L / R or Q / E switch), the page, and the bottom row with "Continue" and "Quit game".
+// ---- the window: title, tabs (L / R or Q / E switch), the page, and the bottom row with the save states.
 // B on the gamepad and Esc close it.
 static void layout_menu(uint32_t w, uint32_t h, float scale) {
     ImGui::GetBackgroundDrawList()->AddRectFilled(ImVec2(0, 0), ImVec2((float)w, (float)h), IM_COL32(0, 0, 0, 120));
@@ -759,7 +799,7 @@ static void layout_menu(uint32_t w, uint32_t h, float scale) {
             ImGui::Spacing();
             // the page's rows are a NavFlattened child of this window itself: ImGui clips the items of a direct child
             // only, so behind a second child level the rows scrolled out above the tabs won D-pad moves from the
-            // buttons and the tabs (up from "Continue" went to the tabs, down from the tabs to "Continue")
+            // buttons and the tabs (up from a bottom button went to the tabs, down from the tabs to that button)
             opt_reserve_bottom(bottom);
             switch (k) {
             case TAB_SCREEN: tab_screen(scale); break;
@@ -767,6 +807,7 @@ static void layout_menu(uint32_t w, uint32_t h, float scale) {
             case TAB_CONTROLS: tab_controls(scale); break;
             case TAB_MENU: tab_menu(scale); break;
             case TAB_ADVANCED: tab_advanced(scale); break;
+            case TAB_QUIT: tab_quit(scale); break;
             }
             ImGui::EndTabItem();
         }
@@ -774,7 +815,7 @@ static void layout_menu(uint32_t w, uint32_t h, float scale) {
         ImGui::EndTabBar();
     }
 
-    // bottom row: the save states and the settings' save status on the left, the two buttons on the right
+    // bottom row: the save states and the settings' save status
     ImGui::Spacing();
     float y = ImGui::GetCursorPosY();
     {   // Country-Box: save states (savestate.c); each closes the menu, so the result shows on the game
@@ -796,14 +837,8 @@ static void layout_menu(uint32_t w, uint32_t h, float scale) {
         ImGui::SetCursorPosY(y + st.FramePadding.y);
         ImGui::TextColored(ImVec4(0.95f, 0.45f, 0.35f, 1), "%s", menu_text(UI_MENU_SAVE_FAILED));
     }
-    const char *cont = menu_text(UI_MENU_CONTINUE), *quit = menu_text(UI_MENU_QUIT);
-    float bw = fmaxf(ImGui::CalcTextSize(cont).x, ImGui::CalcTextSize(quit).x) + st.FramePadding.x * 4;
-    ImGui::SetCursorPos(ImVec2(ImGui::GetWindowWidth() - st.WindowPadding.x - bw * 2 - st.ItemSpacing.x, y));
-    if (ImGui::Button(cont, ImVec2(bw, 0))) set_open(0);
-    ImGui::SameLine();
-    if (ImGui::Button(quit, ImVec2(bw, 0))) gfx_window_request_close();
     bool was_modal = g_modal || binds_modal();
-    if (g_tab != TAB_ADVANCED) g_modal = false;
+    if (g_tab != TAB_ADVANCED && g_tab != TAB_QUIT) g_modal = false;
     if (!was_modal && (ImGui::IsKeyPressed(ImGuiKey_Escape, false) || ImGui::IsKeyPressed(ImGuiKey_GamepadFaceRight, false)))
         set_open(0);
     ImGui::End();

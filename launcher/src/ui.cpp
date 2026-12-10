@@ -217,7 +217,7 @@ void Ui::frame(float scale, float t) {
         else if (flow_ == Flow::UpdateAsk) decline_update();
         else if (flow_ != Flow::None) finish_flow();
         else if (tab_ != Tab::Games) set_tab(Tab::Games);
-        else if (!lib_.any_running()) quit_ = true;   // B on the Games tab leaves Country-Box (Steam Deck: back to Steam)
+        else if (!lib_.any_running()) flow_ = Flow::QuitAsk, request_focus();   // B on the Games tab: ask first
     }
     if (flow_ == Flow::None) {
         int dir = (ImGui::IsKeyPressed(ImGuiKey_GamepadR1, false) || ImGui::IsKeyPressed(ImGuiKey_PageDown, false)) -
@@ -244,6 +244,7 @@ void Ui::frame(float scale, float t) {
         else if (flow_ == Flow::Updating) draw_updating(fmn, fmx);
         else if (flow_ == Flow::Moving) draw_moving(fmn, fmx);
         else if (flow_ == Flow::Choose) draw_choose(fmn, fmx);
+        else if (flow_ == Flow::QuitAsk) draw_quit_ask(fmn, fmx);
         else draw_update_result(fmn, fmx);
     }
     draw_footer(V(0, W.y - footer_h), W);
@@ -842,6 +843,21 @@ void Ui::start_migration(const Migration &plan, const std::string &picked) {
     LibraryMove *m = move_.get();
     Migration p = plan;
     move_thread_ = std::thread([m, p, picked] { migrate_library(p, picked, *m); });
+}
+
+// "Go Back" is drawn first, so it has the cursor; B goes back too, like on every other screen.
+void Ui::draw_quit_ask(ImVec2 mn, ImVec2 mx) {
+    float cx = (mn.x + mx.x) * 0.5f, cy = (mn.y + mx.y) * 0.5f;
+    float hw = 380 * s_, hh = 130 * s_, bw = 280 * s_, bh = 66 * s_, gap = 20 * s_;
+    panel(V(cx - hw, cy - hh), V(cx + hw, cy + hh), s_);
+    text_center(fonts.big, cx, cy - 70 * s_, art::kCream, "Are you sure you want to QUIT?");
+    float by = cy + 20 * s_;
+    bool opening = focus_ > 0;
+    if (button("##quitback", "Go Back", V(cx - gap - bw, by), V(bw, bh), IM_COL32(70, 54, 30, 255), true, fonts.big))
+        finish_flow();
+    if (opening) GImGui->NavCursorVisible = true;   // a key or the pad opened this: show where the cursor is
+    if (button("##quityes", "Quit", V(cx + gap, by), V(bw, bh), IM_COL32(176, 44, 36, 255), true, fonts.big))
+        quit_ = true;
 }
 
 void Ui::draw_choose(ImVec2 mn, ImVec2 mx) {
