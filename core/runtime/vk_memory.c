@@ -18,6 +18,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <fcntl.h>
 #include <unistd.h>
 
 #include "cfg.h"
@@ -144,6 +145,19 @@ static VkDeviceMemory dmabuf_import(VkCtx *c, uint64_t lo, uint64_t hi, uint32_t
     if (!c->has_dmabuf) return VK_NULL_HANDLE;
     int fd = mem_dmabuf(lo, hi - lo);
     if (fd < 0) return VK_NULL_HANDLE;
+    // The descriptor the driver gets is a duplicate: a failed import must leave ours alone, and ours is closed here only.
+    // Closing the one the driver was given after a failed import is not safe: a driver that already took it (NVIDIA
+    // 620.73 fails every import here) leaves a number another thread may be using by then, and the close landed on a
+    // RomFS file's descriptor (a read of level4 failed with EBADF while its handle was open).
+#ifdef F_DUPFD_CLOEXEC
+    int give = fcntl(fd, F_DUPFD_CLOEXEC, 3);
+#else
+    int give = dup(fd);   // not Linux: udmabuf is Linux only, this keeps the file compiling
+#endif
+    if (give < 0) {
+        close(fd);
+        return VK_NULL_HANDLE;
+    }
     if (!p_fd_props) p_fd_props = (PFN_vkGetMemoryFdPropertiesKHR)vkGetDeviceProcAddr(c->device, "vkGetMemoryFdPropertiesKHR");
     VkMemoryFdPropertiesKHR fp = {.sType = VK_STRUCTURE_TYPE_MEMORY_FD_PROPERTIES_KHR};
     VkResult res = p_fd_props ? p_fd_props(c->device, VK_EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT, fd, &fp)
@@ -154,16 +168,30 @@ static VkDeviceMemory dmabuf_import(VkCtx *c, uint64_t lo, uint64_t hi, uint32_t
     VkDeviceMemory m = VK_NULL_HANDLE;
     if (type >= 0) {
         VkImportMemoryFdInfoKHR im = {.sType = VK_STRUCTURE_TYPE_IMPORT_MEMORY_FD_INFO_KHR,
-                                      .handleType = VK_EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT, .fd = fd};
+                                      .handleType = VK_EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT, .fd = give};
         VkMemoryAllocateInfo ai = {.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, .pNext = &im, .allocationSize = hi - lo,
                                    .memoryTypeIndex = (uint32_t)type};
-        res = vkAllocateMemory(c->device, &ai, NULL, &m);   // a successful import owns fd
+        res = vkAllocateMemory(c->device, &ai, NULL, &m);   // a successful import owns give
     }
+    close(fd);
     if (type < 0 || res != VK_SUCCESS) {
-        close(fd);
+        // give is never closed here once it was handed to the driver (see above); it is closed when it never was. A
+        // handed one the driver left open is a leaked descriptor, so imports stop after a few failures with no success.
+        int handed = type >= 0;
+#ifdef F_GETFD
+        int still_open = handed && fcntl(give, F_GETFD) >= 0;   // for the log only: the number may be another thread's
+#else
+        int still_open = 1;
+#endif
+        if (!handed) close(give);
         long n = plat_atomic_inc(&n_dmabuf_failures);
-        if (n <= 4) rt_log("vk: dma-buf import of %#llx+%#llx failed (%d, buffer types %#x, dma-buf types %#x)",
-                           (unsigned long long)lo, (unsigned long long)(hi - lo), (int)res, bits, fp.memoryTypeBits);
+        if (n <= 4) rt_log("vk: dma-buf import of %#llx+%#llx failed (%d, buffer types %#x, dma-buf types %#x%s)",
+                           (unsigned long long)lo, (unsigned long long)(hi - lo), (int)res, bits, fp.memoryTypeBits,
+                           !handed ? "" : still_open ? "; descriptor still open after the failure" : "; descriptor already closed by the driver");
+        if (n >= 16 && n_dmabuf_imports == 0) {
+            c->has_dmabuf = 0;
+            rt_log("vk: %ld dma-buf imports failed and none worked: the rest use host pointer imports or none", n);
+        }
         return VK_NULL_HANDLE;
     }
     if (plat_atomic_inc(&n_dmabuf_imports) == 1)
