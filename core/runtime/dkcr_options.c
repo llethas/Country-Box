@@ -185,7 +185,10 @@ static void set_label(Cpu *c, uint64_t lt, const char *text) {
 // A Vector2/3 an engine method writes through its out argument: on the guest stack below sp.
 // 1.1.0: the *_Injected icalls are static (IntPtr _unity_self, ...) and the managed wrapper passes the object's native pointer
 // (UnityEngine.Object.m_CachedPtr, +0x10, a null one throws there); 1.0.0 passed the managed object itself.
-static uint64_t native_self(uint64_t obj) { return dkcr_off()->injected_native_self ? LD64(obj + 0x10) : obj; }
+static uint64_t native_self(uint64_t obj) {
+    if (!dkcr_off()->injected_native_self) return obj;
+    return ok_ptr(obj) ? LD64(obj + 0x10) : 0;
+}
 
 static void vec_out(Cpu *c, uint64_t fn, uint64_t obj, float out[3]) {
     c->sp -= 64;
