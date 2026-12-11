@@ -34,11 +34,7 @@ struct Manifest {
     std::vector<ManifestFile> files;
     std::string id;            // SHA-256 of the manifest text without its alt_sha256 lines: a copy checked against
                                // another manifest is checked again
-    bool experimental = false; // lightly tested version: the launcher says so next to the version
 };
-
-// "1.1.0 (experimental)" for an experimental version, else just the version; "?" without a manifest.
-std::string manifest_version_label(const Manifest *m);
 
 // The embedded manifest of a game's default version (the first one), NULL when unknown or unreadable.
 const Manifest *manifest_get(const std::string &game);

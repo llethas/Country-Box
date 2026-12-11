@@ -119,16 +119,11 @@ static const std::map<std::string, std::vector<const Manifest *>> &registry() {
     static std::map<std::string, std::vector<const Manifest *>> by_game;
     std::call_once(once, [] {
         all.reserve(8);
-        // A version is experimental while it is lightly tested (no shader lists of its own yet, one machine)
-        const std::pair<const char *, bool> embedded[] = {
-            {kManifestDkcr, false}, {kManifestDkctf, false}, {kManifestDkctf102, true}, {kManifestDkcr110, true}};
-        for (const auto &[t, experimental] : embedded) {
+        for (const char *t : {kManifestDkcr, kManifestDkctf, kManifestDkctf102, kManifestDkcr110}) {
             Manifest m;
             std::string err;
-            if (manifest_parse(t, m, &err)) {
-                m.experimental = experimental;
-                all.push_back(std::move(m));
-            } else fprintf(stderr, "launcher: an embedded manifest does not parse: %s\n", err.c_str());
+            if (manifest_parse(t, m, &err)) all.push_back(std::move(m));
+            else fprintf(stderr, "launcher: an embedded manifest does not parse: %s\n", err.c_str());
         }
         for (const Manifest &m : all) by_game[m.game].push_back(&m);
     });
@@ -139,11 +134,6 @@ const std::vector<const Manifest *> &manifest_versions(const std::string &game) 
     static const std::vector<const Manifest *> none;
     auto it = registry().find(game);
     return it == registry().end() ? none : it->second;
-}
-
-std::string manifest_version_label(const Manifest *m) {
-    if (!m) return "?";
-    return m->experimental ? m->version + " (experimental)" : m->version;
 }
 
 const Manifest *manifest_get(const std::string &game) {
@@ -265,7 +255,7 @@ static std::string plural(int n, const char *one, const char *many) {
 
 static void words(const std::string &game, VerifyResult &r) {
     const Manifest *m = r.matched ? r.matched : manifest_get(game);   // the version the copy was checked as
-    std::string name = m ? m->name : game, version = manifest_version_label(m);
+    std::string name = m ? m->name : game, version = m ? m->version : "?";
     std::string versions;   // every version of the game Country-Box supports: "1.0.0 or 1.0.2"
     for (const Manifest *c : manifest_versions(game)) versions += (versions.empty() ? "" : " or ") + c->version;
     const bool several = manifest_versions(game).size() > 1;

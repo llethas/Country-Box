@@ -248,7 +248,7 @@ void Library::refresh(Game &g) {
         }
     }
     g.state = GameState::Ready;
-    g.detail = "Version " + manifest_version_label(g.manifest) + " checked" +
+    g.detail = "Version " + (g.manifest ? g.manifest->version : std::string("?")) + " checked" +
                (g.copy_checked.empty() ? "" : " on " + g.copy_checked.substr(0, 10)) + ".";
 }
 
