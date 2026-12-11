@@ -344,6 +344,57 @@ bool backup_saves(const std::string &library, const std::string &moving_to, std:
     return true;
 }
 
+// ---- RecompLauncher: the saves 1.0.7 to 1.0.9 left in the old folder (relocate.h)
+
+// One item of a game (its profile/ or its mp4.ini) from the old folder into {data}, only where {data} has none (a
+// profile folder with nothing in it counts as none). true: it is in place now. false with err empty: left as it was
+// (nothing to bring, or {data} has its own); false with err: the copy failed, and what it made is gone again.
+static bool adopt_item(const fs::path &src, const fs::path &dst, std::string &err) {
+    std::error_code ec;
+    auto ss = fs::symlink_status(src, ec);
+    if (!fs::exists(ss) || (fs::is_directory(ss) && fs::is_empty(src, ec))) return false;
+    auto free_spot = [&] {
+        std::error_code e;
+        auto ds = fs::symlink_status(dst, e);
+        return !fs::exists(ds) || (fs::is_directory(ds) && fs::is_empty(dst, e));
+    };
+    if (!free_spot()) return false;
+    fs::path part = dst.parent_path() / (dst.filename().string() + ".adopting");
+    fs::remove_all(part, ec);   // what a start cut short left: this name is ours, never the player's
+    fs::create_directories(dst.parent_path(), ec);
+    std::atomic<int64_t> done{0};
+    bool ok = copy_tree(src, part, done, err) && same_tree(src, part, err);
+    if (ok && !free_spot()) {   // something put its own there meanwhile: it stays
+        fs::remove_all(part, ec);
+        return false;
+    }
+    if (ok && (fs::rename(part, dst, ec), ec)) ok = false, err = dst.string() + ": " + ec.message();
+    if (!ok) fs::remove_all(part, ec);
+    return ok;
+}
+
+std::vector<std::string> adopt_old_saves(const std::string &library, std::string &problem) {
+    std::vector<std::string> lines;
+    problem.clear();
+    std::string data = recomplauncher_data_dir(), old = beside_package_dir();
+    if (data.empty() || old.empty()) return lines;
+    std::error_code ec;
+    fs::path to = fs::weakly_canonical(library, ec), from = fs::weakly_canonical(old, ec);
+    // only when the library is {data}: while a library from the old default place is still to be moved (or stays
+    // there), {data} is not the library yet and must not get a games/ folder that would hide that move
+    if (to != fs::weakly_canonical(data, ec) || to == from || !fs::is_directory(from / "games", ec)) return lines;
+    for (auto &id : manifest_games()) {
+        std::string got;
+        for (const char *item : {"profile", "mp4.ini"}) {
+            std::string err;
+            if (adopt_item(from / "games" / id / item, to / "games" / id / item, err)) got += (got.empty() ? "" : ", ") + std::string(item);
+            else if (!err.empty()) problem += (problem.empty() ? "" : "; ") + id + "/" + item + ": " + err;
+        }
+        if (!got.empty()) lines.push_back(id + ": " + got);
+    }
+    return lines;
+}
+
 // library.ini's "build = " lines that point inside the old folder follow it.
 static void rewrite_builds(const fs::path &ini, const std::string &from, const std::string &to) {
     std::ifstream f(ini);

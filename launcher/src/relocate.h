@@ -29,13 +29,15 @@
 //
 // RecompLauncher (Linux only): it unpacks the AppImage into the game's folder, runs its AppRun and passes
 // RECOMPLAUNCHER_DATA ({data}, recompdata inside that folder). That is the data folder then, so everything stays with
-// the game the launcher moves, backs up and uninstalls; without the variable nothing changes. What 1.0.7 to
-// 1.0.9 kept next to the game's folder (<library>/Country-Box-data) is left alone: nothing there is read, copied,
-// moved or deleted. With RECOMPLAUNCHER_DATA the hub can't move the library: the launcher keeps it in {data}.
+// the game the launcher moves, backs up and uninstalls; without the variable nothing changes. With
+// RECOMPLAUNCHER_DATA the hub can't move the library: the launcher keeps it in {data}. What 1.0.7 to 1.0.9 kept next
+// to the game's folder (<library>/Country-Box-data) is never moved, changed or deleted, and nothing but the saves is
+// read from it: adopt_old_saves() (below) brings each game's saves and settings over when {data} has none yet.
 #pragma once
 #include <atomic>
 #include <cstdint>
 #include <string>
+#include <vector>
 
 std::string default_launcher_home();   // the base: the data folder when portable, else the legacy place (above)
 std::string legacy_launcher_home();    // $XDG_DATA_HOME/country-box, else ~/.local/share/country-box
@@ -73,6 +75,16 @@ std::string desktop_dir();
 // Copies the saves of every game in `library` (games/<id>/profile, games/<id>/mp4.ini) into a new folder on the
 // Desktop and reads it back byte for byte. true with dir "" when there is nothing to copy; false with err on failure.
 bool backup_saves(const std::string &library, const std::string &moving_to, std::string &dir, std::string &err);
+
+// RecompLauncher only (a no-op anywhere else, and when the library is not {data}): for each game, brings its saves
+// (games/<id>/profile) and settings (games/<id>/mp4.ini) from the old folder (<package folder>/../Country-Box-data,
+// 1.0.7 to 1.0.9) into `library` when {data} has none of its own yet. Nothing in {data} is ever replaced, the old
+// folder is only read, and an item arrives whole (copied under another name, read back byte for byte, renamed), so
+// a start cut short leaves no half profile; what is already there is the sign it was done, no marker. Builds,
+// library.ini and logs stay behind: Prepare makes the build, and the saves are what cannot be made again.
+// Returns one line per game that got something ("dkctf: profile, mp4.ini"); `problem` names what failed (the
+// old folder still holds the saves; the next start tries again).
+std::vector<std::string> adopt_old_saves(const std::string &library, std::string &problem);
 
 // Moves the library from `from` to library_target(picked). Run it on a thread; read the fields once finished is true.
 void move_library(const std::string &from, const std::string &picked, LibraryMove &m);

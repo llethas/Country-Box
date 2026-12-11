@@ -514,6 +514,16 @@ int main(int argc, char **argv) {
     // temporary files and caches inside the one folder too: the --data-dir one, else the data folder (portable)
     if (fixed) contain_temp_files(lib.home());
     else if (!portable_data_dir().empty()) contain_temp_files(default_launcher_home());
+    if (!fixed) {   // RecompLauncher: saves 1.0.7 to 1.0.9 left in the old Country-Box-data (relocate.h)
+        std::string problem;
+        for (auto &line : adopt_old_saves(lib.home(), problem))
+            fprintf(stderr, "launcher: your saves came over from the old Country-Box-data folder (%s); that folder was left as it was\n", line.c_str());
+        if (!problem.empty()) {
+            std::string why = "Your saves are still in the old Country-Box-data folder; bringing them over failed (" + problem + "). The next start tries again.";
+            notice += (notice.empty() ? "" : " ") + why;
+            fprintf(stderr, "launcher: %s\n", why.c_str());
+        }
+    }
     lib.load();
 #ifdef _WIN32
     if (action == "--openh264") {
