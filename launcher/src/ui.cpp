@@ -1856,15 +1856,22 @@ void Ui::draw_about(ImVec2 mn, ImVec2 mx) {
     ImVec2 pmn((mn.x + mx.x - pw) * 0.5f, mn.y), pmx(pmn.x + pw, mx.y - 14 * s_);
     panel(pmn, pmx, s_);
     ImDrawList *dl = ImGui::GetWindowDrawList();
-    float bh = std::min(170 * s_, (pmx.y - pmn.y) * 0.35f);
+#ifdef _WIN32   // the OpenH264 row below needs the room: a smaller barrel, buttons and update text
+    const float kBarrel = 170, kBarrelMax = 0.35f, kTop = 20, kParaGap = 6, kBtnH = 42, kBelowBtn = 10;
+    ImFont *fUpd = fonts.small;
+#else           // Linux / Steam Deck: unchanged
+    const float kBarrel = 220, kBarrelMax = 0.5f, kTop = 30, kParaGap = 8, kBtnH = 54, kBelowBtn = 12;
+    ImFont *fUpd = fonts.body;
+#endif
+    float bh = std::min(kBarrel * s_, (pmx.y - pmn.y) * kBarrelMax);
     art::barrel(dl, V(pmn.x + 60 * s_ + bh * 0.4f, pmn.y + 40 * s_ + bh * 0.55f), bh, fonts.logo);
     art::banana(dl, V(pmn.x + 50 * s_ + bh * 0.05f, pmn.y + 40 * s_ + bh * 1.02f), bh * 0.4f, 0.35f);
-    float x = pmn.x + 100 * s_ + bh * 0.8f, y = pmn.y + 20 * s_, wrap = pmx.x - 30 * s_ - x;
+    float x = pmn.x + 100 * s_ + bh * 0.8f, y = pmn.y + kTop * s_, wrap = pmx.x - 30 * s_ - x;
     shadow_text(fonts.title, V(x, y), art::kBanana, "Country-Box " + launcher_version(), 2 * s_);
     y += fonts.title->FontSize + 10 * s_;
     auto para = [&](ImFont *f, ImU32 c, const std::string &t) {
         text_at(f, V(x, y), c, t, wrap);
-        y += text_size(f, t, wrap).y + 6 * s_;
+        y += text_size(f, t, wrap).y + kParaGap * s_;
     };
     para(fonts.body, art::kCream,
          "Plays Donkey Kong Country Returns HD and Donkey Kong Country: Tropical Freeze " + std::string(kPlatform) +
@@ -1874,32 +1881,32 @@ void Ui::draw_about(ImVec2 mn, ImVec2 mx) {
          "and are never touched by an update.");
     text_at(fonts.big, V(x, y), art::kBanana, "Updates");
     y += fonts.big->FontSize + 6 * s_;
-    para(fonts.small, art::kCream,
+    para(fUpd, art::kCream,
          "Updates come from this project's GitHub Releases and are checked when the launcher opens. The download is "
          "verified against its published SHA-256.");
     if (under_recomplauncher()) {   // no check, and the button greyed out: RecompLauncher brings every release
-        para(fonts.small, art::kMuted, "Started from RecompLauncher, which installs Country-Box's updates.");
-        button("##upd", "Check for updates", V(x, y), V(320 * s_, 42 * s_), kButton, false, fonts.body);
+        para(fUpd, art::kMuted, "Started from RecompLauncher, which installs Country-Box's updates.");
+        button("##upd", "Check for updates", V(x, y), V(320 * s_, kBtnH * s_), kButton, false, fonts.body);
     } else if (checker_) {
-        para(fonts.small, art::kMuted, "Checking for updates…");
-        button("##upd", "Check for updates", V(x, y), V(320 * s_, 42 * s_), kButton, false, fonts.body);
+        para(fUpd, art::kMuted, "Checking for updates…");
+        button("##upd", "Check for updates", V(x, y), V(320 * s_, kBtnH * s_), kButton, false, fonts.body);
     } else if (checked_) {
         if (update_info_.available) {
-            para(fonts.small, art::kCream, "Country-Box " + update_info_.version + " is available.");
-            if (button("##updgo", kUpdateLabel, V(x, y), V(320 * s_, 42 * s_), art::kBanana, true, fonts.body)) start_update();
+            para(fUpd, art::kCream, "Country-Box " + update_info_.version + " is available.");
+            if (button("##updgo", kUpdateLabel, V(x, y), V(320 * s_, kBtnH * s_), art::kBanana, true, fonts.body)) start_update();
         } else {
-            para(fonts.small, art::kCream,
+            para(fUpd, art::kCream,
                  update_info_.err.empty() ? "Country-Box is up to date." : "The check failed: " + update_info_.err);
-            if (button("##upd", "Check again", V(x, y), V(320 * s_, 42 * s_), kButton, true, fonts.body)) start_update_check();
+            if (button("##upd", "Check again", V(x, y), V(320 * s_, kBtnH * s_), kButton, true, fonts.body)) start_update_check();
         }
     } else {
-        if (button("##upd", "Check for updates", V(x, y), V(320 * s_, 42 * s_), kButton, true, fonts.body)) start_update_check();
+        if (button("##upd", "Check for updates", V(x, y), V(320 * s_, kBtnH * s_), kButton, true, fonts.body)) start_update_check();
     }
     {   // next to the update button: moving the library
         bool can = !launcher_home_fixed() && recomplauncher_data_dir().empty() && !lib_.any_running() && !prep_ && !update_;
-        if (button("##movelib", "Move library…", V(x + 340 * s_, y), V(260 * s_, 42 * s_), kButton, can, fonts.body)) start_library_browse();
+        if (button("##movelib", "Move library…", V(x + 340 * s_, y), V(260 * s_, kBtnH * s_), kButton, can, fonts.body)) start_library_browse();
     }
-    y += 42 * s_ + 10 * s_;
+    y += kBtnH * s_ + kBelowBtn * s_;
     // below the barrel the notes take the panel's full width: at 1280x800 (Steam Deck) the narrow column ran the
     // credits past the panel's bottom edge
     if (y > pmn.y + 40 * s_ + bh * 1.15f) x = pmn.x + 40 * s_, wrap = pmx.x - 30 * s_ - x;
