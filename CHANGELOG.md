@@ -31,8 +31,12 @@ Both games prepare once more after updating (the runtime changed), so the first 
   resets the bindings. Contributed by [@llethas](https://github.com/llethas) ([#53](https://github.com/zWalt01/Country-Box/pull/53)).
 - **Quit asks first** — the in-game menu has a Quit tab and both it and the launcher ask before closing. Contributed
   by [@llethas](https://github.com/llethas) ([#54](https://github.com/zWalt01/Country-Box/pull/54)).
-- **RecompLauncher manifest validates cleanly** — two keys RecompLauncher no longer reads are gone. Contributed by
-  [@Xarishark](https://github.com/Xarishark) (from [#42](https://github.com/zWalt01/Country-Box/pull/42)).
+- **RecompLauncher: one data folder, and your old saves still come with you** — the one-time copy of your whole old
+  data into the game's folder (1.0.10) is gone, with its marker and the extra paths in the RecompLauncher file. Coming
+  from 1.0.9 or earlier, the launcher now brings over only each game's saves and settings from the old
+  `Country-Box-data` folder next to the game, and only where the game's own folder has none; nothing is replaced and
+  the old folder is left as it was. Contributed by [@Xarishark](https://github.com/Xarishark)
+  ([#42](https://github.com/zWalt01/Country-Box/pull/42)), with the saves step added on top.
 
 ## 1.0.10 — 2026-12-04
 
