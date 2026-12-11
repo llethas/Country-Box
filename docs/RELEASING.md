@@ -11,10 +11,13 @@ something is wrong. Then it builds Linux and Windows in parallel and publishes t
 
 | Asset | What it is |
 | --- | --- |
-| `Country-Box-<version>-Linux-x86_64.AppImage` | the Linux package (built in Ubuntu 22.04, runs on glibc 2.35 and newer) |
-| `Country-Box-<version>-Linux-x86_64.tar.gz` | the same tree, for those who don't use AppImages; the launcher's updater uses it |
+| `Country-Box-linux-x86_64.AppImage` | the Linux package (built in Ubuntu 22.04, runs on glibc 2.35 and newer) |
+| `Country-Box-linux-x86_64.tar.gz` | the same tree, for those who don't use AppImages; the launcher's updater uses it |
 | `Country-Box-<version>-Windows-x86_64.zip` | the Windows package: extract it anywhere and run `country-box-launcher.exe`. Nothing to install: the compiler (llvm-mingw), Python and the libraries that build the games are inside |
 | `SHA256SUMS` | what the launcher's updater verifies its download against |
+
+The Linux names carry no version on purpose: the updater of installed copies and `recomplauncher.json` look for exactly
+`Country-Box-linux-x86_64.AppImage` / `.tar.gz`. Don't rename them.
 
 The shader translator (the slow part of a build) is cached and rebuilt only when its sources change, so most releases
 take a few minutes.

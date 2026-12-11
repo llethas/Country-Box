@@ -4,8 +4,8 @@ name: Release
 # and the Windows package of the version in the VERSION file, in parallel, and publishes them on the Releases page as
 # tag v<VERSION>, with that version's CHANGELOG.md section as the release notes:
 #
-#   Country-Box-<VERSION>-Linux-x86_64.AppImage     Country-Box-<VERSION>-Linux-x86_64.tar.gz
-#   Country-Box-<VERSION>-Windows-x86_64.zip        SHA256SUMS
+#   Country-Box-linux-x86_64.AppImage     Country-Box-linux-x86_64.tar.gz     (no version in the name: the updater of
+#   Country-Box-<VERSION>-Windows-x86_64.zip     SHA256SUMS                      older versions and RecompLauncher look for these)
 #
 # Before it: bump VERSION, add a "## <VERSION> — <date>" section to CHANGELOG.md, merge to the default branch.
 # More in docs/RELEASING.md.
@@ -139,8 +139,10 @@ jobs:
       - name: Name the assets
         run: |
           mkdir dist
-          mv "build/Country-Box-$VERSION-linux-x86_64.AppImage" "dist/Country-Box-$VERSION-Linux-x86_64.AppImage"
-          mv build/Country-Box-linux-x86_64.tar.gz "dist/Country-Box-$VERSION-Linux-x86_64.tar.gz"
+          # The published Linux names never carry the version (they are what the updaters of installed copies and
+          # recomplauncher.json look for); make_appimage.sh builds the AppImage versioned, so it is renamed here.
+          mv "build/Country-Box-$VERSION-linux-x86_64.AppImage" dist/Country-Box-linux-x86_64.AppImage
+          mv build/Country-Box-linux-x86_64.tar.gz dist/Country-Box-linux-x86_64.tar.gz
           ls -l dist
 
       - name: Upload the AppImage
