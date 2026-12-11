@@ -35,6 +35,11 @@
 #include <sstream>
 #include <unistd.h>
 
+#ifdef _WIN32
+#include <windows.h>
+#include <winhttp.h>
+#endif
+
 #include "json.h"
 #include "library.h"
 #include "proc.h"
@@ -118,6 +123,36 @@ static size_t append_cb(char *ptr, size_t size, size_t nmemb, void *ud) {
     return size * nmemb;
 }
 
+#ifdef _WIN32
+// Windows has no libcurl.dll: the check uses WinHTTP, which is part of the system (TLS and redirects included).
+static HttpErr http_get_string(const std::string &url, std::string &out) {
+    const HttpErr fail{false, "the update server could not be reached"};
+    std::wstring wurl(url.begin(), url.end()), agent = L"country-box-launcher";
+    wchar_t host[256], path[2048];
+    URL_COMPONENTS u = {};
+    u.dwStructSize = sizeof u;
+    u.lpszHostName = host, u.dwHostNameLength = 256;
+    u.lpszUrlPath = path, u.dwUrlPathLength = 2048;   // with no extra-info buffer the query stays in the path
+    if (!WinHttpCrackUrl(wurl.c_str(), 0, 0, &u)) return fail;
+    HINTERNET s = WinHttpOpen(agent.c_str(), WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, nullptr, nullptr, 0);
+    if (!s) return fail;
+    WinHttpSetTimeouts(s, 10000, 10000, 20000, 20000);
+    HINTERNET c = WinHttpConnect(s, host, u.nPort, 0);
+    HINTERNET r = c ? WinHttpOpenRequest(c, L"GET", path, nullptr, nullptr, nullptr,
+                                         u.nScheme == INTERNET_SCHEME_HTTPS ? WINHTTP_FLAG_SECURE : 0)
+                    : nullptr;
+    DWORD status = 0, size = sizeof status, got = 0;
+    bool ok = r && WinHttpSendRequest(r, nullptr, 0, nullptr, 0, 0, 0) && WinHttpReceiveResponse(r, nullptr) &&
+              WinHttpQueryHeaders(r, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, nullptr, &status, &size,
+                                  nullptr) && status == 200;
+    char buf[8192];
+    while (ok && (ok = WinHttpReadData(r, buf, sizeof buf, &got)) && got) out.append(buf, got);
+    if (r) WinHttpCloseHandle(r);
+    if (c) WinHttpCloseHandle(c);
+    WinHttpCloseHandle(s);
+    return ok ? HttpErr{true, ""} : fail;
+}
+#else
 static HttpErr http_get_string(const std::string &url, std::string &out) {
     Curl &c = curl();
     if (!c.ok) return {false, c.err};
@@ -140,6 +175,8 @@ static HttpErr http_get_string(const std::string &url, std::string &out) {
     if (rc != 0) return {false, errbuf[0] ? errbuf : "the update server could not be reached"};
     return {true, ""};
 }
+
+#endif
 
 // ---- GET into a file, hashing and reporting bytes as they arrive ---------------------------------------------------
 
@@ -244,7 +281,8 @@ bool update_ini_set(const std::string &home, const std::string &key, const std::
             if (!l.empty()) f << l << "\n";
         if (!f) return false;
     }
-    return ::rename(tmp.c_str(), (home + "/update.ini").c_str()) == 0;
+    fs::rename(tmp, home + "/update.ini", ec);
+    return !ec;
 }
 
 // The extracted tarball this launcher runs from (AppRun's CB_PORTABLE_EXE when it is a folder), "" otherwise.
@@ -330,9 +368,14 @@ UpdateInfo update_check(const std::string &home, std::string *err_out) {
         bool want_appimage = getenv("APPIMAGE") && *getenv("APPIMAGE"), want_tar = !tarball_dir().empty();
         bool is_appimage = n.size() > 9 && n.compare(n.size() - 9, 9, ".AppImage") == 0;
         bool is_tar = n.size() > 7 && n.compare(n.size() - 7, 7, ".tar.gz") == 0 && n.find("Country-Box") != std::string::npos;
+#ifdef _WIN32
+        if (n.find("-Windows-x86_64.zip") == std::string::npos) continue;
+        (void)want_appimage, (void)want_tar, (void)is_appimage, (void)is_tar;
+#else
         if (n == "SHA256SUMS" ||
             (want_appimage ? !is_appimage : want_tar ? !is_tar : n.find("country-box-launcher") == std::string::npos))
             continue;
+#endif
         asset = &a;
         break;
     }
@@ -433,6 +476,10 @@ void UpdateJob::run() {
         err = m;
         finish();
     };
+#ifdef _WIN32
+    // the install below is Linux's (AppImage, tarball, symlink)
+    return fail("on Windows, download the new ZIP from the Releases page and extract it over this folder");
+#endif
     auto finish_ok = [&] {
         ok = true;
         finish();

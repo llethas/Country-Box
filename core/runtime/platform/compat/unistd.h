@@ -53,7 +53,10 @@
 #endif
 #endif
 
-#ifndef ftruncate
+// mingw-w64's own <unistd.h> (included above) already declares ftruncate: as a function, or as a macro for ftruncate64
+// under _FILE_OFFSET_BITS=64 (the only case the test for a macro covered). Redefining the function is an error in the
+// launcher's build, which does not define _FILE_OFFSET_BITS. This one is for a C runtime without it.
+#if !defined(ftruncate) && !defined(__MINGW64_VERSION_MAJOR)
 static inline int ftruncate(int fd, off_t length) {
     return _chsize(fd, (long)length);
 }

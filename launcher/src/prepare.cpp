@@ -679,13 +679,13 @@ bool PrepareJob::preflight(std::string *python) {
     set_line_text("checking the build kit");
     payload_ = sync_payload(payload_, home_ + "/prep");
 #ifdef _WIN32
-    if (!toolkit_.empty() && which("clang").empty()) {
-        use_toolkit();
-    }
+    // The Windows release carries its own compiler and Python (toolchain/ next to the launcher): they build the game,
+    // not whatever clang happens to be on the PATH (another target, another C++ library).
+    if (!toolkit_.empty()) use_toolkit();
 #endif
     std::string missing = missing_tools(python);
     // Something missing and the kit is here (SteamOS has no compiler): build with the kit, straight from the AppImage
-    if (!missing.empty() && !toolkit_.empty() && use_toolkit()) {
+    if (!missing.empty() && !toolkit_.empty() && !toolkit_used_ && use_toolkit()) {
         std::ofstream(log_, std::ios::app) << "# build kit: " << toolkit_ << " (through " << toolkit_link_
                                            << "); missing on this machine: " << missing << '\n';
         missing = missing_tools(python);
@@ -737,6 +737,47 @@ bool PrepareJob::preflight(std::string *python) {
     }
     stage_done.store(1), stage_total.store(1);
     return true;
+}
+
+bool h264_enabled(const std::string &home) {
+    std::error_code ec;
+    return !fs::exists(home + "/openh264/disabled", ec);
+}
+
+void h264_set_enabled(const std::string &home, bool on) {
+    std::error_code ec;
+    fs::create_directories(home + "/openh264", ec);
+    if (on) fs::remove(home + "/openh264/disabled", ec);
+    else std::ofstream(home + "/openh264/disabled") << "turned off by the player\n";
+    const std::string dll = home + "/openh264/openh264.dll";
+    for (auto it = fs::directory_iterator(home + "/games", ec); !ec && it != fs::directory_iterator(); it.increment(ec)) {
+        std::error_code e;
+        if (!fs::is_regular_file(it->path() / "country-box.exe", e)) continue;
+        if (!on) fs::remove(it->path() / "openh264.dll", e);
+        else if (fs::is_regular_file(dll, e))
+            fs::copy_file(dll, it->path() / "openh264.dll", fs::copy_options::overwrite_existing, e);
+    }
+}
+
+// Before the long stages, so that a missing connection shows at once. openh264.py keeps a good copy it already has.
+bool PrepareJob::fetch_h264(const std::string &python) {
+#ifdef _WIN32
+    if (!h264_enabled(home_)) return true;
+    set_line_text("getting Cisco's OpenH264 video codec");
+    const std::string dir = home_ + "/openh264";
+    if (child({python, payload_ + "/core/tools/openh264.py", dir}, payload_, "openh264")) return true;
+    if (outcome_.kind == "cancelled") return false;
+    outcome_.kind = "openh264";
+    outcome_.headline = "Cisco's OpenH264 video codec could not be downloaded.";
+    outcome_.explain = "The game's videos need it. " + line();
+    outcome_.hint = "Check your connection and press Prepare to try again, or download it yourself:\n"
+                    "http://ciscobinary.openh264.org/openh264-2.6.0-win64.dll.bz2\n"
+                    "Put that file (no need to unpack it) in this folder, then press Prepare:\n" + dir;
+    return false;
+#else
+    (void)python;
+    return true;
+#endif
 }
 
 // The lift runs again only when the copy's exefs or the lifter itself changed, or when the last one did not
@@ -929,10 +970,18 @@ bool PrepareJob::place_runtime_files() {
     if (fs::is_regular_file(xlate, ec)) {
         fs::copy_file(xlate, build_dir_ + "/mp4_xlate.exe", fs::copy_options::overwrite_existing, ec);
     }
-    std::string h264 = payload_ + "/build/launcher/openh264.dll";
-    if (!fs::is_regular_file(h264, ec)) h264 = payload_ + "/toolchain/deps-mingw/bin/openh264.dll";
-    if (fs::is_regular_file(h264, ec)) {
-        fs::copy_file(h264, build_dir_ + "/openh264.dll", fs::copy_options::overwrite_existing, ec);
+    if (!h264_enabled(home_)) {
+        fs::remove(build_dir_ + "/openh264.dll", ec);
+    } else if (fs::is_regular_file(home_ + "/openh264/openh264.dll", ec)) {
+        fs::copy_file(home_ + "/openh264/openh264.dll", build_dir_ + "/openh264.dll",
+                      fs::copy_options::overwrite_existing, ec);
+        if (ec) {
+            outcome_.kind = "openh264";
+            outcome_.headline = "The video codec could not be placed next to the game.";
+            outcome_.explain = ec.message();
+            outcome_.hint = "Close the game if it is running, then Prepare again.";
+            return false;
+        }
     }
 #else
     std::string xlate = payload_ + "/build/xlate/mp4_xlate";
@@ -1026,6 +1075,7 @@ void PrepareJob::run() {
     std::ofstream(log_, std::ios::app) << "# prepare " << game_ << " mode " << mode_ << " payload " << payload_ << '\n';
     std::string python;
     bool ok = preflight(&python);
+    if (ok && mode_ == Full) ok = fetch_h264(python);
     if (ok && mode_ == Full) ok = do_lift(python);
     if (ok && mode_ == Full) ok = do_compile(python);
     if (ok && mode_ == Full) ok = place_runtime_files();
@@ -1050,8 +1100,15 @@ bool PrepareJob::use_toolkit() {
     toolkit_link_ = toolkit_;
     const char *path = getenv("PATH");
     saved_path_ = path ? path : "";
+    const char *py = getenv("CB_PYTHON");
+    had_python_ = py != nullptr;
+    saved_python_ = py ? py : "";
     std::string new_path = toolkit_link_ + "\\bin;" + payload_ + "\\toolchain\\deps-mingw\\bin;" + saved_path_;
     _putenv_s("PATH", new_path.c_str());
+    // the Python that comes with the toolchain (toolchain/python beside toolchain/llvm), unless the player chose one
+    std::error_code ec;
+    std::string own_py = (fs::path(toolkit_).parent_path() / "python" / "python.exe").string();
+    if (!had_python_ && fs::is_regular_file(own_py, ec)) _putenv_s("CB_PYTHON", own_py.c_str());
     toolkit_used_ = true;
     return true;
 #else
@@ -1081,6 +1138,7 @@ void PrepareJob::drop_toolkit() {
     if (!toolkit_used_) return;
 #ifdef _WIN32
     _putenv_s("PATH", saved_path_.c_str());
+    _putenv_s("CB_PYTHON", had_python_ ? saved_python_.c_str() : "");   // "" removes it
 #else
     setenv("PATH", saved_path_.c_str(), 1);
     if (had_python_) setenv("CB_PYTHON", saved_python_.c_str(), 1);

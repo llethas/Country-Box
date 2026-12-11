@@ -62,6 +62,16 @@ bool under_recomplauncher() {
 
 // The portable rule of 1.0.7: Country-Box-data next to the package AppRun names; "" for a bare binary.
 static std::string beside_package_dir() {
+#ifdef _WIN32
+    // the package is the folder holding this .exe and prep/; a bare binary has no prep/ and keeps %APPDATA%
+    char exe[4096];
+    unsigned long n = GetModuleFileNameA(nullptr, exe, sizeof exe);
+    if (n == 0 || n >= sizeof exe) return "";
+    fs::path package = fs::path(exe).parent_path();
+    std::error_code pec;
+    if (!fs::is_directory(package / "prep", pec)) return "";
+    return (package / kDataFolder).string();   // inside it, beside the .exe
+#endif
     // AppRun: the .AppImage file ($APPIMAGE), or the extracted folder (tarball, --appimage-extract) it runs from
     const char *e = getenv("CB_PORTABLE_EXE");
     if (!e || !*e) return "";
@@ -133,6 +143,10 @@ void contain_temp_files(const std::string &base) {
     fs::create_directories(base + "/cache", ec);
     setenv("TMPDIR", (base + "/tmp").c_str(), 1);
     setenv("XDG_CACHE_HOME", (base + "/cache").c_str(), 1);   // pip, Mesa's cache for the launcher's own window
+#ifdef _WIN32
+    setenv("TEMP", (base + "/tmp").c_str(), 1);   // the names Windows programs read, clang and Python included
+    setenv("TMP", (base + "/tmp").c_str(), 1);
+#endif
 }
 
 static std::string human(double b) {

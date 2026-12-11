@@ -38,6 +38,11 @@ std::string prep_payload_dir(const std::string &exe);
 // the launcher binary, else <share>/country-box/toolkit; "" when there is none.
 std::string toolkit_dir(const std::string &exe);
 
+// Windows: the player's switch for Cisco's OpenH264 binary (a condition of its licence). Off removes openh264.dll
+// from the builds in <home>/games; on puts the downloaded copy back.
+bool h264_enabled(const std::string &home);
+void h264_set_enabled(const std::string &home, bool on);
+
 class PrepareJob {
 public:
     // ShadersOnly re-runs just the shader preparation (the card's "Prepare shaders" when only that is left).
@@ -46,7 +51,7 @@ public:
 
     struct Outcome {
         bool ok = false;
-        std::string kind;       // "", "missing_tools", "disk", "payload", "lift", "compile", "shaders", "cancelled"
+        std::string kind;       // "", "missing_tools", "disk", "payload", "openh264", "lift", "compile", "shaders", "cancelled"
         std::string headline;   // one plain-words line
         std::string explain;    // what happened, with numbers
         std::string hint;       // what to do next
@@ -86,6 +91,7 @@ private:
     bool preflight(std::string *python);
     bool lift_up_to_date(std::string *why);
     bool write_lift_stamp();
+    bool fetch_h264(const std::string &python);
     bool do_lift(const std::string &python);
     bool do_compile(const std::string &python);
     bool place_runtime_files();
