@@ -4,13 +4,11 @@
 
 Both games prepare once more after updating (the runtime changed), so the first start takes a few minutes longer.
 
-- **Returns HD 1.1.0 is supported (experimental)** — the launcher accepts a copy of the base game (1.0.0) or the base
-  game with its 1.1.0 update, and prepares the one you have; the launcher shows it as "1.1.0 (experimental)" (and
-  Tropical Freeze's update as "1.0.2 (experimental)"). There are no shader lists for 1.1.0 yet, so shaders are
-  translated the first time they appear and you may see a short hitch then. Contributed by
-  [@llethas](https://github.com/llethas) ([#45](https://github.com/zWalt01/Country-Box/pull/45),
-  [#22](https://github.com/zWalt01/Country-Box/issues/22), [#48](https://github.com/zWalt01/Country-Box/issues/48)).
-- **Windows download (experimental)** — Country-Box now ships a Windows x86-64 zip next to the Linux AppImage, built
+- **Returns HD 1.1.0 is supported** — the launcher accepts a copy of the base game (1.0.0) or the base game with its
+  1.1.0 update, and prepares the one you have. There are no shader lists for 1.1.0 yet, so shaders are translated
+  the first time they appear and you may see a short hitch then. Contributed by [@llethas](https://github.com/llethas)
+  ([#45](https://github.com/zWalt01/Country-Box/pull/45), [#22](https://github.com/zWalt01/Country-Box/issues/22), [#48](https://github.com/zWalt01/Country-Box/issues/48)).
+- **Windows download** — Country-Box now ships a Windows x86-64 zip next to the Linux AppImage, built
   by GitHub from the same sources. Movies on Windows use Cisco's OpenH264, downloaded from Cisco during Prepare and
   checked by its hash (it can be turned off). Tested under Wine; reports from real Windows machines are welcome.
   Contributed by [@llethas](https://github.com/llethas) ([#52](https://github.com/zWalt01/Country-Box/pull/52),

@@ -25,12 +25,12 @@ Linux program on your own computer.
 
 ## Requirements
 
-**Your own copy of the game** — Nintendo Switch, extracted into a folder with `exefs/` and `romfs/`. Version 1.0.0 with no update applied, or (experimental) Tropical Freeze 1.0.2 (update v131072 applied) and Returns HD 1.1.0 (update v65536 applied):
+**Your own copy of the game** — Nintendo Switch, extracted into a folder with `exefs/` and `romfs/`. Version 1.0.0 with no update applied, or Tropical Freeze 1.0.2 (update v131072 applied) and Returns HD 1.1.0 (update v65536 applied):
 
 | Game | Version | Region tested | Title ID |
 |---|---|---|---|
-| Donkey Kong Country Returns HD | 1.0.0; 1.1.0 (experimental) | US | `01009D901BC56000` |
-| Donkey Kong Country: Tropical Freeze | 1.0.0; 1.0.2 (experimental) | US | `0100C1F0051B6000` |
+| Donkey Kong Country Returns HD | 1.0.0; 1.1.0 | US | `01009D901BC56000` |
+| Donkey Kong Country: Tropical Freeze | 1.0.0; 1.0.2 | US | `0100C1F0051B6000` |
 
 Other regions usually ship the same files on Switch; the launcher checks your copy and tells you if it matches.
 
@@ -41,7 +41,7 @@ Other regions usually ship the same files on Switch; the launcher checks your co
   command for your distribution.
 - **Steam Deck:** it runs the game, but it can't build it. Build on a Linux PC, then use **Import a build** on the Deck.
 
-For **Windows x86-64** (experimental: so far tested under Wine, not on a real Windows machine), download the Windows
+For **Windows x86-64**, download the Windows
 ZIP, extract it anywhere and run `country-box-launcher.exe`. There is
 nothing to install: the compiler (llvm-mingw), Python and the libraries that Prepare needs are inside the ZIP.
 

@@ -30,8 +30,8 @@ nativo de Linux en tu propia computadora.
 
 | Juego | Versión | Región probada | Title ID |
 |---|---|---|---|
-| Donkey Kong Country Returns HD | 1.0.0; 1.1.0 (experimental) | EE. UU. | `01009D901BC56000` |
-| Donkey Kong Country: Tropical Freeze | 1.0.0; 1.0.2 (experimental) | EE. UU. | `0100C1F0051B6000` |
+| Donkey Kong Country Returns HD | 1.0.0; 1.1.0 | EE. UU. | `01009D901BC56000` |
+| Donkey Kong Country: Tropical Freeze | 1.0.0; 1.0.2 | EE. UU. | `0100C1F0051B6000` |
 
 En Switch, las otras regiones suelen traer los mismos archivos; el launcher revisa tu copia y te dice si coincide.
 

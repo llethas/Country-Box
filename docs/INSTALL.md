@@ -34,12 +34,12 @@ it.
 
 ## Requirements
 
-**Game copy** — Nintendo Switch version 1.0.0, no update applied (experimental: Tropical Freeze also 1.0.2, the game with its update v131072 applied, and Returns HD also 1.1.0, with its update v65536 applied):
+**Game copy** — Nintendo Switch version 1.0.0, no update applied, or Tropical Freeze 1.0.2 (the game with its update v131072 applied) and Returns HD 1.1.0 (with its update v65536 applied):
 
 | Game | Title ID | Version | Files checked | Tested with |
 |---|---|---|---|---|
-| Donkey Kong Country Returns HD | `01009D901BC56000` | 1.0.0; 1.1.0 (experimental) | 368; 367 | US release |
-| Donkey Kong Country: Tropical Freeze | `0100C1F0051B6000` | 1.0.0; 1.0.2 (experimental) | 88 | US release |
+| Donkey Kong Country Returns HD | `01009D901BC56000` | 1.0.0; 1.1.0 | 368; 367 | US release |
+| Donkey Kong Country: Tropical Freeze | `0100C1F0051B6000` | 1.0.0; 1.0.2 | 88 | US release |
 
 Other regions usually ship the same files on Switch (not verified). The launcher checks every file by size and SHA-256
 and says plainly if one is missing, damaged, or from another version (usually an update applied on top).

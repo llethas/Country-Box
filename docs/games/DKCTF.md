@@ -9,7 +9,7 @@ Measurement was done with one-off scripts that decompress the NSO in memory and 
 | Item | Value | Source |
 |---|---|---|
 | Title ID | `0100C1F0051B6000` | measured: dump status notes |
-| Version | v0 base game (1.0.0); v131072 (1.0.2, experimental): only `exefs/main` and `exefs/main.npdm` differ | measured: dump status notes; 1.0.2 diff in `runtime/dktf_offsets.h` |
+| Version | v0 base game (1.0.0); v131072 (1.0.2): only `exefs/main` and `exefs/main.npdm` differ | measured: dump status notes; 1.0.2 diff in `runtime/dktf_offsets.h` |
 | Engine | **Retro Studios' own engine**: a `GameFramework` module and a `full_rs12` build pipeline | measured: build paths embedded in `main` |
 | Lineage | Same `GameFramework` as *Metroid Prime 4: Beyond* (`RS15`) and the *Prime Remastered* line; `RFRM` container in both | measured here + `docs/plan.md` of jaigner-hub/metroid-prime-4-recomp @ `6c9c590` |
 | SDK | **NintendoSDK 4.4.0** (2018), much older than MP4 (19.3) and Returns HD (18.3.2) | measured: SDK release string in `sdk` |
