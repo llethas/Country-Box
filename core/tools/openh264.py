@@ -14,7 +14,7 @@ import urllib.request
 from pathlib import Path
 
 NAME = 'openh264-2.6.0-win64.dll'
-URLS = [f'{scheme}://ciscobinary.openh264.org/{NAME}.bz2' for scheme in ('https', 'http')]  # the hash covers both
+URLS = [f'https://ciscobinary.openh264.org/{NAME}.bz2']   # https only; the hash below is checked on top of it
 SHA256 = '2076cb5675ec6c1a4c70e7a2a322552f547b6eeed649d6dfcd9e02a543b24691'   # of the decompressed DLL
 
 
