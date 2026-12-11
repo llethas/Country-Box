@@ -343,8 +343,10 @@ bool PrepareJob::child(const std::vector<std::string> &argv, const std::string &
         else if (!strcmp(parse_what, "shaders")) {
             d = t = -1;
             double elapsed = -1;
-            if (sscanf(line.c_str(), "prepare-shaders: %*s %d / %d  elapsed %lf", &d, &t, &elapsed) >= 3) {
+            char phase[32] = "";
+            if (sscanf(line.c_str(), "prepare-shaders: %31s %d / %d  elapsed %lf", phase, &d, &t, &elapsed) >= 4) {
                 stage_done.store(d), stage_total.store(t);
+                shader_progress(phase, d, t);
                 if (const char *about = strstr(line.c_str(), "about ")) {
                     double left = -1;
                     if (sscanf(about, "about %lf s left", &left) == 1 && left >= 0) eta_s.store(left);
@@ -444,8 +446,10 @@ bool PrepareJob::child(const std::vector<std::string> &argv, const std::string &
         else if (!strcmp(parse_what, "shaders")) {
             d = t = -1;
             double elapsed = -1;
-            if (sscanf(line.c_str(), "prepare-shaders: %*s %d / %d  elapsed %lf", &d, &t, &elapsed) >= 3) {
+            char phase[32] = "";
+            if (sscanf(line.c_str(), "prepare-shaders: %31s %d / %d  elapsed %lf", phase, &d, &t, &elapsed) >= 4) {
                 stage_done.store(d), stage_total.store(t);
+                shader_progress(phase, d, t);
                 if (const char *about = strstr(line.c_str(), "about ")) {
                     double left = -1;
                     if (sscanf(about, "about %lf s left", &left) == 1 && left >= 0) eta_s.store(left);
@@ -961,10 +965,35 @@ bool PrepareJob::place_runtime_files() {
     return true;
 }
 
+// The game's --prepare-shaders runs phases one after the other, each counting from 0 to its own total (scan, translate,
+// pipelines, libraries). Reading each phase's done/total as the stage's progress made the bar reach 100 % at the end
+// of a phase and fall back when the next one began. Here the phases are laid end to end, so the stage's fraction only
+// grows. The weights are rough shares of the time each one takes.
+void PrepareJob::shader_progress(const char *phase, int done, int total) {
+    static const struct { const char *name; double start, share; } phases[] = {
+        {"lists", 0.00, 0.01}, {"scan", 0.01, 0.04}, {"translate", 0.05, 0.35}, {"pipelines", 0.40, 0.30}, {"libraries", 0.70, 0.30},
+    };
+    double f = -1;
+    if (!strcmp(phase, "done")) {
+        f = 1.0;
+    } else {
+        for (const auto &p : phases) {
+            if (strcmp(phase, p.name)) continue;
+            // the scan's total is only known when it ends (until then it reads 1 / 1): not counted while it runs
+            bool counted = total > 1 || (total == 1 && strcmp(phase, "scan") != 0);
+            f = p.start + p.share * (counted && done >= 0 ? std::min(1.0, (double)done / total) : 0.0);
+            break;
+        }
+    }
+    if (f < 0) return;   // a phase this launcher does not know: keep what is shown
+    double prev = stage_frac.load();
+    if (f > prev) stage_frac.store(f);
+}
+
 bool PrepareJob::do_shaders() {
     std::error_code ec;
     if (!fs::is_regular_file(build_dir_ + "/shader-list.bin", ec)) return true;   // this game has no list (yet)
-    stage.store(Shaders), stage_done.store(0), stage_total.store(-1), eta_s.store(-1);
+    stage.store(Shaders), stage_done.store(0), stage_total.store(-1), eta_s.store(-1), stage_frac.store(-1);
     stage_elapsed_base_ = now_s();
     set_line_text("preparing the shaders");
 #ifdef _WIN32

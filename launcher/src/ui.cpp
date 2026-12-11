@@ -1049,8 +1049,7 @@ void Ui::draw_prepare(ImVec2 mn, ImVec2 mx) {
         double w = shaders_only ? (rows[i].stage == PrepareJob::Shaders ? 1 : 0) : weights[i];
         if (stage > rows[i].stage || (!running && prep_->outcome().ok)) done_w += w;
         else if (stage == rows[i].stage && running) {
-            int d = prep_->stage_done.load(), t = prep_->stage_total.load();
-            frac = t > 0 && d >= 0 ? std::min(1.0, (double)d / t) : 0;
+            frac = prep_->stage_fraction();
             done_w += w * frac;
         }
     }
@@ -1080,7 +1079,7 @@ void Ui::draw_prepare(ImVec2 mn, ImVec2 mx) {
                 rows[i].label);
         if (is_run) {
             int d = prep_->stage_done.load(), t = prep_->stage_total.load();
-            float f = t > 0 && d >= 0 ? std::min(1.0f, (float)d / t) : 0;
+            float f = t > 0 && d >= 0 ? std::min(1.0f, (float)d / t) : 0;   // this row's bar: the running phase's own d / t (the main bar below uses the whole stage)
             float bw = bar_w * 0.42f, bh = 16 * s_, bx = x + bar_w - bw - 10 * s_;
             dl->AddRectFilled(V(bx, ry + row_h * 0.5f - bh * 0.5f), V(bx + bw, ry + row_h * 0.5f + bh * 0.5f), IM_COL32(0, 0, 0, 130), bh * 0.5f);
             if (f > 0) dl->AddRectFilled(V(bx, ry + row_h * 0.5f - bh * 0.5f), V(bx + std::max(bh, bw * f), ry + row_h * 0.5f + bh * 0.5f), art::kBanana, bh * 0.5f);

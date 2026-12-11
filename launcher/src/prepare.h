@@ -7,6 +7,7 @@
 // can draw it and the command line can print it. Cancel kills the child's process group; ninja's incremental
 // build and the lift's chunk-preserving rewrite make the next Prepare resume where this one stopped.
 #pragma once
+#include <algorithm>
 #include <atomic>
 #include <cstdint>
 #include <mutex>
@@ -63,6 +64,15 @@ public:
     std::atomic<int> stage{Starting};
     std::atomic<int> stage_done{0}, stage_total{-1};
     std::atomic<double> stage_elapsed_s{0}, eta_s{-1};
+    // Overall 0..1 progress of the running stage when it has several phases of its own (the shaders: scan, translate,
+    // pipelines, libraries), never going backwards; -1: use stage_done / stage_total.
+    std::atomic<double> stage_frac{-1};
+    double stage_fraction() const {
+        double f = stage_frac.load();
+        if (f >= 0) return std::min(1.0, f);
+        int d = stage_done.load(), t = stage_total.load();
+        return t > 0 && d >= 0 ? std::min(1.0, (double)d / t) : 0.0;
+    }
     std::string line();          // the child's latest meaningful line, for the curious
     const Outcome &outcome() const { return outcome_; }   // valid once done()
 
@@ -71,6 +81,7 @@ public:
                             void *ctx = nullptr);
 
 private:
+    void shader_progress(const char *phase, int done, int total);
     void run();
     bool preflight(std::string *python);
     bool lift_up_to_date(std::string *why);
