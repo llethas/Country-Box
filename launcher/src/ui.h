@@ -109,8 +109,7 @@ private:
     void draw_toast(ImVec2 mn, ImVec2 mx);
     void draw_running(ImVec2 mn, ImVec2 mx);
 
-    bool button(const char *id, const char *label, ImVec2 pos, ImVec2 size, ImU32 col, bool enabled = true, ImFont *font = nullptr,
-                bool focus_here = false);
+    bool button(const char *id, const char *label, ImVec2 pos, ImVec2 size, ImU32 col, bool enabled = true, ImFont *font = nullptr);
     void list_dir(const std::string &dir);
     void load_settings();
     bool step_setting(const Json &row, int dir);   // true when the value actually changed

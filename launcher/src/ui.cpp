@@ -121,13 +121,19 @@ void Ui::toast(const std::string &text, ImU32 col) {
     toast_until_ = t_ + 4.0f;
 }
 
-bool Ui::button(const char *id, const char *label, ImVec2 pos, ImVec2 size, ImU32 col, bool enabled, ImFont *font, bool focus_here) {
+bool Ui::button(const char *id, const char *label, ImVec2 pos, ImVec2 size, ImU32 col, bool enabled, ImFont *font) {
     ImGui::SetCursorScreenPos(pos);
     ImGui::BeginDisabled(!enabled);
     bool pressed = ImGui::InvisibleButton(id, size, ImGuiButtonFlags_EnableNav);
     ImGui::EndDisabled();
     g_buttons_cur.push_back(ImRect(pos, V(pos.x + size.x, pos.y + size.y)));
-    if (focus_here || (enabled && focus_take())) {
+    // A pending focus (request_focus, and the first frames) is taken by the first enabled button, once.
+    // The "one folder" screen used to force it onto "Next to Country-Box" on every frame. That sets
+    // NavHighlightItemUnderNav again, and while the flag is set Dear ImGui's ItemHoverable() reports
+    // nothing under the mouse, so a click never completes (the press is not released inside the button)
+    // and every button drawn after it never sees the press either. Nav focus was pulled back there each
+    // frame too, so a keyboard or a controller could not reach the other three choices.
+    if (enabled && focus_take()) {
         ImGui::SetFocusID(ImGui::GetItemID(), ImGui::GetCurrentWindow());
         GImGui->NavHighlightItemUnderNav = true;
     }
@@ -860,7 +866,8 @@ void Ui::draw_choose(ImVec2 mn, ImVec2 mx) {
     text_center(fonts.small, cx, y, art::kMuted, keep, wrap);
     float bh = 66 * s_, gap = 20 * s_, bw = std::min(340 * s_, (wrap - 2 * gap) / 3), by = mx.y - 40 * s_ - bh - 70 * s_;
     float bx = cx - (3 * bw + 2 * gap) * 0.5f;
-    if (button("##chhere", "Next to Country-Box", V(bx + 2 * (bw + gap), by), V(bw, bh), art::kBanana, true, fonts.body, true))
+    // Drawn first, so the one-shot initial focus lands here (A, or a controller, selects it).
+    if (button("##chhere", "Next to Country-Box", V(bx + 2 * (bw + gap), by), V(bw, bh), art::kBanana, true, fonts.body))
         migration_choice("here");
     if (button("##chfolder", "Choose a folder…", V(bx + bw + gap, by), V(bw, bh), kButton, true, fonts.body)) migration_choice("folder");
     if (button("##chkeep", "Keep it where it is", V(bx, by), V(bw, bh), kButton, true, fonts.body)) migration_choice("keep");
@@ -1431,7 +1438,7 @@ void Ui::draw_update_ask(ImVec2 mn, ImVec2 mx) {
     float bh = 66 * s_, by = mx.y - 36 * s_ - bh;
     if (button("##updnow", "Update now", V(mx.x - pad - 340 * s_, by), V(340 * s_, bh), art::kBanana, true, fonts.big))
         start_update();
-    if (button("##updnot", "Not now", V(mn.x + pad, by), V(280 * s_, bh), IM_COL32(70, 54, 30, 255), true, fonts.big, false))
+    if (button("##updnot", "Not now", V(mn.x + pad, by), V(280 * s_, bh), IM_COL32(70, 54, 30, 255), true, fonts.big))
         decline_update();
 }
 
@@ -1503,7 +1510,7 @@ void Ui::draw_update_result(ImVec2 mn, ImVec2 mx) {
     if (r.ok) {
         if (button("##updrestart", "Restart now", V(mx.x - pad - 340 * s_, by), V(340 * s_, bh), art::kBanana, true, fonts.big))
             restart_launcher();
-        if (button("##updlater", "Later", V(tx, by), V(240 * s_, bh), IM_COL32(70, 54, 30, 255), true, fonts.big, false)) finish_flow();
+        if (button("##updlater", "Later", V(tx, by), V(240 * s_, bh), IM_COL32(70, 54, 30, 255), true, fonts.big)) finish_flow();
     } else {
         if (button("##updok", "OK", V(mx.x - pad - 240 * s_, by), V(240 * s_, bh), art::kBanana, true, fonts.big)) finish_flow();
     }
