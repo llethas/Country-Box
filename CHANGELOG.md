@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.11 — unreleased
+## 1.0.11 — 2026-12-10
 
 Both games prepare once more after updating (the runtime changed), so the first start takes a few minutes longer.
 
