@@ -7,7 +7,7 @@ Status: **under construction**. Each datum is either *measured* (with the comman
 | Item | Value | Source |
 |---|---|---|
 | Title ID | `01009D901BC56000` (US) | measured: name of the dump's package |
-| Supported version | v0, base game without updates | measured: dump status notes |
+| Supported version | v0, base game without updates (1.0.0); v65536 (1.1.0, experimental): all five ExeFS files and 337 of the 367 romfs files differ, `rawsettings` is absent | measured: SHA-1 lists of both extractions; 1.1.0 offsets in `runtime/dkcr_offsets.h` |
 | Build ID of `main` | `8AC516E8A5D2564B8A2DFC11D3907B9F` | measured: bytes `0x40..0x60` of the NSO (2026-11-10) |
 | exefs SHA-256 | `main` `5417520786a3a0bab8ff3326949b676b6c59a6bbee5afab94bdbeade60c61ebc`<br>`sdk` `497fd0ebea2b016ccd0edb6b4e2efa5fc262f2cff6438dd64c0cbaa26b22a90b`<br>`subsdk0` `8a2f970bcfc0d411526af185df22ab2c4e3a06e69d2dae649bcfc352fd6b48da`<br>`main.npdm` `1764f798d19e966e08f3d3b26b01d5239e1287baef32c60bba451cceb91ea542`<br>`rtld` `a43abf145ade81469158b536bd277377b60814a90ee5bebb00dc02b13996d70c` | measured: `sha256sum <your copy>/exefs/*`; seed of the manifest |
 | romfs | 363 files, 15 GB; SHA-1 list kept outside the repository | measured |

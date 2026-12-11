@@ -66,6 +66,11 @@ static const GameBoot games[] = {
     // main's init_array size are the same as in 1.0.0 (measured on both mains: the bl at main+0x4eb0c reaches the PLT stub
     // of nvnBootstrapLoader, DT_INIT_ARRAYSZ / 8 = 217); subsdk0, sdk and the NVN version are the 1.0.0 files', not re-measured.
     {0x0100C1F0051B6000ull, 102, 0x4eb10ull, {{"main", 217}, {"subsdk0", 45}, {"sdk", 105}}, {53, 105}, 1, 1},
+    // Returns HD 1.1.0 (update v65536; all five ExeFS files differ from 1.0.0, but sdk and subsdk0 differ in 11 and 7 words
+    // only). Measured on the two mains: the single bl to the nvnBootstrapLoader PLT stub is at main+0x119bf3c (it returns to
+    // 0xf0a1e8 on 1.0.0, found the same way), main's init_array has 317 entries (310 in 1.0.0), subsdk0 45 and sdk 94 as in
+    // 1.0.0. The NVN version is 1.0.0's default, not measured on this build's own check.
+    {0x01009D901BC56000ull, 110, 0x119bf40ull, {{"main", 317}, {"subsdk0", 45}, {"sdk", 94}}, {55, 15}, 0, 0},
 };
 
 static volatile int32_t inits_done, checkpoint_seen;

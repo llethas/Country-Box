@@ -24,6 +24,7 @@ GAMES = {
 # The default version of a game (GAMES above) is games/<game>/manifest.toml.
 VERSIONS = {
     ('dkctf', '1.0.2'): ('v131072', 'manifest-1.0.2.toml', 'the base game with update v131072 applied'),
+    ('dkcrhd', '1.1.0'): ('v65536', 'manifest-1.1.0.toml', 'the base game with update v65536 applied'),
 }
 
 

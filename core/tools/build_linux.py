@@ -239,8 +239,11 @@ def main():
     mods = {m: bg.chunk_files(gen, m) for m in names}
     paths = {'exefs': a.exefs.resolve(), 'romfs': a.romfs.resolve(), 'profile': (a.profile or out / 'profile').resolve()}
     out.mkdir(parents=True, exist_ok=True)
+    # The game: --game, else told from the RomFS (the version tables of build_game.py are per game).
+    game = a.game or ('dkcrhd' if (paths['romfs'] / 'Data' / 'globalgamemanagers').is_file()
+                      else 'dktf' if (paths['romfs'] / 'MaterialArchive.arc').is_file() else None)
     bg.write_if_changed(out / 'modules.c', bg.module_glue(layout, names, exefs_hashes(paths['exefs'], names), paths,
-                                                          a.version, a.game))
+                                                          a.version, game))
     if (paths['romfs'] / 'index.json').is_file():
         count, size, dt = bg.romfs_index.write(paths['romfs'], out)
     elif paths['romfs'].is_dir():   # the extracted tree: runtime/romfs.c opens each file (ROMFS_DIRECTORY)
@@ -277,8 +280,6 @@ def main():
         print(f'warning: {xlate} missing (tools/build_xlate.py): shaders will not translate', file=sys.stderr)
     # Country-Box: the game's shader and pipeline lists (games/<game>/, no game code) next to the binary, where the
     # shader preparation (runtime/shader_prep.c) reads them.
-    game = a.game or ('dkcrhd' if (paths['romfs'] / 'Data' / 'globalgamemanagers').is_file()
-                      else 'dktf' if (paths['romfs'] / 'MaterialArchive.arc').is_file() else None)
     for name in ('shader-list.bin', 'pipeline-list.bin', 'shader-patches.bin'):
         f = ROOT.parent / 'games' / (game or '-') / name
         if game and f.is_file() and (not (out / name).exists() or (out / name).read_bytes() != f.read_bytes()):

@@ -1723,6 +1723,18 @@ static void thr_link(RtThread *t) {   // holding G
     g_created++;
 }
 
+// GetInfo 24 (InfoType_FreeThreadCount, nn::os::GetFreeThreadCount): how many more threads the process may create. The real
+// system's limit is not known here; this is the host's own capacity (a save state records up to 512 threads, SS_MAX_THREADS)
+// minus the threads alive. Returns HD 1.1.0 asks before it starts a managed thread and only tests for at least one.
+#define KERN_THREAD_LIMIT 512
+uint32_t kern_free_thread_count(void) {
+    uint32_t n = 0;
+    lock();
+    for (const RtThread *t = g_all; t; t = t->all) n++;
+    unlock();
+    return n < KERN_THREAD_LIMIT ? KERN_THREAD_LIMIT - n : 0;
+}
+
 static void thr_free(RtThread *t) {   // holding G; t has exited and its handle is closed
     for (RtThread **p = &g_all; *p; p = &(*p)->all)
         if (*p == t) {

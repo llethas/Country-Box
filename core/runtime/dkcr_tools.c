@@ -22,31 +22,32 @@
 #include <string.h>
 #include <unistd.h>
 
+#include "dkcr_offsets.h"
 #include "host.h"
 #include "level_run.h"
 #include "platform/platform.h"
 
-#define OFF_LOAD_SCENE_TIE_WIPE 0x1f7fcc0ull   // SceneLoader.LoadSceneTieWipe(ETransitionType)
-#define OFF_MAP_LAUNCH_LEVEL 0x26fd260ull      // CMapManager.LaunchLevel(IScriptObject areaNodeId, ERestartMode)
+#define OFF_LOAD_SCENE_TIE_WIPE (dkcr_off()->off_load_scene_tie_wipe)   // SceneLoader.LoadSceneTieWipe(ETransitionType)
+#define OFF_MAP_LAUNCH_LEVEL (dkcr_off()->off_map_launch_level)      // CMapManager.LaunchLevel(IScriptObject areaNodeId, ERestartMode)
 // Summary.LevelSummaryUIController.Activate: the LEVEL CLEAR / WORLD CLEAR screen. Not LevelSummaryController.
 // StartLevelSummary, which the Super Guide ending never calls (MP4_BREAK_AT on 1-3: Activate once, from main+0x2979ae0).
-#define OFF_START_LEVEL_SUMMARY 0x1d4c220ull
-#define OFF_CANT_BE_KILLED 0x1d887e0ull        // UnityToolbox.CheatsData.get_PlayerCantBeKilled()
+#define OFF_START_LEVEL_SUMMARY (dkcr_off()->off_start_level_summary)
+#define OFF_CANT_BE_KILLED (dkcr_off()->off_cant_be_killed)        // UnityToolbox.CheatsData.get_PlayerCantBeKilled()
 // The two metadata slots are read from the lifted code (the ADRP pages it computes): Cpp2IL's ISIL dump prints an
 // ADRP's immediate without the instruction's page added (0x3424000 in LevelInfoFindByNameHash is main+0x5388000).
-#define OFF_GLOBALS_CLASS 0x53878e8ull         // metadata slot: Il2CppClass* of dk3ds.Globals (CGameStateSetDesiredWorldId)
-#define OFF_MAIN_CLASS 0x5388c38ull            // metadata slot: Il2CppClass* of dk3ds.Main (LevelInfoFindByNameHash)
+#define OFF_GLOBALS_CLASS (dkcr_off()->off_globals_class)         // metadata slot: Il2CppClass* of dk3ds.Globals (CGameStateSetDesiredWorldId)
+#define OFF_MAIN_CLASS (dkcr_off()->off_main_class)            // metadata slot: Il2CppClass* of dk3ds.Main (LevelInfoFindByNameHash)
 #define CLASS_STATICS 0xb8                     // Il2CppClass.static_fields
-#define CLASS_CCTOR_DONE 0xe0                  // Il2CppClass.cctor_finished
-#define GLOBALS_GAME_STATE 0xa48               // Globals.gpGameState (static)
+#define CLASS_CCTOR_DONE (dkcr_off()->class_cctor_done)                  // Il2CppClass.cctor_finished
+#define GLOBALS_GAME_STATE (dkcr_off()->globals_game_state)               // Globals.gpGameState (static)
 #define GLOBALS_INPUT_ENABLED 0x3ec            // Globals static bool read by get_IsInputEnabled (main+0x1f0bf50)
-#define GLOBALS_WORLD 0xfe8                    // Globals static object whose +0x58 WorldIsPaused (main+0x1f64d40) reads
+#define GLOBALS_WORLD (dkcr_off()->globals_world)                    // Globals static object whose +0x58 WorldIsPaused (main+0x1f64d40) reads
 #define WORLD_PAUSED 0x58
-#define GAME_STATE_DESIRED 0x60                // GameStateProfileData.mDesiredWorldId
-#define GAME_STATE_CURRENT 0x64                // GameStateProfileData.mCurrentWorldId
-#define GAME_STATE_PLAY_TIME 0x4c              // GameStateProfileData.mTotalPlayTime (float, seconds)
+#define GAME_STATE_DESIRED (dkcr_off()->game_state_desired)                // GameStateProfileData.mDesiredWorldId
+#define GAME_STATE_CURRENT (dkcr_off()->game_state_current)                // GameStateProfileData.mCurrentWorldId
+#define GAME_STATE_PLAY_TIME (dkcr_off()->game_state_play_time)              // GameStateProfileData.mTotalPlayTime (float, seconds)
 #define MAIN_INSTANCE 0x8                      // Main.<Instance>k__BackingField (static)
-#define MAIN_COMMON_DATA 0x50                  // Main.m_CommonData
+#define MAIN_COMMON_DATA (dkcr_off()->main_common_data)                  // Main.m_CommonData
 #define COMMON_LEVELS 0x18                     // CommonDataAsset.Levels
 #define LIST_ITEMS 0x10                        // List<T>._items
 #define LIST_SIZE 0x18                         // List<T>._size
@@ -252,7 +253,7 @@ void dkcr_tools_init(void) {
     if (!g_main) return;
     dkcr_options_init(g_main);   // the PC settings in the game's Options screen (dkcr_options.c)
     // Every hook below is at a Returns HD address: another game (Tropical Freeze shares CB_LAUNCH_MODE) gets none.
-    if (rt_program_id() != 0x01009D901BC56000ull) return;
+    if (rt_program_id() != 0x01009D901BC56000ull || !dkcr_off_or_null()) return;
     const char *w = getenv("CB_WARP");
     if (w && *w) {
         g_warp = w;

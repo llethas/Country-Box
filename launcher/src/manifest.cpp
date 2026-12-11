@@ -27,6 +27,9 @@ static const char kManifestDkctf[] = {
 static const char kManifestDkctf102[] = {
 #embed "../../games/dkctf/manifest-1.0.2.toml"
     , 0};
+static const char kManifestDkcr110[] = {
+#embed "../../games/dkcrhd/manifest-1.1.0.toml"
+    , 0};
 
 const std::vector<std::string> &manifest_games() {
     static const std::vector<std::string> g = {"dkcrhd", "dkctf"};
@@ -116,7 +119,7 @@ static const std::map<std::string, std::vector<const Manifest *>> &registry() {
     static std::map<std::string, std::vector<const Manifest *>> by_game;
     std::call_once(once, [] {
         all.reserve(8);
-        for (const char *t : {kManifestDkcr, kManifestDkctf, kManifestDkctf102}) {
+        for (const char *t : {kManifestDkcr, kManifestDkctf, kManifestDkctf102, kManifestDkcr110}) {
             Manifest m;
             std::string err;
             if (manifest_parse(t, m, &err)) all.push_back(std::move(m));

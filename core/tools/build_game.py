@@ -108,9 +108,10 @@ DEPS = None            # the deps directory of an llvm-mingw build
 # Display version of each build version name (the update's version number, as the folder is named).
 DEFAULT_VERSION = 'v131072'
 DISPLAY_VERSIONS = {'v0': '1.0.0', 'v131072': '1.1.0'}
-# Country-Box: the same update number is a different version in another game (Returns HD v131072 is 1.1.0, Tropical
-# Freeze v131072 is 1.0.2), so a game's own table wins. DISPLAY_VERSIONS stays the default for every other game.
-GAME_VERSIONS = {'dkctf': {'v131072': '1.0.2'}}
+# Country-Box: the same update number is a different version in another game (v131072 is 1.1.0 in DISPLAY_VERSIONS, the
+# table inherited from Metroid Prime 4, but Tropical Freeze's v131072 is 1.0.2), so a game's own table wins.
+# DISPLAY_VERSIONS stays the default for every other game.
+GAME_VERSIONS = {'dkctf': {'v131072': '1.0.2'}, 'dkcrhd': {'v65536': '1.1.0'}}
 
 
 def display_version(version, game=None):
