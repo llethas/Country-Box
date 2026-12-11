@@ -1310,7 +1310,7 @@ void Ui::draw_result(ImVec2 mn, ImVec2 mx) {
                  human_bytes(m ? (double)m->bytes : 0).c_str(), std::max(1.0, r.seconds));
         std::string lines[] = {
             "It is " + (m ? m->name : result_game_) + " (title " + r.title_id + ")",
-            "Version " + (m ? m->version : std::string("?")) +
+            "Version " + manifest_version_label(m) +
                 (m && m->version != "1.0.0" ? ": the base game with its update applied" : ": the base game, no update applied"),
             t,
             "Nothing was changed: Country-Box only reads your copy",
