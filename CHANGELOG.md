@@ -9,6 +9,12 @@ Both games prepare once more after updating (the runtime changed), so the first 
   translated the first time they appear and you may see a short hitch then. Contributed by
   [@llethas](https://github.com/llethas) ([#45](https://github.com/zWalt01/Country-Box/pull/45),
   [#22](https://github.com/zWalt01/Country-Box/issues/22), [#48](https://github.com/zWalt01/Country-Box/issues/48)).
+- **Windows download (experimental)** — Country-Box now ships a Windows x86-64 zip next to the Linux AppImage, built
+  by GitHub from the same sources. Movies on Windows use Cisco's OpenH264, downloaded from Cisco during Prepare and
+  checked by its hash (it can be turned off). Tested under Wine; reports from real Windows machines are welcome.
+  Contributed by [@llethas](https://github.com/llethas) ([#52](https://github.com/zWalt01/Country-Box/pull/52),
+  [#32](https://github.com/zWalt01/Country-Box/issues/32)), on top of the port by
+  [@testsenvergonha-sys](https://github.com/testsenvergonha-sys).
 - **Movies show their last picture** — the decoder kept back the final frame of the title and intro movies, which
   stopped one frame early. Contributed by [@llethas](https://github.com/llethas)
   ([#47](https://github.com/zWalt01/Country-Box/pull/47)).
@@ -24,6 +30,8 @@ Both games prepare once more after updating (the runtime changed), so the first 
   resets the bindings. Contributed by [@llethas](https://github.com/llethas) ([#53](https://github.com/zWalt01/Country-Box/pull/53)).
 - **Quit asks first** — the in-game menu has a Quit tab and both it and the launcher ask before closing. Contributed
   by [@llethas](https://github.com/llethas) ([#54](https://github.com/zWalt01/Country-Box/pull/54)).
+- **RecompLauncher manifest validates cleanly** — two keys RecompLauncher no longer reads are gone. Contributed by
+  [@Xarishark](https://github.com/Xarishark) (from [#42](https://github.com/zWalt01/Country-Box/pull/42)).
 
 ## 1.0.10 — 2026-12-04
 
