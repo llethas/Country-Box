@@ -41,7 +41,8 @@ Other regions usually ship the same files on Switch; the launcher checks your co
   command for your distribution.
 - **Steam Deck:** it runs the game, but it can't build it. Build on a Linux PC, then use **Import a build** on the Deck.
 
-For **Windows x86-64**, download the Windows ZIP, extract it anywhere and run `country-box-launcher.exe`. There is
+For **Windows x86-64** (experimental: so far tested under Wine, not on a real Windows machine), download the Windows
+ZIP, extract it anywhere and run `country-box-launcher.exe`. There is
 nothing to install: the compiler (llvm-mingw), Python and the libraries that Prepare needs are inside the ZIP.
 
 Windows H.264 playback uses Cisco's OpenH264 binary. The ZIP does not include it: the first Prepare downloads
