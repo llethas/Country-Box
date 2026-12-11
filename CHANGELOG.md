@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.0.11 — unreleased
+
+Both games prepare once more after updating (the runtime changed), so the first start takes a few minutes longer.
+
+- **Returns HD 1.1.0 is supported (experimental)** — the launcher accepts a copy of the base game (1.0.0) or the base
+  game with its 1.1.0 update, and prepares the one you have. There are no shader lists for 1.1.0 yet, so shaders are
+  translated the first time they appear and you may see a short hitch then. Contributed by
+  [@llethas](https://github.com/llethas) ([#45](https://github.com/zWalt01/Country-Box/pull/45),
+  [#22](https://github.com/zWalt01/Country-Box/issues/22), [#48](https://github.com/zWalt01/Country-Box/issues/48)).
+- **Movies show their last picture** — the decoder kept back the final frame of the title and intro movies, which
+  stopped one frame early. Contributed by [@llethas](https://github.com/llethas)
+  ([#47](https://github.com/zWalt01/Country-Box/pull/47)).
+- **GPU memory imports clean up safely** — a failed import no longer closes a file descriptor the driver may already
+  have closed. Contributed by [@llethas](https://github.com/llethas) ([#46](https://github.com/zWalt01/Country-Box/pull/46)).
+- **The "move your data" screen's buttons work again** — on the screen that offers to move the old data folder, the
+  four buttons did nothing and only Esc left it. Contributed by [@llethas](https://github.com/llethas)
+  ([#51](https://github.com/zWalt01/Country-Box/pull/51)).
+- **The Prepare bar no longer jumps back** while the shaders are prepared. Contributed by
+  [@llethas](https://github.com/llethas) ([#49](https://github.com/zWalt01/Country-Box/pull/49)).
+- **Clearer Advanced settings** — the virtual core gate's On/Off was shown inverted (your saved value keeps its
+  meaning), the unused 1 ms timer option is gone, the pipeline library option shows Automatic, and Reset all also
+  resets the bindings. Contributed by [@llethas](https://github.com/llethas) ([#53](https://github.com/zWalt01/Country-Box/pull/53)).
+- **Quit asks first** — the in-game menu has a Quit tab and both it and the launcher ask before closing. Contributed
+  by [@llethas](https://github.com/llethas) ([#54](https://github.com/zWalt01/Country-Box/pull/54)).
+
 ## 1.0.10 — 2026-12-04
 
 Both games prepare once more after updating (the shader translator and the lifter changed), so the first start takes
