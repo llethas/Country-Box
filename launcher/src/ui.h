@@ -22,7 +22,7 @@ struct UiFonts {
 class Ui {
 public:
     enum class Tab { Games, Settings, About };
-    enum class Flow { None, Browse, Checking, Result, Prepare, Import, UpdateAsk, Updating, UpdateResult, Moving, Choose };
+    enum class Flow { None, Browse, Checking, Result, Prepare, Import, UpdateAsk, Updating, UpdateResult, Moving, Choose, QuitAsk };
 
     ~Ui();
     explicit Ui(Library &lib) : lib_(lib) {}
@@ -105,6 +105,7 @@ private:
     void draw_update_result(ImVec2 mn, ImVec2 mx);
     void draw_moving(ImVec2 mn, ImVec2 mx);
     void draw_choose(ImVec2 mn, ImVec2 mx);
+    void draw_quit_ask(ImVec2 mn, ImVec2 mx);
     void draw_footer(ImVec2 mn, ImVec2 mx);
     void draw_toast(ImVec2 mn, ImVec2 mx);
     void draw_running(ImVec2 mn, ImVec2 mx);
