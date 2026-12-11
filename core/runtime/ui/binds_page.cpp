@@ -148,7 +148,7 @@ static void change(int action, int cell, int id) {
     write_lines(&m);
 }
 
-static void reset_binds(void) {
+void binds_reset(void) {
     char names[ACTION_COUNT][32];
     const char *keys[ACTION_COUNT];
     for (int a = 0; a < ACTION_COUNT; a++) {
@@ -243,7 +243,7 @@ void binds_rows(float scale) {
 }
 
 void binds_after_page(void) {
-    if (g_reset_asked && g_cap.action < 0) reset_binds();
+    if (g_reset_asked && g_cap.action < 0) binds_reset();
     g_reset_asked = false;
     capture_window();
 }

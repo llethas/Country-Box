@@ -594,6 +594,7 @@ static void reset_all(void) {
     int n = 0;
     for (const CfgMeta *m; n < 128 && (m = cfg_meta_at(n)); n++) keys[n] = m->key;
     int done = cfg_reset(keys, n);
+    binds_reset();   // the MP4_BIND_* lines have no CfgMeta row
     opt_save_soon();
     rt_log("menu: reset %d settings to their defaults", done);
 }
@@ -618,8 +619,7 @@ static void tab_advanced(float scale) {
     static const UiTextId preempt[] = {UI_MENU_PREEMPT_OFF, UI_MENU_PREEMPT_ON, UI_MENU_PREEMPT_INHERIT};   // 0|1|2
     opt_choice("MP4_ASYNC_PREEMPT", UI_MENU_ASYNC_PREEMPT, preempt, 3, UI_MENU_ASYNC_PREEMPT_DESC);
     opt_toggle("MP4_REPLAY_ASYNC", UI_MENU_REPLAY_ASYNC, UI_MENU_REPLAY_ASYNC_DESC);
-    opt_toggle("MP4_FREE_CORES", UI_MENU_FREE_CORES, UI_MENU_FREE_CORES_DESC);
-    opt_toggle("MP4_TIMER_1MS", UI_MENU_TIMER_1MS, UI_MENU_TIMER_1MS_DESC);
+    opt_toggle("MP4_FREE_CORES", UI_MENU_FREE_CORES, UI_MENU_FREE_CORES_DESC, true);   // 1 turns the gate off
 
     opt_group(UI_MENU_GROUP_SHADERS);
     static const UiTextId wait[] = {UI_MENU_PIPE_WAIT_DEFAULT, UI_MENU_PIPE_WAIT_DRAW};
@@ -630,7 +630,8 @@ static void tab_advanced(float scale) {
     row_threads("MP4_LIB_PREBUILD_THREADS", UI_MENU_LIB_PREBUILD_THREADS, UI_MENU_LIB_PREBUILD_THREADS_DESC);
     opt_toggle("MP4_PIPE_PREBUILD", UI_MENU_PIPE_PREBUILD, UI_MENU_PIPE_PREBUILD_DESC);
     row_threads("MP4_PREWARM_XLATE", UI_MENU_PREWARM_XLATE, UI_MENU_PREWARM_XLATE_DESC);
-    opt_toggle("MP4_GPL", UI_MENU_GPL, UI_MENU_GPL_DESC);
+    static const UiTextId auto_off_on[] = {UI_MENU_AUTO, UI_MENU_OFF, UI_MENU_ON};   // unset, 0, 1
+    opt_choice("MP4_GPL", UI_MENU_GPL, auto_off_on, 3, UI_MENU_GPL_DESC);
 
     opt_group(UI_MENU_GROUP_TEXMEM);
     static const UiTextId astc[] = {UI_MENU_ASTC_AUTO, UI_MENU_ASTC_GPU, UI_MENU_ASTC_NATIVE, UI_MENU_ASTC_CPU};
@@ -657,8 +658,7 @@ static void tab_advanced(float scale) {
     opt_group(UI_MENU_GROUP_VULKAN);
     if (!validation_layer_present() && !cfg_bool("MP4_VK_VALIDATION")) opt_disable_next(UI_MENU_VK_VALIDATION_MISSING);
     opt_toggle("MP4_VK_VALIDATION", UI_MENU_VK_VALIDATION, UI_MENU_VK_VALIDATION_DESC);
-    static const UiTextId dyn[] = {UI_MENU_AUTO, UI_MENU_OFF, UI_MENU_ON};   // unset, 0, 1
-    opt_choice("MP4_VK_DYN_VERTEX", UI_MENU_VK_DYN_VERTEX, dyn, 3, UI_MENU_VK_DYN_VERTEX_DESC);
+    opt_choice("MP4_VK_DYN_VERTEX", UI_MENU_VK_DYN_VERTEX, auto_off_on, 3, UI_MENU_VK_DYN_VERTEX_DESC);
     opt_toggle("MP4_VK_SUBGROUP_PIN", UI_MENU_VK_SUBGROUP_PIN, UI_MENU_VK_SUBGROUP_PIN_DESC);
 
     opt_group(UI_MENU_GROUP_DIAG);
