@@ -98,7 +98,9 @@ static void usage(FILE *to = stderr) {
             "  --prepare GAME [--shaders]    build the game from your checked copy (resumable)\n"
             "  --import-build GAME PATH      install a build made on another computer (folder or .tar)\n"
             "  --setup GAME=FOLDER...        check and prepare in one go (GAME: dkcrhd, dkctf or auto)\n"
+#ifdef _WIN32
             "  --openh264 on|off             (Windows) use Cisco's OpenH264 video codec, or remove it\n"
+#endif
             "  --check-update | --update     look for / install a new Country-Box (asks nothing)\n"
             "  --no-update                   don't look for updates this run (CB_LAUNCHER_NO_UPDATE=1)\n"
             "\n"
@@ -441,7 +443,11 @@ int main(int argc, char **argv) {
         else if (a == "--shaders") shaders_only = true;
         else if (a == "--status" || a == "--verify" || a == "--add" || a == "--set-build" || a == "--play" ||
                  a == "--prepare" || a == "--import-build" || a == "--check-update" || a == "--update" || a == "--setup" ||
-                 a == "--move-library" || a == "--skip" || a == "--openh264")
+                 a == "--move-library" || a == "--skip"
+#ifdef _WIN32
+                 || a == "--openh264"
+#endif
+                 )
             action = a;
         else if (a == "--returns" || a == "--freeze")   // the short launch options: --play returns / --play freeze
             action = "--play", args.insert(args.begin(), a.substr(2));
@@ -536,12 +542,14 @@ int main(int argc, char **argv) {
     if (fixed) contain_temp_files(lib.home());
     else if (!portable_data_dir().empty()) contain_temp_files(default_launcher_home());
     lib.load();
+#ifdef _WIN32
     if (action == "--openh264") {
         if (args.size() != 1 || (args[0] != "on" && args[0] != "off")) return usage(), 2;
         h264_set_enabled(lib.home(), args[0] == "on");
         printf("OpenH264 Video Codec provided by Cisco Systems, Inc.: %s\n", args[0].c_str());
         return 0;
     }
+#endif
     if (action == "--skip") {
         // GAME, else the one played last, else the first that can play; none ready: the launcher shows what to do
         Game *g = args.empty() ? lib.last_played() : lib.find(args[0]);

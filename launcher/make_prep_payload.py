@@ -73,9 +73,11 @@ def main():
     (out / 'core' / 'tools').mkdir(parents=True, exist_ok=True)
     for name in TOOLS:
         shutil.copy2(CORE / 'tools' / name, out / 'core' / 'tools' / name)
-    # Windows: the OpenH264 downloader and Cisco's licence (not in TOOLS: a change here needs no new lift)
-    for name in ('openh264.py', 'openh264-BINARY_LICENSE.txt'):
-        shutil.copy2(CORE / 'tools' / name, out / 'core' / 'tools' / name)
+    # Windows only (its translator is mp4_xlate.exe): the OpenH264 downloader and Cisco's licence (not in TOOLS: a
+    # change here needs no new lift). The Linux payload, AppImage and tarball, does not carry them.
+    if xlate_bin.endswith('.exe'):
+        for name in ('openh264.py', 'openh264-BINARY_LICENSE.txt'):
+            shutil.copy2(CORE / 'tools' / name, out / 'core' / 'tools' / name)
     # games/<game>: manifests and shader lists (hashes and variant lists, no game data)
     copy_tree(ROOT / 'games', out / 'games')
     # the prebuilt translator (NativeAOT: needs no .NET at the player's machine) and its identity
