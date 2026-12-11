@@ -3,7 +3,6 @@
   "format": 1,
   "name": "Country-Box",
   "repo": "zWalt01/Country-Box",
-  "min": "0.90.0-beta.36",
   "game": {
     "kind": "folder",
     "label": "Your extracted copy of Donkey Kong Country Returns HD or Tropical Freeze (Switch, US, version 1.0.0): the folder with exefs/ and romfs/. To add the other game later, pick its folder here and it is set up too.",
@@ -63,8 +62,7 @@
       "--setup",
       "auto={game}"
     ],
-    "label": "Building the game from your copy, once: about 3 minutes for Tropical Freeze and 10 for Returns HD on an 8-core PC, longer on a Steam Deck",
-    "timeout": 10800
+    "label": "Building the game from your copy, once: about 3 minutes for Tropical Freeze and 10 for Returns HD on an 8-core PC, longer on a Steam Deck"
   },
   "config": [
     {
