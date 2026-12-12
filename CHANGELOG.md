@@ -2,6 +2,20 @@
 
 ## 1.0.12 — 2026-12-12
 
+### 🙏 Sorry, Windows players
+
+**1.0.11 shipped a Windows download that couldn't build either game, and setting it up from RecompLauncher didn't
+work on Windows either. That's on me, and I'm sorry for the time it cost you.**
+
+I'm a student, receiving help from some pretty nice people, and doing what I can with the resources I have, time
+included. The Windows build is still experimental: this version fixes what broke, and I'll keep working on it.
+
+Nevertheless, thanks to everyone for the support and attention, and for the logs, the testing and the patience.
+
+— Walt
+
+---
+
 A fix for Windows. Nothing changes in how the games play on Linux and Steam Deck.
 
 - **Windows: both games build again** — on 1.0.11, Prepare stopped near the end on Windows for both games with a
