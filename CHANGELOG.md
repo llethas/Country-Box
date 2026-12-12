@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.12 — unreleased
+## 1.0.12 — 2026-12-12
 
 A fix for Windows. Nothing changes in how the games play on Linux and Steam Deck.
 
