@@ -341,6 +341,9 @@ void Ui::draw_footer(ImVec2 mn, ImVec2 mx) {
         text_at(fonts.small, V(x, cy - fonts.small->FontSize * 0.5f), art::kCream, "Change");
     }
     std::string v = "Country-Box " + launcher_version();
+#ifdef _WIN32
+    v += " - Windows (experimental)";   // the Windows build is experimental: say so on every screen (ASCII: any font has it)
+#endif
     text_at(fonts.small, V(mx.x - 28 * s_ - text_size(fonts.small, v).x, cy - fonts.small->FontSize * 0.5f), alpha(art::kCream, 0.7f), v);
 }
 
