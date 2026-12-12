@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.0.12 — unreleased
+
+A fix for Windows. Nothing changes in how the games play on Linux and Steam Deck.
+
+- **Windows: both games build again** — on 1.0.11, Prepare stopped near the end on Windows for both games with a
+  linker error (`undefined symbol: kern_free_thread_count`): a function added for Returns HD 1.1.0 was only in the
+  Linux side of the runtime. Contributed by [@llethas](https://github.com/llethas)
+  ([#58](https://github.com/zWalt01/Country-Box/pull/58), [#55](https://github.com/zWalt01/Country-Box/issues/55),
+  [#56](https://github.com/zWalt01/Country-Box/issues/56), [#57](https://github.com/zWalt01/Country-Box/issues/57),
+  [#60](https://github.com/zWalt01/Country-Box/issues/60)); thanks to [@VGEsoterica](https://github.com/VGEsoterica),
+  [@aetmgh](https://github.com/aetmgh) and [@R4MR0D87](https://github.com/R4MR0D87) for testing it on Windows.
+- **RecompLauncher on Windows finds Country-Box** — the RecompLauncher file only named the Linux programs, so on
+  Windows its setup and Play had nothing to start. It now names `country-box-launcher.exe` too, and RecompLauncher's
+  settings, saves and logs pages look in the `Country-Box-data` folder next to it.
+- **The Windows build is marked experimental** — in the launcher (next to the version, on every screen) and in the
+  README.
+
 ## 1.0.11 — 2026-12-10
 
 Both games prepare once more after updating (the runtime changed), so the first start takes a few minutes longer.
