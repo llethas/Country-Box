@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.13-mem — 2026-12-14
+
+Testing PREPARE fix RAM limit
+
 ## 1.0.12 — 2026-12-12
 
 ### 🙏 Sorry, Windows players
