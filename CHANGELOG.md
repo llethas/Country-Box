@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.13-char — 2026-12-12
+
+Testing new char handler.
+
 ## 1.0.12 — 2026-12-12
 
 ### 🙏 Sorry, Windows players
