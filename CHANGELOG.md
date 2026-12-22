@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.13-languages — 2026-12-22
+
+testing languages
+
 ## 1.0.12 — 2026-12-12
 
 ### 🙏 Sorry, Windows players

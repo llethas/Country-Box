@@ -16,6 +16,7 @@ std::set<unsigned> g_wanted;
 // Bounds the font texture and the memory. A screen shows far fewer; when full, the set starts again from what is shown.
 const size_t kMaxWanted = 1000;
 bool g_changed = false;
+std::string g_cjk_language = "ja";
 
 enum Script { Han = 1, Hangul = 2, Other = 4 };
 
@@ -105,9 +106,19 @@ void glyphs_merge(float px, const void *builtin, int builtin_size) {
     c.OversampleH = 1;
     c.PixelSnapH = true;
     io.Fonts->AddFontFromMemoryTTF((void *)builtin, builtin_size, px, &c, ranges.Data);
+    if (scripts & (Han | Hangul))   // the launcher's own text, in the shapes of its language
+        for (int i = 0; i < kEmbeddedCjkCount; i++)
+            if (g_cjk_language == kEmbeddedCjk[i].lang)
+                io.Fonts->AddFontFromMemoryTTF((void *)kEmbeddedCjk[i].data, (int)kEmbeddedCjk[i].size, px, &c, ranges.Data);
     for (const SystemFont &sf : kFonts) {
         if (!(sf.scripts & scripts)) continue;
         const std::vector<char> &data = font_bytes(sf.file);
         if (!data.empty()) io.Fonts->AddFontFromMemoryTTF((void *)data.data(), (int)data.size(), px, &c, ranges.Data);
     }
+}
+
+void glyphs_set_cjk_language(const char *code) {
+    if (g_cjk_language == code) return;
+    g_cjk_language = code;
+    g_changed = true;   // the fonts are made again with the other one first
 }
