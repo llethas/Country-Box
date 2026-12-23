@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.13-fps — 2026-12-22
+
+- **Video > Frame rate** has a new **120 (experimental)** option, applied at the next start. On a screen below 120 Hz the
+  game stays at 60 fps unless you pick "Use 120 anyway" in the warning the launcher and the F1 menu show.
+- Tropical Freeze: 120 fps now covers update 1.0.2 as well as 1.0.0.
+- Returns HD 1.0.0 and 1.1.0: 120 fps with halved frame steps, ported from Unbarreled, including its barrel-shot fix (pull request #70; not yet tested here).
+
 ## 1.0.12 — 2026-12-12
 
 ### 🙏 Sorry, Windows players
