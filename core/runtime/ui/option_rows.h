@@ -18,6 +18,9 @@ extern "C" {
 #include "ui_text.h"
 }
 
+// Country-Box: true when a dropdown was open in the last laid-out frame (B / Esc close it, not the menu); clears.
+bool opt_dropdown_was_open(void);
+
 void opt_begin(const char *id, float scale);
 void opt_end(void);
 // The height the next pages leave free under their panes (the menu's bottom row).

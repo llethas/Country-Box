@@ -25,7 +25,9 @@ typedef enum {
     UI_MENU_SET_BY_ENV,       // note on a setting an environment variable fixes
     UI_MENU_SAVE_FAILED,
     UI_MENU_VERSION,          // the port version and game update beside the title
-    UI_MENU_STATE_SAVE, UI_MENU_STATE_LOAD, UI_MENU_STATE_OLDER,   // Country-Box: save states (savestate.c), bottom row
+    UI_MENU_STATE_SAVE, UI_MENU_STATE_LOAD, UI_MENU_STATE_OLDER,
+    UI_MENU_TAB_STATES, UI_MENU_STATE_SAVE_DESC, UI_MENU_STATE_LOAD_DESC, UI_MENU_STATE_OLDER_DESC, UI_MENU_STATE_NONE,
+    UI_MENU_HINT_BACK, UI_MENU_HINT_RESET, UI_MENU_HINT_CHANGE, UI_MENU_REQUIRES_RESTART, UI_MENU_RESET_ASK,   // Country-Box: save states (savestate.c), bottom row
 
     // Screen
     UI_MENU_FULLSCREEN, UI_MENU_FULLSCREEN_DESC,
