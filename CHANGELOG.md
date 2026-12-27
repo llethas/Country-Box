@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.13-launcherinput — 2026-12-27
+
+Testing build, makes the launcher ignore inputs while a game is open.
+
 ## 1.0.12 — 2026-12-12
 
 ### 🙏 Sorry, Windows players
